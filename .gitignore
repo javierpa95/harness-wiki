@@ -1,0 +1,32 @@
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Cachés generadas por herramientas (no contenido) ---
+.atl/
+
+# --- Entornos y cachés de Python ---
+.venv/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+*.pyc
+
+# --- OpenCode (dependencias, no config) ---
+.opencode/node_modules/
+.opencode/package-lock.json
+.opencode/bun.lock
+
+# --- Obsidian: config personal del vault (no se comparte) ---
+.obsidian/
+.trash/
+
+# --- Secretos (nunca versionados) ---
+.env
+.env.*
+*.key
+*.pem
+
+# --- Conflictos de sincronización (si algún día usas sync) ---
+*.sync-conflict-*

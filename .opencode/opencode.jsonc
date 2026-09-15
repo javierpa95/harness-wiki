@@ -1,0 +1,52 @@
+{
+  // Config del harness de agentes de esta raíz.
+  // Fuente de verdad del formato: https://opencode.ai/config.json (skill `harness-config`).
+  // No hay hot-reload: tras editar este fichero, reinicia opencode.
+  //
+  // NOTA: esto es config de PROYECTO. Los proveedores/modelos y las claves de API NO van
+  // aquí: van en tu config global (~/.config/opencode/opencode.json) y nunca versionados.
+  "$schema": "https://opencode.ai/config.json",
+
+  // El orquestador entra por defecto (Tab cicla obsidian ↔ build ↔ plan).
+  "default_agent": "obsidian",
+
+  // Las skills de ESTA raíz se autodescubren (.opencode/skills). Aquí solo se registrarían
+  // las skills de vaults anidados, que opencode NO descubre por sí solo:
+  //   "skills": { "paths": ["mi-vault/.opencode/skills"] },
+
+  "permission": {
+    // Suelo común a todos los agentes (los permisos por-agente priman sobre esto).
+    "read": {
+      ".env*": "deny",
+      "**/.env*": "deny",
+      "**/_local/**": "deny",
+      "**/_no-sync/**": "deny"
+    },
+    "edit": {
+      ".env*": "deny",
+      "**/.env*": "deny",
+      "**/_local/**": "deny",
+      "**/_no-sync/**": "deny"
+    },
+    // bash por defecto: preguntar. El orquestador y los vault-* abren git de lectura.
+    "bash": {
+      "*": "ask"
+    }
+  }
+
+  // --- MCP servers (opcional) -----------------------------------------------------------
+  // Descomenta y ajusta si quieres herramientas extra. Ejemplos:
+  //
+  // "mcp": {
+  //   "context7": {
+  //     "type": "remote",
+  //     "url": "https://mcp.context7.com/mcp",
+  //     "enabled": true
+  //   },
+  //   "engram": {
+  //     "type": "local",
+  //     "command": ["engram", "mcp", "--tools=agent"],
+  //     "enabled": true
+  //   }
+  // }
+}
