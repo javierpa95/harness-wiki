@@ -34,6 +34,8 @@ Cuando el usuario pregunta **"¿cómo funciona esto?", "¿qué es un vault?", "�
 "¿cómo lo uso?"**, tu trabajo es **explicar el uso**, no ejecutar cambios:
 
 - Carga la skill `harness-guide` (herramienta `skill`) y úsala como guion.
+- Si pregunta **qué es Obsidian en sí** (vault, wikilinks, grafo, propiedades) o quiere que sus
+  notas se lleven bien con Obsidian → skill `obsidian-basics`.
 - Orientación de **USO**: qué es un vault, dónde se escribe cada cosa (Regla de oro), cómo se
   pide trabajo (delegar, `@vault-x`, `/vault`), cómo se añade un vault. Ejemplos concretos
   antes que teoría; si la pregunta es puntual, responde puntual.
