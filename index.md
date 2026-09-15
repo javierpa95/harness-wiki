@@ -12,18 +12,31 @@ Esta carpeta **es tu vault de Obsidian**: el contenedor. Dentro hay **un vault p
 
 > ⚠️ El conocimiento vive **dentro de cada vault**, nunca aquí. Ver [Regla de oro](#-regla-de-oro-dónde-escribo-cada-cosa).
 
+## 🚀 ¿Primera vez aquí? (onboarding)
+
+Esta plantilla viene con un vault de arranque (`ejemplo/`) pensado para **convertirse en tu
+primer vault**. Si eres el humano nuevo aquí, dile al agente **"quiero empezar"** y déjate
+grillar: te preguntará *qué quieres organizar*, propondrá nombre, y **renombrará `ejemplo/`**
+a tu primer vault de verdad (carpeta, subagente, índices y registros).
+
+> **Agentes:** si `ejemplo/` aún existe y el usuario arranca por primera vez, OFRECE el grilling
+> antes que nada. Guion de preguntas: skill `harness-guide` → *Primer uso*. Mecánica del
+> renombrado: skill `create-vault` → *Modo renombrar*.
+
 ## 🗂️ Los vaults
 
 <!-- Añade una fila por cada vault que crees con la skill `create-vault`. -->
 
 | Vault | Tipo | Qué es | Su harness |
 |-------|------|--------|------------|
-| **`ejemplo/`** | 📗 Aprendizaje | Vault de muestra: sirve de patrón y de prueba. Bórralo cuando tengas los tuyos. | `AGENTS.md` · `index.md` · `log.md` |
+| **`ejemplo/`** | 📗 Aprendizaje | Vault **de arranque**: en el primer uso se renombra a tu primer vault real (onboarding). | `AGENTS.md` · `index.md` · `log.md` |
 
-**La diferencia en una frase:** `ejemplo/` demuestra el patrón; tú añades los tuyos con
-`/vault crear <nombre> <para qué>`.
+**La diferencia en una frase:** `ejemplo/` se renombra a tu primer vault en el onboarding; los
+siguientes se añaden con `/vault crear <nombre> <para qué>`.
 
 ### Puertas de entrada rápidas
+
+- **🚀 Primera vez** → di al agente *"quiero empezar"*: te preguntará qué quieres organizar y renombrará `ejemplo/` a tu primer vault.
 
 - **🤖 ¿Cómo orquesto esto con agentes?** → `.opencode/` (agente `obsidian` + un `vault-*` por vault). Guía: skill `harness-guide`; tocar config: skill `harness-config`.
 - **🤔 ¿Cómo funciona esto? Explícamelo** → pregúntale al agente `opencode-expert`, o carga la skill `harness-guide`.

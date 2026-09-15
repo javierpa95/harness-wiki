@@ -37,9 +37,29 @@ existe (eso es simplemente escribirlo donde toca).
 |---|---|
 | El propósito ya lo cubre un vault existente | No crear; enruta ahí |
 | Es un dominio nuevo | Sigue el ritual |
+| Plantilla sin estrenar (`ejemplo/` existe) y es el primer vault del usuario | **Modo renombrar** (abajo) |
 | El usuario no sabe dónde va algo concreto | No es un vault nuevo: es enrutamiento (Regla de oro) |
 
 ## Execution Steps
+
+### Modo renombrar — primer uso de la plantilla
+
+Si `ejemplo/` existe y el humano aún no tiene vaults, NO crees uno desde cero: **convierte el
+ejemplo en su primer vault**. Las preguntas previas vienen del grilling (skill `harness-guide`
+→ *Primer uso*: qué dominio, nombre, ¿trae notas o empieza de cero?). Después:
+
+1. `mv ejemplo <nombre>` — renombra la carpeta ANTES de tocar nada más.
+2. Grep de `ejemplo` en toda la raíz (`index.md`, `AGENTS.md`, `memory.md`, `.opencode/`,
+   `<nombre>/`) y actualiza cada referencia viva (los logs append-only NO se reescriben: añade
+   una línea nueva).
+3. Renombra `.opencode/agents/vault-ejemplo.md` → `vault-<slug>.md` y ajusta su `description`,
+   las variantes de `edit` y su cuerpo.
+4. Ajusta los ficheros internos del vault (`AGENTS.md`, `index.md`, `log.md`): nombre nuevo y
+   propósito real. La nota de muestra: bórrala o pídele al humano su primera nota de verdad.
+5. Alta en la raíz (Paso 2) y entrada en `memory.md`.
+6. **Reinicio de OpenCode** (tocaste `.opencode/`).
+
+A partir del segundo vault, el ritual es el flujo normal de abajo.
 
 ### Paso 0 — Antes de crear nada
 

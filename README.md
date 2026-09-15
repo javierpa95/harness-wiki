@@ -39,16 +39,10 @@ opencode
 
 1. Abre la carpeta clonada como **vault de Obsidian** (*Abrir carpeta como vault*).
 2. Arranca `opencode` dentro de la carpeta.
-3. El agente `obsidian` entra por defecto. Pregúntale: *"¿Cómo funciona esto?"* — cargará la
-   skill de onboarding y te lo explica de cero.
-
-Para añadir tu primer vault de dominio:
-
-```
-/vault crear <nombre> <para qué>
-```
-
-o simplemente: *"créame un vault para X"*.
+3. Dile al agente: **"quiero empezar"**. Te hará dos o tres preguntas — *¿qué quieres organizar?*,
+   *¿cómo lo llamamos?* — y **convertirá el vault de ejemplo en tu primer vault de verdad**:
+   renombra la carpeta, su subagente, los índices y los registros.
+4. Si luego quieres otro vault: `/vault crear <nombre> <para qué>` o *"créame un vault para X"*.
 
 ## Cómo está organizado
 
@@ -63,7 +57,7 @@ mi-cerebro/                      ← esta carpeta ES tu vault de Obsidian
 │   ├── agents/
 │   ├── commands/
 │   └── skills/
-└── ejemplo/                     # vault de dominio de muestra (bórralo cuando quieras)
+└── ejemplo/                     # tu primer vault: el onboarding lo renombra (ver abajo)
     ├── AGENTS.md
     ├── index.md
     └── log.md
@@ -97,6 +91,7 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 | Skill | Qué hace |
 |---|---|
 | `harness-guide` | Onboarding: te explica todo el sistema desde cero |
+| `obsidian-basics` | Las bases de Obsidian y cómo trabajar obsidian-friendly |
 | `create-vault` | Ritual completo de alta de un vault nuevo |
 | `harness-config` | Tocar la configuración de OpenCode sin romperla |
 | `opencode-permissions` | Cómo funcionan los permisos (incluye la trampa de rutas en Windows) |

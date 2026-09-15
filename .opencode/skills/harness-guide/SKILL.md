@@ -44,6 +44,23 @@ Un tema que profundizas (tu trabajo, un hobby, una materia que estudias). Cada v
 propio `AGENTS.md` (reglas que cambian respecto a la raíz), su `index.md` (catálogo) y su
 `log.md` (registro).
 
+## Primer uso: el grilling
+
+Si `ejemplo/` todavía existe, el sistema está **sin estrenar**. Cuando el humano diga "quiero
+empezar" (o pregunte cómo arrancar), hazle el grilling — **una pregunta cada vez, esperando
+respuesta**:
+
+1. **¿Qué quieres organizar o aprender primero?** — el dominio de su primer vault. Si duda,
+   dale 2-3 ejemplos concretos y pregunta de nuevo.
+2. **Nombre corto** para la carpeta — propón tú un slug en minúsculas (p. ej. "trabajo" →
+   `trabajo/`) y pide confirmación.
+3. **¿Empiezas de cero o trae notas de otro sitio?** — si trae, apunta el traspaso como
+   pendiente en el reporte; no lo mezcles con el alta.
+
+Con las respuestas, ejecuta la skill `create-vault` en su **modo renombrar**: convierte
+`ejemplo/` en `<nombre>/` (carpeta, subagente `vault-<slug>`, índices y registros). Si el
+usuario YA tiene vaults, no hay grilling: `create-vault` normal.
+
 ## Tu día a día (humano)
 
 Hablas con el orquestador `obsidian` (entra por defecto). Ejemplos de lo que le pides:
@@ -83,6 +100,7 @@ eso las relaciones y lo transversal las escribe él, nunca un subagente.
 | Skill | Cuándo |
 |-------|--------|
 | `harness-guide` | Esta: cuando alguien pregunta cómo funciona el sistema |
+| `obsidian-basics` | Cuando alguien pregunta qué es Obsidian o cómo trabajar obsidian-friendly |
 | `create-vault` | Al crear un vault nuevo |
 | `harness-config` | Al tocar la configuración de OpenCode |
 | `opencode-permissions` | Al ajustar permisos de agentes (incluye la trampa de rutas en Windows) |

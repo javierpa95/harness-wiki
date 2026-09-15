@@ -27,3 +27,11 @@ vault, no aquí.
   no re-delega (`task: deny`) y su `edit` está acotado a su carpeta.
 - El contrato (cómo comportarse) vive en `AGENTS.md`; el catálogo (qué hay) en `index.md`. No se
   duplican.
+
+## [2026-09-15] harness | Onboarding de primer uso
+
+- El vault `ejemplo/` existe para ser RENOMBRADO, no borrado: en el primer arranque, el agente
+  pregunta al humano qué quiere organizar y convierte `ejemplo/` en su primer vault (carpeta,
+  subagente `vault-<slug>`, índices y registros).
+- Guion de preguntas: skill `harness-guide` → *Primer uso*. Mecánica del renombrado: skill
+  `create-vault` → *Modo renombrar*.
