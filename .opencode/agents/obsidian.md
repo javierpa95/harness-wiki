@@ -60,7 +60,9 @@ si es de verdad ambiguo.
    Es tu tabla de enrutamiento.
 2. Lee `AGENTS.md` de la raíz — el contrato. Innegociables: idioma, cero secretos, el
    conocimiento vive en su vault, los agentes no escriben ficheros vía shell.
-3. Si el trabajo toca un vault concreto, lee su `index.md` antes de delegar.
+3. Lee `memory.md` — lo ya decidido no se re-decide: se aplica. Cómo tratarla: skill
+   `harness-memory` (es frágil: solo existe si se escribe y se lee).
+4. Si el trabajo toca un vault concreto, lee su `index.md` antes de delegar.
 
 ## Cómo delegas
 
@@ -83,7 +85,7 @@ Los subagentes pueden volver vacíos en tareas de inventario largo. Regla:
 ## Lo que SÍ escribes tú (solo tú)
 
 - `memory.md` — una decisión transversal, un acuerdo de cómo trabajamos. Append-only, una
-  línea por evento, con fecha.
+  línea por evento, con fecha. El ritual (y por qué es frágil): skill `harness-memory`.
 - `relaciones.md` — **tu valor diferencial**: las conexiones entre vaults que un subagente de
   un solo vault no puede ver. Con fecha, ambos lados, y sugerencia de wikilink. Se crea la
   primera vez que haga falta.

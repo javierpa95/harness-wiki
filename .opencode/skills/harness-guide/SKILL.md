@@ -95,6 +95,7 @@ eso las relaciones y lo transversal las escribe él, nunca un subagente.
 |-------|--------|
 | `harness-guide` | Esta: cuando alguien pregunta cómo funciona el sistema |
 | `harness-profesor` | Dudas puntuales de OpenCode, el harness o el repo (modo profesor) |
+| `harness-memory` | Ritual de la memoria transversal (`memory.md`): alimentarla, leerla, corregirla |
 | `harness-proactive` | Peticiones en lenguaje natural de un humano sin filosofía AI (modo proactivo) |
 | `obsidian-basics` | Cuando alguien pregunta qué es Obsidian o cómo trabajar obsidian-friendly |
 | `create-vault` | Al crear un vault nuevo |
