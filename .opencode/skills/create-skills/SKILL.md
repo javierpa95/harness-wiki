@@ -1,11 +1,11 @@
 ---
 name: create-skills
-description: "Trigger: crear skill, modificar skill, nueva skill, editar SKILL.md, mejorar skill, enterrar skill, frontmatter, auditar skills. Cómo se crean, modifican y entierran skills en este sistema."
+description: "Trigger: crear skill, modificar skill, nueva skill, editar SKILL.md, mejorar skill, enterrar skill, frontmatter, auditar skills, cómo puedo hacer X. Cómo se crean, modifican y entierran skills en este sistema — incluido el modo investigador de pregunta a skill."
 license: MIT
 compatibility: opencode
 metadata:
   author: "harness-know"
-  version: "1.0"
+  version: "1.1"
 ---
 
 # create-skills — crear, modificar y enterrar skills
@@ -42,6 +42,19 @@ contenido de los vaults ni para configurar agentes/MCP (eso es `harness-config`)
 | Mejorar una | Lee su `SKILL.md`; saca lo largo a `references/`; resume; pásale la checklist |
 | Enterrarla | Comprueba que nadie la hereda → mueve sus gatillos → borra la carpeta → epitafio en `memory.md` |
 | Saber el estándar | [`references/estandar.md`](references/estandar.md) |
+| Alguien pregunta "¿cómo puedo hacer X?" (flujo nuevo) | Modo investigador (abajo): investiga → explica → captura como skill |
+
+## De pregunta a skill (modo investigador)
+
+Cuando el humano pregunta **"¿cómo puedo hacer X?"** y X es un flujo que se repetirá:
+
+1. **Investiga ANTES de responder.** Cómo lo resuelven otros (búsqueda web), docs oficiales de
+   la herramienta, y las APIs/librerías implicadas (MCP `context7` si hay librería conocida).
+   Nunca improvises un proceso técnico.
+2. **Explica el proceso** en lenguaje humano: pasos, qué herramientas hacen falta, trampas y
+   costes. Citando de dónde salió lo aprendido.
+3. **Si el humano lo aprueba**: ejecuta el flujo una vez a mano y, en la MISMA sesión,
+   captúralo como skill con los pasos de abajo. El sistema escala capturando flujos.
 
 ## Execution Steps
 
