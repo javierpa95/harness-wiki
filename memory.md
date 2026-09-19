@@ -49,3 +49,15 @@ vault, no aquí.
 - Skill `harness-proactive`: con un humano que no sabe nada de AI, el agente ejecuta de
   principio a fin (nota, YAML de config.json, índices, validador, commit) sin preguntar más de
   una vez y sin jerga. Mandato cargado en el prompt del orquestador `obsidian`.
+
+## [2026-09-19] skills | Modo investigador y modo profesor
+
+- `create-skills` v1.1: ante "¿cómo puedo hacer X?" (flujo repetible) el agente investiga
+  PRIMERO (web, docs oficiales, APIs/context7), explica el proceso, y si se aprueba ejecuta una
+  vez y captura el flujo como skill en la misma sesión.
+- Skill `harness-profesor`: dudas puntuales sobre OpenCode, el harness o el repo, con ejemplos
+  reales de los ficheros y fuentes citadas; explica, no edita.
+
+## [2026-09-19] harness | Nombre del repo
+
+- Al publicar, el repo se llamará `harness-wiki` y será público (pendiente: crear remote y push).

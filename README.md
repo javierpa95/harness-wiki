@@ -93,6 +93,7 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 | Skill | Qué hace |
 |---|---|
 | `harness-proactive` | Modo proactivo: el humano habla en lenguaje natural, el agente ejecuta de principio a fin (para quien no sabe nada de AI) |
+| `harness-profesor` | Modo profesor: responde dudas de OpenCode, el harness o el repo, investigando antes de improvisar |
 | `harness-guide` | Onboarding: te explica todo el sistema desde cero |
 | `obsidian-basics` | Las bases de Obsidian y cómo trabajar obsidian-friendly |
 | `create-vault` | Ritual completo de alta de un vault nuevo |

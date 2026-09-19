@@ -39,7 +39,7 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
 - **🚀 Primera vez** → di al agente *"quiero empezar"*: te preguntará qué quieres organizar y renombrará `ejemplo/` a tu primer vault.
 
 - **🤖 ¿Cómo orquesto esto con agentes?** → `.opencode/` (agente `obsidian` + un `vault-*` por vault). Guía: skill `harness-guide`; tocar config: skill `harness-config`.
-- **🤔 ¿Cómo funciona esto? Explícamelo** → pregúntale al agente `opencode-expert`, o carga la skill `harness-guide`.
+- **🤔 ¿Cómo funciona esto? Explícamelo** → duda puntual: skill `harness-profesor`; tour completo: `harness-guide`; config técnica: agente `opencode-expert`.
 - **➕ ¿Cómo creo un vault nuevo?** → pide *"crea un vault para X"* o usa `/vault crear <nombre> <para qué>`; ejecuta la skill `create-vault`.
 
 ## 🎯 Regla de oro: dónde escribo cada cosa
