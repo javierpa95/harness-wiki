@@ -40,8 +40,9 @@ opencode
 1. Abre la carpeta clonada como **vault de Obsidian** (*Abrir carpeta como vault*).
 2. Arranca `opencode` dentro de la carpeta.
 3. Dile al agente: **"quiero empezar"**. Te hará dos o tres preguntas — *¿qué quieres organizar?*,
-   *¿cómo lo llamamos?* — y **convertirá el vault de ejemplo en tu primer vault de verdad**:
-   renombra la carpeta, su subagente, los índices y los registros.
+   *¿cómo lo llamamos?* — y convertirá el vault de ejemplo en tu primer vault de verdad:
+   renombra la carpeta, su subagente, los índices y los registros. De paso verifica el entorno
+   (Obsidian CLI, opcional), te deja tu primera nota escrita y registra el checklist de setup.
 4. Si luego quieres otro vault: `/vault crear <nombre> <para qué>` o *"créame un vault para X"*.
 
 ## Cómo está organizado
