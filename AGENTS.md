@@ -17,6 +17,7 @@ orientación lo contradice, **gana este**.
 | `AGENTS.md` | **Contrato** — cómo comportarse | raíz + los vaults donde las reglas *cambian* |
 | `index.md` | **Catálogo** — qué contiene esta carpeta | todos los vaults, y subcarpetas si ayuda |
 | `memory.md` | **Decisiones transversales** — append-only, una línea por evento | raíz |
+| `CAPTURA.md` | **Bandeja de entrada** — todo lo suelto del humano va aquí primero; el agente lo enruta después (*"ordena la captura"*) | raíz |
 | `README.md` | Portada para humanos (GitHub). No es contrato | raíz |
 
 **Gana el `AGENTS.md` más profundo.** El de un vault sobrescribe al de la raíz; el de una

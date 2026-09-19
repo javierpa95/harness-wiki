@@ -13,6 +13,10 @@ Tres frases, nada más:
 3. La raíz enruta; cada vault guarda un dominio. Ya tiene un vault de muestra que ahora
    vamos a convertir en el tuyo.
 
+Y una regla que enseña en cuanto acaba el alta: **`CAPTURA.md` (raíz) es su archivo
+principal** — todo lo suelto va ahí primero, sin pensar dónde va, y tú lo ordenas después
+cuando diga *"ordena la captura"*. Así no se le llena el vault de notas sueltas en mil sitios.
+
 ## Paso 1 — Grilling (una pregunta cada vez, esperando respuesta)
 
 1. **¿Qué quieres organizar o aprender primero?** — el dominio de su primer vault. Si duda,
@@ -71,6 +75,9 @@ Completar un pendiente después = tacharlo con una nueva entrada (nunca editar l
 ## Reglas del onboarding
 
 - Una pregunta cada vez; nunca una batería.
+- Presenta `CAPTURA.md` como EL archivo del humano: todo entra ahí primero, el agente lo
+  enruta después. Nunca sugieras crear notas sueltas en la raíz — eso es la basura que el
+  sistema evita.
 - Lo que falle NO bloquea: 🔲 y se sigue. Nada debe impedir tener su vault y su primera nota.
 - Cero jerga de harness: "lo dejé en tu vault", no "delegué en el subagente".
 - Al terminar, muestra la nota en Obsidian (si el CLI funciona: `obsidian read` o abre el

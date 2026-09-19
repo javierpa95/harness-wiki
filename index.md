@@ -41,6 +41,7 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
 - **🤖 ¿Cómo orquesto esto con agentes?** → `.opencode/` (agente `obsidian` + un `vault-*` por vault). Guía: skill `harness-guide`; tocar config: skill `harness-config`.
 - **🤔 ¿Cómo funciona esto? Explícamelo** → duda puntual: skill `harness-profesor`; tour completo: `harness-guide`; config técnica: agente `opencode-expert`.
 - **➕ ¿Cómo creo un vault nuevo?** → pide *"crea un vault para X"* o usa `/vault crear <nombre> <para qué>`; ejecuta la skill `create-vault`.
+- **📥 ¿Vaciar la cabeza?** → todo al [`CAPTURA.md`](CAPTURA.md) de la raíz, sin pensar dónde va; cuando quieras, *"ordena la captura"* y el agente enruta cada cosa a su vault.
 
 ## 🎯 Regla de oro: dónde escribo cada cosa
 
@@ -51,7 +52,7 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
 | Una decisión **transversal** o un acuerdo de cómo trabajamos | [`memory.md`](memory.md) (aquí, en la raíz) |
 | El **YAML de una nota** (tipo, estado, campos) | Lee los valores cerrados de [`config.json`](config.json); valida con `.opencode/scripts/check_schema.py` |
 | Un **secreto** (token, clave, password) | **NUNCA aquí.** Puntero a dónde vive, jamás el valor |
-| Algo **efímero** (una captura rápida sin clasificar) | Una nota de bandeja que revises pronto; luego se enruta a su vault |
+| Algo **efímero** (una captura rápida sin clasificar) | [`CAPTURA.md`](CAPTURA.md) — la bandeja única; luego dile al agente *"ordena la captura"* y lo enruta a su vault |
 
 > ⚠️ **La raíz no guarda conocimiento.** Si dudas entre dos sitios, decide esta tabla. Si sigue
 > siendo ambiguo, **pregunta** antes de escribir.
@@ -65,5 +66,6 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
       `vault-*`, `vault-crear`, `harness-auditor`; skills y comandos
 - [x] `config.json` + `.opencode/scripts/` — YAML de notas con valores cerrados y validación
       determinista (`check_schema.py`)
+- [x] `CAPTURA.md` — bandeja de entrada única del humano (GTD mínimo: él descarga, el agente ordena)
 - [ ] Añade tus vaults de dominio (skill `create-vault`)
 - [ ] `relaciones.md` — se crea la primera vez que el orquestador teje una conexión entre vaults

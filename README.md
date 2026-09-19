@@ -44,6 +44,10 @@ opencode
    renombra la carpeta, su subagente, los índices y los registros. De paso verifica el entorno
    (Obsidian CLI, opcional), te deja tu primera nota escrita y registra el checklist de setup.
 4. Si luego quieres otro vault: `/vault crear <nombre> <para qué>` o *"créame un vault para X"*.
+5. **A partir de ahora, tu archivo principal es `CAPTURA.md`** (raíz): ideas, tareas, cualquier
+   cosa suelta — todo entra ahí, sin pensar dónde va. Cuando quieras, dile al agente
+   *"ordena la captura"* y enruta cada cosa a su vault. Un solo punto de entrada = cero
+   basura dispersa por el vault.
 
 ## Cómo está organizado
 
@@ -53,6 +57,7 @@ mi-cerebro/                      ← esta carpeta ES tu vault de Obsidian
 ├── index.md                     # catálogo: qué hay y dónde (tabla de enrutamiento)
 ├── memory.md                    # decisiones transversales (append-only)
 ├── config.json                  # valores cerrados del YAML (tipos, estados, campos)
+├── CAPTURA.md                   # bandeja de entrada única: el humano descarga aquí, el agente ordena
 ├── README.md                    # esta portada
 ├── .opencode/                   # el harness: agentes, skills, comandos, config
 │   ├── opencode.jsonc
@@ -108,6 +113,7 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 | `json-canvas` | Archivos `.canvas` (tableros visuales) |
 | `obsidian-cli` | Automatizar Obsidian desde la terminal |
 | `defuddle` | Extraer contenido limpio de webs |
+| `zettelkasten-teoria` | Teoría del método Zettelkasten (Luhmann): notas fugaz/literatura/permanente, atomicidad, el enlace como valor — opcional, se usa si te convence |
 
 ## Personalización
 
@@ -124,6 +130,8 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 2. **Una sola fuente de verdad.** Si algo se duplica, divergen en una semana.
 3. **Nunca un secreto en una nota.** Punteros a dónde está la credencial, jamás el valor.
 4. **Los agentes proponen; tú decides.** Las decisiones importantes no se automatizan.
+5. **Un solo punto de captura.** Todo lo suelto entra por `CAPTURA.md`; el agente ayuda a
+   ordenarlo después. Capturar en muchos sitios es fabricar caos.
 
 ---
 
