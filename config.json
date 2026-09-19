@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "updated": "2026-09-19",
+  "nota": "Fuente legible por máquina de los VALORES cerrados del frontmatter (enums + campos por tipo). Los agentes y scripts la LEEN para escribir y auditar YAML sin cargar los contratos. Convención: los VALORES viven aquí; las REGLAS (qué significa cada cosa) en AGENTS.md/index.md. Añadir o cambiar un valor = editar aquí y documentarlo en el contrato en la MISMA sesión.",
+  "notas": {
+    "campos_obligatorios": ["title", "tipo", "updated", "tags"],
+    "tipos": [
+      "zettel",
+      "moc",
+      "proyecto",
+      "recurso",
+      "persona",
+      "diario",
+      "plantilla"
+    ],
+    "estados": [
+      "pendiente",
+      "en-curso",
+      "pausado",
+      "finalizado",
+      "permanente"
+    ],
+    "campos_por_tipo": {
+      "proyecto": ["area", "fecha_limite"],
+      "recurso": ["fuente", "url"],
+      "persona": ["rol", "relacion"]
+    },
+    "valores_cerrados": {
+      "relacion": ["amigo", "familiar", "mentor", "colega", "contacto"],
+      "rol": ["profesor", "alumno", "experto", "otro"],
+      "area": ["sin-asignar"]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-updated: 2026-09-15
+updated: 2026-09-19
 tags: [vault, ejemplo, indice]
 ---
 # 📗 Vault `ejemplo/` — catálogo
@@ -19,6 +19,8 @@ Vault de muestra. Aquí iría el conocimiento del dominio que le des.
 ## Cómo se escribe aquí
 
 - Enlaza notas del mismo vault con `[[wikilink]]`; para webs externas, `[texto](url)`.
-- Toda nota lleva frontmatter (al menos `tags`) y aparece en este catálogo.
+- Toda nota lleva frontmatter: `title`, `tipo`, `updated`, `tags` — los valores cerrados
+  (`tipo`, `estado`) salen de `config.json` (raíz) y el script `.opencode/scripts/check_schema.py`
+  lo valida.
 - Si el tema requiere profundidad que no es de este vault, **enlaza al vault que toque**
   (relación entre vaults) en vez de duplicar el contenido.

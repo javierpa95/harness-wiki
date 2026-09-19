@@ -1,6 +1,8 @@
 ---
 title: Una nota de muestra
-updated: 2026-09-15
+tipo: zettel
+estado: permanente
+updated: 2026-09-19
 tags:
   - ejemplo
   - muestra
@@ -25,8 +27,12 @@ que los wikilinks no se rompen si mueves la nota.
 
 ## Propiedades (frontmatter)
 
-Arriba, entre `---`, van las propiedades: `title`, `updated`, `tags`… Son buscables y filtrables
-desde Obsidian.
+Arriba, entre `---`, van las propiedades: `title`, `tipo`, `estado`, `updated`, `tags`… Son
+buscables y filtrables desde Obsidian.
+
+**Los valores no se improvisan**: `tipo` y `estado` solo admiten los valores cerrados de
+`config.json` (en la raíz). Tú no tienes que saberlo — díselo al agente en lenguaje natural
+("guarda esto") y él escribe el YAML correcto y lo valida con el script `check_schema.py`.
 
 ## Para qué sirve esto
 
