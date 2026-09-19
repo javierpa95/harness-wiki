@@ -1,5 +1,5 @@
 ---
-updated: 2026-09-15
+updated: 2026-09-19
 tags: [meta, raiz, memoria]
 ---
 # memory.md — decisiones transversales
@@ -35,3 +35,17 @@ vault, no aquí.
   subagente `vault-<slug>`, índices y registros).
 - Guion de preguntas: skill `harness-guide` → *Primer uso*. Mecánica del renombrado: skill
   `create-vault` → *Modo renombrar*.
+
+## [2026-09-19] harness | YAML determinista: valores cerrados en config.json
+
+- Los VALORES cerrados del frontmatter (tipos, estados, campos) viven en `config.json` (raíz);
+  los agentes lo leen y `check_schema.py` (.opencode/scripts/) valida de forma determinista.
+  Añadir/cambiar un valor = editar config.json + documentar en el contrato en la MISMA sesión.
+- El parser del validador acepta listas indentadas de Obsidian (`  - item`): chequear ítems de
+  lista ANTES de descartar líneas indentadas.
+
+## [2026-09-19] harness | Modo proactivo para humanos sin filosofía AI
+
+- Skill `harness-proactive`: con un humano que no sabe nada de AI, el agente ejecuta de
+  principio a fin (nota, YAML de config.json, índices, validador, commit) sin preguntar más de
+  una vez y sin jerga. Mandato cargado en el prompt del orquestador `obsidian`.

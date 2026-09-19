@@ -1,5 +1,5 @@
 ---
-updated: 2026-09-15
+updated: 2026-09-19
 tags: [meta, orientacion, raiz]
 ---
 # 📂 Mi cerebro — raíz
@@ -49,6 +49,7 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
 | Conocimiento de un **dominio concreto** (un tema que profundizas) | Su vault de dominio (`<vault>/`), y actualiza su `index.md` y `log.md` |
 | Una **relación, paralelo o contradicción** entre dos vaults | `relaciones.md` (lo escribe solo el orquestador `obsidian`; el conocimiento sigue en su vault) |
 | Una decisión **transversal** o un acuerdo de cómo trabajamos | [`memory.md`](memory.md) (aquí, en la raíz) |
+| El **YAML de una nota** (tipo, estado, campos) | Lee los valores cerrados de [`config.json`](config.json); valida con `.opencode/scripts/check_schema.py` |
 | Un **secreto** (token, clave, password) | **NUNCA aquí.** Puntero a dónde vive, jamás el valor |
 | Algo **efímero** (una captura rápida sin clasificar) | Una nota de bandeja que revises pronto; luego se enruta a su vault |
 
@@ -62,5 +63,7 @@ siguientes se añaden con `/vault crear <nombre> <para qué>`.
 - [x] `memory.md` — registro transversal
 - [x] `.opencode/` — harness de agentes: orquestador `obsidian` + `opencode-expert`, subagentes
       `vault-*`, `vault-crear`, `harness-auditor`; skills y comandos
+- [x] `config.json` + `.opencode/scripts/` — YAML de notas con valores cerrados y validación
+      determinista (`check_schema.py`)
 - [ ] Añade tus vaults de dominio (skill `create-vault`)
 - [ ] `relaciones.md` — se crea la primera vez que el orquestador teje una conexión entre vaults

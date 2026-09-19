@@ -1,5 +1,5 @@
 ---
-updated: 2026-09-15
+updated: 2026-09-19
 tags: [meta, raiz, harness, contrato]
 ---
 # AGENTS.md — contrato para agentes en la raíz
@@ -118,3 +118,14 @@ Dónde escribe cada cosa exactamente: [`index.md`](index.md) → *Regla de oro*.
 
 No lo improvises: existe la skill **`create-vault`** y el subagente `vault-crear`, que ejecutan
 el ritual completo (estructura, contrato, alta en la raíz, subagente, registros). Úsalo.
+
+## 8. YAML de notas: `config.json` y scripts
+
+- Los **VALORES cerrados** del frontmatter (tipos, estados, campos por tipo) viven en
+  [`config.json`](config.json) (raíz), legible por máquina. Los agentes lo LEEN para escribir
+  YAML; los scripts de [`.opencode/scripts/`](.opencode/scripts/) lo validan de forma
+  determinista (`check_schema.py`). Añadir o cambiar un valor = editar `config.json` y
+  documentar en el contrato en la MISMA sesión.
+- Con humanos sin filosofía AI: skill **`harness-proactive`** — el humano habla en lenguaje
+  natural, el agente ejecuta de principio a fin (YAML correcto, índices, validador, commit) y
+  responde sin jerga.

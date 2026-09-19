@@ -51,11 +51,13 @@ mi-cerebro/                      ← esta carpeta ES tu vault de Obsidian
 ├── AGENTS.md                    # contrato: cómo se comportan los agentes
 ├── index.md                     # catálogo: qué hay y dónde (tabla de enrutamiento)
 ├── memory.md                    # decisiones transversales (append-only)
+├── config.json                  # valores cerrados del YAML (tipos, estados, campos)
 ├── README.md                    # esta portada
 ├── .opencode/                   # el harness: agentes, skills, comandos, config
 │   ├── opencode.jsonc
 │   ├── agents/
 │   ├── commands/
+│   ├── scripts/                 # validadores deterministas (check_schema.py)
 │   └── skills/
 └── ejemplo/                     # tu primer vault: el onboarding lo renombra (ver abajo)
     ├── AGENTS.md
@@ -90,6 +92,7 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 
 | Skill | Qué hace |
 |---|---|
+| `harness-proactive` | Modo proactivo: el humano habla en lenguaje natural, el agente ejecuta de principio a fin (para quien no sabe nada de AI) |
 | `harness-guide` | Onboarding: te explica todo el sistema desde cero |
 | `obsidian-basics` | Las bases de Obsidian y cómo trabajar obsidian-friendly |
 | `create-vault` | Ritual completo de alta de un vault nuevo |
@@ -105,6 +108,8 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 
 ## Personalización
 
+- **Valores del YAML (tipos, estados, campos):** en `config.json` (raíz). El agente lo lee y
+  el script `check_schema.py` valida contra él. Cambia ahí, no en las notas sueltas.
 - **Modelos y proveedores:** en `~/.config/opencode/opencode.json` (global), no en este repo.
   No metas claves de API en ficheros versionados.
 - **MCP servers:** en `.opencode/opencode.jsonc`, bloque `mcp` (viene comentado como ejemplo).
