@@ -57,7 +57,7 @@ mi-cerebro/                      ← esta carpeta ES tu vault de Obsidian
 │   ├── opencode.jsonc
 │   ├── agents/
 │   ├── commands/
-│   ├── scripts/                 # validadores deterministas (check_schema.py)
+│   ├── scripts/                 # validadores deterministas (esquema, contratos, wikilinks)
 │   └── skills/
 └── ejemplo/                     # tu primer vault: el onboarding lo renombra (ver abajo)
     ├── AGENTS.md

@@ -13,9 +13,9 @@ Esta nota existe para que veas cómo se ve una nota del sistema.
 
 ## Wikilinks
 
-Los enlaces internos se escriben con doble corchete: vuelve al [catálogo del vault](index.md)
-o, dentro de Obsidian, usa `[[index]]`. Obsidian rastrea los renombrados automáticamente, así
-que los wikilinks no se rompen si mueves la nota.
+Los enlaces internos se escriben con doble corchete: vuelve al [[index|catálogo del vault]].
+Obsidian rastrea los renombrados automáticamente, así que los wikilinks no se rompen si mueves
+la nota (y `find_broken.py` detecta los que se rompen de verdad).
 
 ## Callouts
 

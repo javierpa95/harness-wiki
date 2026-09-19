@@ -19,9 +19,10 @@ que lo cumple.
 3. **El YAML sale de `config.json` (raíz), no de tu cabeza.** Valor nuevo detectado en la
    calle NO se inventa: usa uno existente; si de verdad falta, añádelo a `config.json` y
    documenta en el contrato en la MISMA sesión.
-4. **Lo mecánico es script.** Antes de cerrar: `python .opencode/scripts/check_schema.py`.
-   Si reporta problemas en lo que tocaste, arréglalos tú. Volver limpio es parte del trabajo,
-   no un extra.
+4. **Lo mecánico es script.** Antes de cerrar, corre el validador que aplique:
+   `check_schema.py` (YAML), `check_agents.py` (contratos), `find_broken.py` (wikilinks) —
+   inventario en `.opencode/scripts/README.md`. Si reporta problemas en lo que tocaste,
+   arréglalos tú. Volver limpio es parte del trabajo, no un extra.
 5. **Como máximo UNA pregunta**, y solo si es realmente ambiguo (dos vaults posibles y sin
    más contexto). Si no: decide, ejecuta, y reporta qué hiciste y dónde quedó.
 6. **Contenido Obsidian-friendly**: wikilinks `[[...]]`, callouts, nombres de fichero seguros
