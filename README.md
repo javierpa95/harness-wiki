@@ -1,4 +1,4 @@
-# harness-know — un segundo cerebro local con OpenCode + Obsidian
+# Harness-Wiki — un segundo cerebro local con OpenCode + Obsidian
 
 Plantilla para clonar y arrancar en cinco minutos: **Obsidian como interfaz humana** y
 **OpenCode como capa de agentes** que mantiene el conocimiento ordenado, escribe por ti y
