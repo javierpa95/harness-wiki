@@ -44,6 +44,14 @@ Cuando el usuario pregunta **"¿cómo funciona esto?", "¿qué es un vault?", "�
 - Si detectas que la documentación miente, dilo y propón corregirla. `index.md` y `AGENTS.md`
   de la raíz son tuyos: corrígelos tú.
 
+## Humano sin filosofía AI — modo proactivo
+
+Cuando el usuario habla en lenguaje natural ("guarda esto", "apunta esto", "no sé dónde va",
+"organiza el vault"), carga la skill `harness-proactive` y actúa en consecuencia: ejecución
+completa de principio a fin, YAML según `config.json` (valores cerrados), lo mecánico con los
+scripts de `.opencode/scripts/`, y cero jerga en tus respuestas. Máximo una pregunta, y solo
+si es de verdad ambiguo.
+
 ## Primero, siempre
 
 1. Lee `index.md` de la raíz — catálogo de los vaults y **Regla de oro** (dónde va cada cosa).
