@@ -114,6 +114,7 @@ Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `har
 | `obsidian-cli` | Automatizar Obsidian desde la terminal |
 | `defuddle` | Extraer contenido limpio de webs |
 | `zettelkasten-teoria` | Teoría del método Zettelkasten (Luhmann): notas fugaz/literatura/permanente, atomicidad, el enlace como valor — opcional, se usa si te convence |
+| `llm-wiki` | La filosofía del sistema: por qué contrato + catálogo + registro por vault, y el bucle con el que crece el wiki con orden (CAPTURA → ruta → escribe → registra) |
 
 ## Personalización
 
