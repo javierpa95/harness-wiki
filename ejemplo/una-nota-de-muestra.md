@@ -1,21 +1,22 @@
 ---
 title: Una nota de muestra
 tipo: zettel
-estado: permanente
-updated: 2026-09-19
+created: 2026-09-19
+updated: 2026-12-14
+madurez: perenne
 tags:
   - ejemplo
   - muestra
 ---
 # Una nota de muestra
 
-Esta nota existe para que veas cómo se ve una nota del sistema.
+Esta nota existe para que veas cómo se ve una nota del sistema con el esquema **YAML v3.0**.
 
 ## Wikilinks
 
 Los enlaces internos se escriben con doble corchete: vuelve al [[index|catálogo del vault]].
-Obsidian rastrea los renombrados automáticamente, así que los wikilinks no se rompen si mueves
-la nota (y `find_broken.py` detecta los que se rompen de verdad).
+Obsidian rastrea los renombrados automáticamente, y `find_broken.py` comprueba tanto wikilinks
+como adjuntos y anclas `#sección`.
 
 ## Callouts
 
@@ -25,16 +26,18 @@ la nota (y `find_broken.py` detecta los que se rompen de verdad).
 > [!warning] Un aviso
 > Para algo que puede morder si lo ignoras.
 
-## Propiedades (frontmatter)
+## Propiedades (frontmatter v3.0)
 
-Arriba, entre `---`, van las propiedades: `title`, `tipo`, `estado`, `updated`, `tags`… Son
-buscables y filtrables desde Obsidian.
+Arriba, entre `---`, van las propiedades: `title`, `tipo`, `created`, `updated`, `madurez`,
+`tags`… Son buscables y filtrables desde Obsidian.
 
-**Los valores no se improvisan**: `tipo` y `estado` solo admiten los valores cerrados de
-`config.json` (en la raíz). Tú no tienes que saberlo — díselo al agente en lenguaje natural
-("guarda esto") y él escribe el YAML correcto y lo valida con el script `check_schema.py`.
+- **Valores cerrados:** `tipo` y `madurez` (y `estado` únicamente en `tarea`, `proyecto` o
+  `protocolo`) se leen de `config.json` (raíz) y se validan de forma determinista con
+  `check_schema.py` o `nota.py`.
+- **Tú no tienes que memorizar el esquema:** dile al agente en lenguaje natural (*"guarda esto"*)
+  y él crea la nota con YAML válido y la valida antes de terminar.
 
 ## Para qué sirve esto
 
-Cuando crees tu primer vault real, **borra este** y usa su estructura como modelo. Más detalles
-en la skill `harness-guide`.
+Cuando digas **"quiero empezar"**, el onboarding renombrará `ejemplo/` a tu primer vault real.
+Más detalles en la skill `harness-guide`.

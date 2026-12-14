@@ -1,34 +1,161 @@
 {
-  "version": 1,
-  "updated": "2026-09-19",
-  "nota": "Fuente legible por máquina de los VALORES cerrados del frontmatter (enums + campos por tipo). Los agentes y scripts la LEEN para escribir y auditar YAML sin cargar los contratos. Convención: los VALORES viven aquí; las REGLAS (qué significa cada cosa) en AGENTS.md/index.md. Añadir o cambiar un valor = editar aquí y documentarlo en el contrato en la MISMA sesión.",
-  "notas": {
-    "campos_obligatorios": ["title", "tipo", "updated", "tags"],
+  "version": "3.0",
+  "updated": "2026-12-14",
+  "nota": "Fuente única legible por máquina del esquema YAML v3.0 (valores cerrados, migraciones y perfiles por vault). Los agentes y scripts (.opencode/scripts/_esquema.py) leen aquí; las reglas viven en AGENTS.md y .opencode/rules/yaml-y-plantillas.md.",
+  "schema_base": {
+    "requeridos_nueva_nota": ["tipo", "created"],
+    "fechas_canonicas": ["created", "updated"],
+    "fechas_legacy_aceptadas": ["fecha", "fecha_creacion", "fecha_actualizacion"],
+    "campos_transversales_validos": [
+      "title",
+      "tipo",
+      "created",
+      "updated",
+      "tags",
+      "aliases",
+      "madurez",
+      "estado",
+      "resumen",
+      "fuente",
+      "relacionados",
+      "cssclasses",
+      "publish"
+    ],
+    "estado_solo_para_tipos": ["tarea", "proyecto", "protocolo"],
+    "claves_prohibidas": [
+      "type",
+      "status",
+      "alias",
+      "date",
+      "tag",
+      "created_at",
+      "updated_at",
+      "Tipo",
+      "Estado",
+      "Fecha",
+      "Title",
+      "Tags",
+      "Aliases",
+      "Created",
+      "Updated"
+    ],
+    "migracion_alias": {
+      "type": "tipo",
+      "status": "estado",
+      "alias": "aliases",
+      "date": "created",
+      "fecha": "created",
+      "fecha_creacion": "created",
+      "fecha_actualizacion": "updated",
+      "created_at": "created",
+      "updated_at": "updated",
+      "tag": "tags"
+    },
+    "migracion_tipos_en": {
+      "note": "zettel",
+      "concept": "zettel",
+      "index": "moc",
+      "hub": "moc",
+      "resource": "recurso",
+      "topic": "tema",
+      "person": "persona",
+      "project": "proyecto",
+      "task": "tarea",
+      "book": "libro",
+      "template": "plantilla",
+      "status": "estado",
+      "tool": "herramienta"
+    },
+    "migracion_madurez": {
+      "semilla": "semilla",
+      "seed": "semilla",
+      "borrador": "semilla",
+      "brote": "brote",
+      "seedling": "brote",
+      "en-revision": "brote",
+      "perenne": "perenne",
+      "permanente": "perenne",
+      "evergreen": "perenne",
+      "madura": "perenne"
+    },
+    "tipos_obsidian": {
+      "created": "date",
+      "updated": "date",
+      "fecha_limite": "date",
+      "tags": "list",
+      "aliases": "list",
+      "relacionados": "list",
+      "cssclasses": "list",
+      "publish": "boolean"
+    }
+  },
+  "comun": {
     "tipos": [
       "zettel",
       "moc",
-      "proyecto",
       "recurso",
+      "todo",
+      "tema",
       "persona",
-      "diario",
-      "plantilla"
+      "proyecto",
+      "tarea",
+      "libro",
+      "plantilla",
+      "estado",
+      "herramienta"
     ],
     "estados": [
       "pendiente",
       "en-curso",
+      "bloqueado",
       "pausado",
-      "finalizado",
-      "permanente"
+      "completado",
+      "archivado",
+      "cancelado"
     ],
-    "campos_por_tipo": {
-      "proyecto": ["area", "fecha_limite"],
-      "recurso": ["fuente", "url"],
-      "persona": ["rol", "relacion"]
-    },
     "valores_cerrados": {
-      "relacion": ["amigo", "familiar", "mentor", "colega", "contacto"],
-      "rol": ["profesor", "alumno", "experto", "otro"],
-      "area": ["sin-asignar"]
+      "madurez": ["semilla", "brote", "perenne"],
+      "prioridad": ["alta", "media", "baja"],
+      "relacion": ["amigo", "familiar", "mentor", "colega", "contacto", "colaborador"],
+      "rol": ["profesor", "alumno", "experto", "autor", "colaborador", "otro"],
+      "estado_lectura": ["por-leer", "leyendo", "leido", "abandonado"]
+    },
+    "campos_por_tipo": {
+      "zettel": ["madurez"],
+      "moc": ["area", "resumen"],
+      "recurso": ["fuente", "url", "autor"],
+      "todo": ["prioridad", "fecha_limite"],
+      "tema": ["area", "madurez"],
+      "persona": ["rol", "relacion"],
+      "proyecto": ["estado", "area", "fecha_limite", "prioridad"],
+      "tarea": ["estado", "prioridad", "fecha_limite", "proyecto"],
+      "libro": ["autor", "anio", "estado_lectura", "isbn"],
+      "plantilla": ["aplica_a"],
+      "estado": ["ambito", "resumen"],
+      "herramienta": ["url", "categoria"]
     }
+  },
+  "vaults": {
+    "ejemplo": "comun"
+  },
+  "busqueda": {
+    "excluir_dirs": [
+      ".git",
+      ".obsidian",
+      ".trash",
+      ".opencode",
+      ".agents",
+      ".stfolder",
+      ".stversions",
+      "node_modules",
+      "__pycache__",
+      ".venv",
+      "venv",
+      "_local",
+      "_no-sync",
+      "_artefactos",
+      "_archivo"
+    ],
+    "excluir_archivos": []
   }
 }

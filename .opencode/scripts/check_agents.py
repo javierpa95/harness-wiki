@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """
-check_agents.py — Integridad del harness: que la documentación no mienta.
+check_agents.py — Integridad estructural del harness (raíz y vaults).
 
-Comprueba la estructura que el contrato promete:
-  - Raíz: config.json válido + AGENTS.md / index.md / README.md presentes.
-  - Cada vault (carpeta con AGENTS.md): index.md y log.md presentes; AGENTS.md con fecha
-    `updated:` y sin quedar obsoleto respecto a la última edición del vault.
+Comprueba:
+  - Raíz: inventario mínimo v2 (AGENTS.md, CLAUDE.md, index.md, CONTEXTO_ACTIVO.md,
+    memory.md, TODO.md, CAPTURA.md, README.md, ROADMAP.md, config.json),
+    CLAUDE.md real (no symlink), AGENTS.md < 24 KB y config.json válido.
+  - Cada vault (carpeta con AGENTS.md): AGENTS.md, index.md, log.md y TODO.md presentes;
+    AGENTS.md con fecha updated:.
+
 Uso:
-    python .opencode/scripts/check_agents.py            # raíz + todos los vaults
+    python .opencode/scripts/check_agents.py
     python .opencode/scripts/check_agents.py --vault ejemplo
-Solo stdlib. Exit 1 si hay problemas.
+Solo stdlib. Exit 1 si hay problemas estructurales.
 """
+from __future__ import annotations
+
 import argparse
 import json
 import os
@@ -19,16 +24,32 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.stdout.reconfigure(encoding="utf-8")
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-RAIZ = Path(__file__).resolve().parent.parent.parent
-SKIP_DIRS = {".obsidian", ".git", ".trash", ".opencode", ".stfolder", ".stversions",
-             "node_modules", "__pycache__", "_local", "_no-sync"}
-RAIZ_REQUERIDA = ["AGENTS.md", "index.md", "README.md", "config.json"]
-VAULT_REQUERIDOS = ["AGENTS.md", "index.md", "log.md"]
+from _esquema import RAIZ, SKIP_DIRS, vaults_de_la_raiz  # noqa: E402
+
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
+
+RAIZ_REQUERIDA = [
+    "AGENTS.md",
+    "CLAUDE.md",
+    "index.md",
+    "CONTEXTO_ACTIVO.md",
+    "memory.md",
+    "TODO.md",
+    "CAPTURA.md",
+    "README.md",
+    "ROADMAP.md",
+    "config.json",
+]
+VAULT_REQUERIDOS = ["AGENTS.md", "index.md", "log.md", "TODO.md"]
+MAX_AGENTS_BYTES = 24 * 1024
 
 
-def ultima_edicion(vault: Path):
+def ultima_edicion(vault: Path) -> tuple[datetime, str]:
     """(fecha, fichero) del .md modificado más reciente dentro del vault."""
     latest, latest_f = datetime.min, ""
     for raiz_dir, dirs, files in os.walk(vault):
@@ -43,10 +64,43 @@ def ultima_edicion(vault: Path):
     return latest, latest_f
 
 
-def check_vault(vault: Path):
+def check_raiz(raiz: Path = RAIZ) -> tuple[list[str], list[str]]:
+    problemas: list[str] = []
+    notas: list[str] = []
+
+    for nombre in RAIZ_REQUERIDA:
+        if not (raiz / nombre).is_file():
+            problemas.append(f"raíz: falta {nombre}")
+
+    claude_md = raiz / "CLAUDE.md"
+    if claude_md.exists() and claude_md.is_symlink():
+        problemas.append("raíz: CLAUDE.md no debe ser symlink (copia mínima para Windows)")
+
+    agents_md = raiz / "AGENTS.md"
+    if agents_md.is_file():
+        sz = agents_md.stat().st_size
+        if sz >= MAX_AGENTS_BYTES:
+            problemas.append(f"raíz: AGENTS.md supera tope de 24 KB ({sz} bytes)")
+        elif sz > 16 * 1024:
+            notas.append(f"AGENTS.md por encima del objetivo 10-14 KB ({sz / 1024:.1f} KB)")
+
+    cfg_path = raiz / "config.json"
+    if cfg_path.is_file():
+        try:
+            cfg = json.loads(cfg_path.read_text(encoding="utf-8"))
+            if "schema_base" not in cfg or "comun" not in cfg:
+                problemas.append("raíz: config.json no tiene estructura v3.0 (schema_base/comun)")
+        except json.JSONDecodeError as exc:
+            problemas.append(f"raíz: config.json no es JSON válido: {exc}")
+
+    return problemas, notas
+
+
+def check_vault(vault: Path) -> tuple[list[str], list[str]]:
     """Devuelve (problemas_estructurales, notas_informativas)."""
-    problemas = []
-    notas = []
+    problemas: list[str] = []
+    notas: list[str] = []
+
     for nombre in VAULT_REQUERIDOS:
         if not (vault / nombre).is_file():
             problemas.append(f"falta {nombre}")
@@ -60,60 +114,51 @@ def check_vault(vault: Path):
         else:
             fecha = datetime.strptime(m.group(1), "%Y-%m-%d")
             ultima, fichero = ultima_edicion(vault)
-            # Informativo, no estructural: las reglas no caducan con la actividad del
-            # contenido — la deriva de la doc es tarea del agente harness-auditor.
-            dias = (ultima.date() - fecha.date()).days
-            if dias > 0:
-                notas.append(
-                    f"AGENTS.md sin tocar {dias} días (última edición del vault: {fichero})")
+            if ultima > datetime.min:
+                dias = (ultima.date() - fecha.date()).days
+                if dias > 0:
+                    notas.append(
+                        f"AGENTS.md sin tocar {dias} días (última edición del vault: {fichero})"
+                    )
     return problemas, notas
 
 
-def main():
-    ap = argparse.ArgumentParser()
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description="Integridad estructural del harness y vaults.")
     ap.add_argument("--vault", default="", help="un vault concreto (carpeta con AGENTS.md)")
-    args = ap.parse_args()
+    ap.add_argument("--raiz", default="", help="ruta alternativa de raíz (útil para tests)")
+    args = ap.parse_args(argv)
 
-    problemas = []
+    raiz = Path(args.raiz).resolve() if args.raiz else RAIZ
+    problemas_raiz, notas_raiz = check_raiz(raiz)
 
-    # --- Raíz ---
-    for nombre in RAIZ_REQUERIDA:
-        if not (RAIZ / nombre).is_file():
-            problemas.append(f"raíz: falta {nombre}")
-    try:
-        json.loads((RAIZ / "config.json").read_text(encoding="utf-8"))
-    except FileNotFoundError:
-        pass  # ya reportado arriba
-    except json.JSONDecodeError as e:
-        problemas.append(f"raíz: config.json no es JSON válido: {e}")
-
-    # --- Vaults ---
     if args.vault:
-        vaults = [RAIZ / args.vault]
+        vaults = [raiz / args.vault]
+        if not vaults[0].is_dir():
+            print(f"NO EXISTE el vault: {vaults[0]}")
+            return 1
     else:
-        vaults = sorted(d for d in RAIZ.iterdir()
-                        if d.is_dir() and not d.name.startswith(".")
-                        and (d / "AGENTS.md").is_file())
-    if args.vault and not vaults[0].is_dir():
-        print(f"NO EXISTE el vault: {vaults[0]}")
-        return 1
+        vaults = vaults_de_la_raiz(raiz)
 
     informes = {v.name: check_vault(v) for v in vaults}
 
-    print(f"HARNESS: {RAIZ.name}")
-    if problemas:
-        print(f"Raíz: ⚠️  " + " · ".join(problemas))
+    print(f"HARNESS: {raiz.name}")
+    if problemas_raiz:
+        print("Raíz: ⚠️  " + " · ".join(problemas_raiz))
     else:
         print("Raíz: ✅")
+    for n in notas_raiz:
+        print(f"  ℹ️  raíz: {n}")
+
     for nombre, (probs, notas) in informes.items():
         if probs:
             print(f"{nombre}: ⚠️  " + " · ".join(probs))
         else:
-            print(f"{nombre}: ✅ contrato e índices al día")
+            print(f"{nombre}: ✅ contrato, índice, registro y TODO al día")
         for n in notas:
             print(f"  ℹ️  {nombre}: {n}")
 
-    total = len(problemas) + sum(len(p) for p, _ in informes.values())
+    total = len(problemas_raiz) + sum(len(p) for p, _ in informes.values())
     if total:
         print(f"\nCOMPATIBILIDAD: {total} problema(s)")
         return 1
