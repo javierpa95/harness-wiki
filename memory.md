@@ -1,24 +1,33 @@
 ---
-updated: 2026-09-19
+updated: 2026-12-14
 tags: [meta, raiz, memoria]
 ---
-# memory.md — decisiones transversales
+# memory.md — memoria transversal del sistema
 
-Registro **append-only**: una línea por evento, con fecha. Lo escribe **solo el orquestador**
-(`obsidian`); los subagentes no tocan este fichero.
+**Qué entra aquí:** decisiones que cruzan más de un vault y acuerdos duraderos sobre cómo
+trabajamos (arquitectura, convenciones, cambios de harness, aprendizajes). El conocimiento de un
+dominio vive en su vault; la actividad diaria, en `<vault>/log.md`; las tareas pendientes, en
+[`TODO.md`](TODO.md).
 
-**Qué entra aquí:** decisiones que cruzan más de un vault o que cambian *cómo trabajamos*
-(cambios de harness, acuerdos de proceso, reglas nuevas). El conocimiento de un dominio va a su
-vault, no aquí.
-
-**Formato de cada entrada:**
-
-```
-## [AAAA-MM-DD] decisión | hallazgo
-- Qué se decidió, por qué, y qué implica. Una línea por idea.
-```
+**Regla operativa completa:** [`.opencode/rules/memoria.md`](.opencode/rules/memoria.md) y skill
+`harness-memory`. Lo escribe **solo el orquestador** (nunca los subagentes `vault-*`).
 
 ---
 
-_Aún sin entradas: este registro nace contigo. La primera decisión que tomes con el agente
-(cómo nombras los vaults, qué idioma usas, qué flujos capturas) entra aquí._
+## Decisiones vigentes
+
+<!-- Bloque EDITABLE y limpio: foto actual de las decisiones activas (una línea por decisión).
+     Al cambiar o revocar una decisión, actualiza aquí Y añade una entrada en ## Registro. -->
+
+_Aún sin decisiones vigentes: la primera entrada nace al completar el onboarding._
+
+---
+
+## Registro
+
+<!-- Bloque ESTRICTAMENTE APPEND-ONLY: nunca editar ni borrar líneas pasadas.
+     Formato: - [YYYY-MM-DD] tipo | resumen concreto
+     Tipos cerrados: decision | acuerdo | harness | aprendizaje | pendiente | resuelto
+     Rotación periódica de entradas antiguas con: python .opencode/scripts/memoria.py rotar -->
+
+_Aún sin entradas: este registro nace contigo._

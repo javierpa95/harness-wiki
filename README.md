@@ -1,149 +1,163 @@
-# Harness-Wiki — un segundo cerebro local con OpenCode + Obsidian
+# Harness-Wiki — segundo cerebro local multi-harness sobre Obsidian
 
-Plantilla para clonar y arrancar en cinco minutos: **Obsidian como interfaz humana** y
-**OpenCode como capa de agentes** que mantiene el conocimiento ordenado, escribe por ti y
-teje conexiones entre temas.
+Plantilla **local-first** (licencia MIT) para combinar **Obsidian como interfaz humana** con una
+**capa de agentes multi-harness** (**OpenCode**, **Antigravity / T3 Code** y **Claude Code**) y un
+**motor determinista en Python** (solo biblioteca estándar) que mantiene tu conocimiento ordenado,
+validado y enlazado.
 
-Sin servidores, sin nube, sin cuentas. Todo vive en tu disco.
+Sin servidores, sin nube, sin cuentas y sin imponer proveedores ni modelos de IA. Todo vive en tu
+disco en Markdown y JSON planos.
 
-> **Local-first.** Este repo está pensado para funcionar en local, sin sincronización. Si más
-> adelante quieres replicarlo entre dispositivos, es tu decisión; la plantilla no asume ninguna.
+> **Filosofía intacta:** la raíz enruta y coordina; los vaults guardan el conocimiento.
+> **Tú decides qué y por qué; los agentes ejecutan el cómo.**
 
 ## ¿Qué problema resuelve?
 
-Un vault de notas normal se convierte en un cementerio: capturas mucho, no revisas nada, y a
-los seis meses tienes 400 notas que no se hablan entre sí. Esta plantilla le pone **agentes**
-delante para que:
+Un vault de notas normal acaba convirtiéndose en un cementerio: capturas mucho, revisas poco y a
+los meses tienes cientos de notas huérfanas con formatos inconsistentes. Harness-Wiki añade:
 
-- Cada cosa vaya a su sitio sin que tú lo decidas cada vez.
-- Las notas se enlacen entre sí (conexiones que tú no ves a simple vista).
-- Las decisiones de "cómo trabajamos" queden registradas, no en tu cabeza.
-
-El humano sigue al mando: **tú decides qué y por qué; el agente ejecuta el cómo.**
+- **Enrutamiento claro** (`index.md` + `CAPTURA.md` única + un subagente acotado por vault).
+- **Foco y memoria entre sesiones** (`CONTEXTO_ACTIVO.md` con tope de 3 frentes, `memory.md` en
+  dos bloques y `TODO.md` con control de caducidad).
+- **Validación determinista** (`config.json` v3.0 + scripts Python sin dependencias externas):
+  los agentes no improvisan YAML ni rompen enlaces en silencio.
+- **Portabilidad multi-harness**: puedes abrir el mismo repositorio en OpenCode, Antigravity,
+  T3 Code o Claude Code obedeciendo el mismo contrato canónico (`AGENTS.md`).
 
 ## Requisitos
 
 | Herramienta | Para qué | Nota |
 |---|---|---|
-| [OpenCode](https://opencode.ai) | Capa de agentes | Indispensable |
-| [Obsidian](https://obsidian.md) | Interfaz visual de las notas | Muy recomendable; el repo funciona sin él |
-| Git | Versionado y compartir | Opcional pero recomendado |
+| Harness compatible | Capa de agentes: [OpenCode](https://opencode.ai), Antigravity / T3 Code o Claude Code | Elige el que prefieras (o alterna entre ellos) |
+| [Obsidian](https://obsidian.md) | Interfaz visual de notas y grafo | Muy recomendable; el repo funciona también sin él |
+| Python 3.10+ | Scripts deterministas, búsqueda FTS5 y MCP `vaultgraph` | Solo stdlib — cero `pip install` |
+| Git | Versionado, historial y rollback seguro | Recomendado (opcional) |
 
-## Arranque en 5 minutos
+## Arranque en < 10 minutos
 
 ```bash
 git clone <url-de-este-repo> mi-cerebro
 cd mi-cerebro
-opencode
 ```
 
-1. Abre la carpeta clonada como **vault de Obsidian** (*Abrir carpeta como vault*).
-2. Arranca `opencode` dentro de la carpeta.
-3. Dile al agente: **"quiero empezar"**. Te hará dos o tres preguntas — *¿qué quieres organizar?*,
-   *¿cómo lo llamamos?* — y convertirá el vault de ejemplo en tu primer vault de verdad:
-   renombra la carpeta, su subagente, los índices y los registros. De paso verifica el entorno
-   (Obsidian CLI, opcional), te deja tu primera nota escrita y registra el checklist de setup.
-4. Si luego quieres otro vault: `/vault crear <nombre> <para qué>` o *"créame un vault para X"*.
-5. **A partir de ahora, tu archivo principal es `CAPTURA.md`** (raíz): ideas, tareas, cualquier
-   cosa suelta — todo entra ahí, sin pensar dónde va. Cuando quieras, dile al agente
-   *"ordena la captura"* y enruta cada cosa a su vault. Un solo punto de entrada = cero
-   basura dispersa por el vault.
+1. **Abre la carpeta como vault de Obsidian** (*Abrir carpeta como vault*).
+2. **Abre tu harness en la carpeta raíz** (`opencode`, Claude Code, Antigravity o T3 Code).
+3. **Di al agente: *"quiero empezar"***.
+   - Al detectar un arranque limpio (`ejemplo/` presente o `agentes.json` con modelos en `null`),
+     el agente inicia el onboarding guiado (`harness-guide`):
+     1. Te ayuda a rellenar tus modelos preferidos en [`agentes.json`](agentes.json) y ejecutar
+        `python .opencode/scripts/sync_agentes.py` (nunca metemos claves API en el repo).
+     2. Te pregunta qué quieres organizar y **renombra `ejemplo/`** a tu primer vault real
+        (carpeta, `AGENTS.md`, `index.md`, `log.md`, `TODO.md`, `config.json` y subagente).
+     3. Crea tu primera nota validada y registra la primera entrada en [`memory.md`](memory.md).
+4. **Crea más vaults cuando los necesites:** pide *"crea un vault para X"* o usa
+   `/vault crear <nombre> <para qué>` (skill `create-vault`).
+5. **Ritmo diario:**
+   - Todo lo suelto de tu cabeza → [`CAPTURA.md`](CAPTURA.md) (luego pide *"ordena la captura"*).
+   - Tus 1–3 prioridades de hoy → [`CONTEXTO_ACTIVO.md`](CONTEXTO_ACTIVO.md).
+   - Tareas y deuda trazable → [`TODO.md`](TODO.md) (raíz) o `<vault>/TODO.md` (dominio).
 
-## Cómo está organizado
+## Soporte multi-harness
 
-```
-mi-cerebro/                      ← esta carpeta ES tu vault de Obsidian
-├── AGENTS.md                    # contrato: cómo se comportan los agentes
-├── index.md                     # catálogo: qué hay y dónde (tabla de enrutamiento)
-├── memory.md                    # decisiones transversales (append-only)
-├── config.json                  # valores cerrados del YAML (tipos, estados, campos)
-├── CAPTURA.md                   # bandeja de entrada única: el humano descarga aquí, el agente ordena
-├── README.md                    # esta portada
-├── .opencode/                   # el harness: agentes, skills, comandos, config
+Un único contrato canónico ([`AGENTS.md`](AGENTS.md)) gobierna a todos los harnesses:
+
+| Harness | Punto de entrada | Seguridad y guardrails | Config técnica |
+|---|---|---|---|
+| **OpenCode** | `.opencode/opencode.jsonc` + `.opencode/agents/` | Permisos duros por agente (`edit` acotado por vault, `task: deny` en subagentes) | Agente primario `harness-expert` |
+| **Antigravity / T3 Code** | `AGENTS.md` + `.agents/` (`rules/`, `skills.json`, `plugins/`) | Hook determinista `.agents/scripts/guard_pre_tool.py` + MCP local `vaultgraph` | Skill `harness-config` |
+| **Claude Code** | [`CLAUDE.md`](CLAUDE.md) (copia mínima → `AGENTS.md`) | Contrato canónico + validación por scripts | Skill `harness-config` |
+
+Los modelos se configuran **una sola vez** en [`agentes.json`](agentes.json) (5 roles:
+`orquestador`, `vault`, `ejecutor`, `auditor`, `harness`, todos con `model: null` por defecto) y
+se propagan con `python .opencode/scripts/sync_agentes.py`.
+
+## Mapa del repositorio
+
+```text
+mi-cerebro/                        ← carpeta raíz (tu vault contenedor de Obsidian)
+├── AGENTS.md                      # contrato canónico multi-harness (§2 carga condicional)
+├── CLAUDE.md                      # puntero mínimo para Claude Code (copia, no symlink)
+├── index.md                       # catálogo raíz y Regla de oro de enrutamiento
+├── CONTEXTO_ACTIVO.md             # foco de trabajo (máx. 3 casillas + regla de congelación)
+├── memory.md                      # Decisiones vigentes + Registro append-only
+├── TODO.md                        # tareas y deuda del harness / transversales
+├── CAPTURA.md                     # bandeja única del humano (los agentes no vuelcan deuda aquí)
+├── config.json                    # esquema YAML v3.0 (valores cerrados y perfiles por vault)
+├── agentes.json                   # fuente única de roles y modelos (model: null por defecto)
+├── ROADMAP.md                     # packs opcionales previstos para v2.1+ (_panel/, etc.)
+├── README.md                      # esta portada
+├── .opencode/                     # capa OpenCode + núcleo compartido de scripts, reglas y skills
 │   ├── opencode.jsonc
-│   ├── agents/
-│   ├── commands/
-│   ├── scripts/                 # validadores deterministas (esquema, contratos, wikilinks)
-│   └── skills/
-└── ejemplo/                     # tu primer vault: el onboarding lo renombra (ver abajo)
+│   ├── agents/                    # obsidian, harness-expert, vault-*, vault-crear, harness-auditor
+│   ├── commands/                  # /vault, /audita
+│   ├── mcp/                       # vaultgraph.py (6 verbos locales: estado, huecos, impacto...)
+│   ├── rules/                     # memoria.md, yaml-y-plantillas.md, tareas.md
+│   ├── scripts/                   # _esquema.py, check_schema.py, nota.py, buscar.py, check_sistema.py...
+│   ├── skills/                    # catálogo de skills (ver CATALOGO.md)
+│   └── skills-archivadas/         # archivo cauteloso de skills jubiladas
+├── .agents/                       # puente nativo para Antigravity / T3 Code
+│   ├── skills.json
+│   ├── rules/obsidian-bootstrap.md
+│   ├── plugins/obsidian-vault/    # plugin.json, hooks.json, mcp_config.json
+│   └── scripts/                   # guard_pre_tool.py, run_mcp.py
+└── ejemplo/                       # vault de arranque (el onboarding lo renombra a tu primer vault)
     ├── AGENTS.md
     ├── index.md
-    └── log.md
+    ├── log.md
+    └── TODO.md
 ```
-
-**La raíz no guarda conocimiento: enruta.** El saber vive dentro de cada vault de dominio
-(`ejemplo/`, y los que tú crees). Así el agente sabe siempre dónde mirar y dónde escribir.
 
 ## Cómo funciona la orquestación
 
+```text
+obsidian (orquestador primario)
+   ├── @vault-ejemplo    → ejemplo/          (edit acotado a su carpeta, task: deny)
+   ├── @vault-<tu-vault> → <tu-vault>/       (un subagente por vault)
+   ├── harness-expert    → experto técnico multi-harness (OpenCode, .agents/, CLAUDE.md, T3 Code)
+   ├── vault-crear       → ritual completo de alta de un vault nuevo
+   └── harness-auditor   → audita contratos, índices y salud (solo lectura)
 ```
-obsidian (agente primario — se abre con Tab)
-   ├── @vault-ejemplo    → ejemplo/
-   ├── @vault-<tu-vault> → <tu-vault>/
-   ├── opencode-expert   → experto en OpenCode y en este vault (otro primario)
-   ├── vault-crear       → alta de un vault nuevo
-   └── harness-auditor   → audita que la documentación no mienta
-```
 
-- **Un orquestador + un subagente por vault.** El orquestador enruta y teje; los subagentes
-  solo escriben en su carpeta (permiso duro, no convención).
-- **Un subagente no re-delega.** Si una tarea cruza dos vaults, el orquestador lanza dos en
-  paralelo y cruza él los resultados.
-- **El conocimiento vive en su vault.** Lo transversal (decisiones, relaciones) lo escribe
-  solo el orquestador.
+- **Un orquestador + un subagente por vault:** los subagentes apuntan al `AGENTS.md` de su vault
+  (nunca lo copian) y no re-delegan. Si una tarea cruza vaults, el orquestador coordina en
+  paralelo y teje conexiones en `relaciones.md`.
+- **Motor determinista:** todo lo repetible o verificable (esquema YAML v3.0, enlaces rotos,
+  búsqueda FTS5, caducidad de tareas, sincronía de `agentes.json`, rotación de `memory.md`) se
+  ejecuta con scripts de `.opencode/scripts/`, nunca "a ojo".
 
-Detalle completo en `AGENTS.md`, y la explicación para humanos en la skill `harness-guide`.
+## Personalización y evolución
 
-## Skills incluidas
+- **Esquema YAML v3.0:** edita [`config.json`](config.json) (tipos, estados, perfiles por vault) y
+  valida con `python .opencode/scripts/check_schema.py --all`.
+- **Modelos y proveedores:** edita [`agentes.json`](agentes.json) y ejecuta `sync_agentes.py`;
+  las claves API viven siempre en la configuración global de tu harness, **nunca** en este repo.
+- **Roadmap (v2.1+):** el tablero visual `_panel/`, la evaluación de memoria (`eval_memoria.py`),
+  el pack multi-máquina/Syncthing y la cabina avanzada T3 Code están documentados en
+  [`ROADMAP.md`](ROADMAP.md) como packs opcionales para mantener el núcleo ligero.
 
-| Skill | Qué hace |
-|---|---|
-| `harness-proactive` | Modo proactivo: el humano habla en lenguaje natural, el agente ejecuta de principio a fin (para quien no sabe nada de AI) |
-| `harness-profesor` | Modo profesor: responde dudas de OpenCode, el harness o el repo, investigando antes de improvisar |
-| `harness-memory` | El ritual de la memoria transversal: se alimenta al decidir, se lee al arrancar, se corrige sin editar el pasado |
-| `harness-guide` | Onboarding: te explica todo el sistema desde cero |
-| `obsidian-basics` | Las bases de Obsidian y cómo trabajar obsidian-friendly |
-| `create-vault` | Ritual completo de alta de un vault nuevo |
-| `harness-config` | Tocar la configuración de OpenCode sin romperla |
-| `opencode-permissions` | Cómo funcionan los permisos (incluye la trampa de rutas en Windows) |
-| `create-skills` | Cómo crear, mejorar y enterrar skills |
-| `handoff` | Compactar una sesión larga en un traspaso |
-| `obsidian-markdown` | Sintaxis de Obsidian (wikilinks, callouts, propiedades…) |
-| `obsidian-bases` | Bases (vistas tipo base de datos) |
-| `json-canvas` | Archivos `.canvas` (tableros visuales) |
-| `obsidian-cli` | Automatizar Obsidian desde la terminal |
-| `defuddle` | Extraer contenido limpio de webs |
-| `zettelkasten-teoria` | Teoría del método Zettelkasten (Luhmann): notas fugaz/literatura/permanente, atomicidad, el enlace como valor — opcional, se usa si te convence |
-| `llm-wiki` | La filosofía del sistema: por qué contrato + catálogo + registro por vault, y el bucle con el que crece el wiki con orden (CAPTURA → ruta → escribe → registra) |
-
-## Personalización
-
-- **Valores del YAML (tipos, estados, campos):** en `config.json` (raíz). El agente lo lee y
-  el script `check_schema.py` valida contra él. Cambia ahí, no en las notas sueltas.
-- **Modelos y proveedores:** en `~/.config/opencode/opencode.json` (global), no en este repo.
-  No metas claves de API en ficheros versionados.
-- **MCP servers:** en `.opencode/opencode.jsonc`, bloque `mcp` (viene comentado como ejemplo).
-- **Quite lo que no use:** las skills y los comandos son archivos; borra lo que sobre.
-
-## Filosofía (para humanos)
+## Filosofía (5 principios)
 
 1. **El conocimiento vive en su vault**, no en la raíz. La raíz enruta.
-2. **Una sola fuente de verdad.** Si algo se duplica, divergen en una semana.
-3. **Nunca un secreto en una nota.** Punteros a dónde está la credencial, jamás el valor.
-4. **Los agentes proponen; tú decides.** Las decisiones importantes no se automatizan.
-5. **Un solo punto de captura.** Todo lo suelto entra por `CAPTURA.md`; el agente ayuda a
-   ordenarlo después. Capturar en muchos sitios es fabricar caos.
+2. **Una sola fuente de verdad.** Contratos, valores cerrados y modelos nunca se duplican.
+3. **Nunca un secreto en una nota.** Punteros a dónde vive la credencial, jamás su valor.
+4. **Cautela y control humano.** Los agentes proponen y ejecutan lo mecánico; archivan antes de
+   borrar; tú decides lo importante.
+5. **Fronteras limpias.** `CAPTURA.md` es tuya; `TODO.md` es deuda trazable; `CONTEXTO_ACTIVO.md`
+   limita el foco a 3 frentes; `memory.md` conserva lo que debe sobrevivir entre sesiones.
 
 ---
 
 ## English quickstart
 
-A local-first template that combines **Obsidian** (human interface) and **OpenCode** (agent
-layer) into a second brain. Clone it, open the folder as an Obsidian vault, run `opencode`,
-and ask the default `obsidian` agent *"how does this work?"*.
+**Harness-Wiki** is a local-first, MIT-licensed second brain template combining **Obsidian** with
+a **multi-harness agent layer** (**OpenCode**, **Antigravity / T3 Code**, and **Claude Code**) and
+a zero-dependency Python validation/search engine.
 
-No cloud, no sync, no accounts — everything lives on your disk. See `AGENTS.md` for the
-agent contract and the `harness-guide` skill for the full walkthrough.
+Clone the repo, open the folder as an Obsidian vault, launch your preferred agent harness in the
+root directory, and say *"quiero empezar"* (or *"I want to get started"*). The onboarding flow
+helps you configure your own models in `agentes.json` (`model: null` by default — no vendor
+lock-in) and rename `ejemplo/` into your first real domain vault. See `AGENTS.md` for the
+canonical contract and `ROADMAP.md` for planned v2.1+ optional packs.
 
 ## Licencia
 

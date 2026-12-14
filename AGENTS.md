@@ -1,132 +1,175 @@
 ---
-updated: 2026-09-19
+updated: 2026-12-14
 tags: [meta, raiz, harness, contrato]
 ---
-# AGENTS.md — contrato para agentes en la raíz
+# AGENTS.md — contrato canónico de la raíz
 
-**Normas comunes a todos los agentes que trabajan aquí.** Canónico. Si algún otro fichero de
-orientación lo contradice, **gana este**.
+**Normas comunes a todos los agentes que trabajan aquí, en cualquier harness** (OpenCode,
+Antigravity, T3 Code o Claude Code). Si otro fichero de orientación lo contradice, **gana este**.
 
-> Esto es el **contrato**: cómo comportarse. El **catálogo** (qué hay y dónde) está en
-> [`index.md`](index.md), que es la otra mitad y no se repite aquí.
+> Este fichero es el **contrato** (cómo comportarse). El **catálogo y la Regla de oro** (qué hay
+> y dónde va cada cosa) viven en [`index.md`](index.md) y no se repiten aquí.
 
-## 1. Qué fichero manda
+## 1. Jerarquía de ficheros (qué fichero manda)
 
-| Fichero | Rol | Dónde |
-|---------|-----|-------|
-| `AGENTS.md` | **Contrato** — cómo comportarse | raíz + los vaults donde las reglas *cambian* |
-| `index.md` | **Catálogo** — qué contiene esta carpeta | todos los vaults, y subcarpetas si ayuda |
-| `memory.md` | **Decisiones transversales** — append-only, una línea por evento | raíz |
-| `CAPTURA.md` | **Bandeja de entrada** — todo lo suelto del humano va aquí primero; el agente lo enruta después (*"ordena la captura"*) | raíz |
-| `README.md` | Portada para humanos (GitHub). No es contrato | raíz |
+| Fichero (raíz) | Rol | Quién escribe |
+|---|---|---|
+| [`AGENTS.md`](AGENTS.md) | **Contrato canónico** — reglas universales | Orquestador / humano |
+| [`CLAUDE.md`](CLAUDE.md) | Puntero mínimo para Claude Code (copia, no symlink; gana `AGENTS.md`) | Espejo de `AGENTS.md` |
+| [`index.md`](index.md) | **Catálogo raíz** — inventario de vaults y Regla de oro | Orquestador |
+| [`CONTEXTO_ACTIVO.md`](CONTEXTO_ACTIVO.md) | **Foco activo** — máx. 3 casillas + regla de congelación | Humano u orquestador |
+| [`memory.md`](memory.md) | **Memoria transversal** — `Decisiones vigentes` + `Registro` append-only | Solo orquestador |
+| [`TODO.md`](TODO.md) | **Deuda y tareas del harness / transversales** (caduca >120 d) | Humano u orquestador |
+| [`CAPTURA.md`](CAPTURA.md) | **Bandeja única del humano** — entrada rápida sin clasificar | Solo añade el humano |
+| [`config.json`](config.json) | **Esquema YAML v3.0** — valores cerrados y perfiles por vault | Cambio explícito + scripts |
+| [`agentes.json`](agentes.json) | **Fuente única de roles y modelos** (`model: null` por defecto) | Usuario / `harness-expert` |
+| [`README.md`](README.md) / [`ROADMAP.md`](ROADMAP.md) | Portada humana y packs previstos v2.1+ (no son contrato) | Documentación |
 
-**Gana el `AGENTS.md` más profundo.** El de un vault sobrescribe al de la raíz; el de una
-subcarpeta, al del vault. Es el fichero *más cercano al trabajo* el que sabe cómo se trabaja ahí.
+**Dentro de cada vault (`<vault>/`):** cuatro ficheros base — `AGENTS.md` (solo lo que cambia
+respecto a la raíz), `index.md` (catálogo), `log.md` (registro append-only) y `TODO.md` (tareas
+de ese dominio).
 
-**No pongas un `AGENTS.md` en cada carpeta.** El único criterio para crear uno:
+**Regla de profundidad:** **gana el `AGENTS.md` más profundo** (vault sobrescribe a raíz;
+subcarpeta a vault). **No pongas un `AGENTS.md` en cada carpeta**; créalo solo si el agente debe
+comportarse *distinto* que en la carpeta padre. Un contrato desactualizado miente con autoridad y
+gana por profundidad.
 
-> ### ¿Un agente trabajando aquí debe comportarse **distinto** que en la carpeta padre?
+## 2. Tabla de carga condicional (qué leer al empezar)
 
-Si la respuesta es no, esa carpeta no necesita contrato — como mucho un `index.md`. Un contrato
-desactualizado no es neutro: **miente con autoridad, y encima gana por profundidad.**
+**No leas todo el repositorio por defecto.** En consultas puntuales carga solo lo necesario:
 
-## 2. Al empezar
+| Situación / petición | Qué leer obligatorio | Qué NO cargar salvo necesidad |
+|---|---|---|
+| **Arranque limpio** (`ejemplo/` existe o `agentes.json` con modelos `null`) o *"quiero empezar"* | `harness-guide` + `references/primer-uso.md` + `index.md` | Resto de skills o notas |
+| **Consulta puntual** sobre un tema o nota | `index.md` raíz → `index.md` del vault (o `buscar.py` / MCP `vaultgraph`) | `memory.md`, `TODO.md`, `CONTEXTO_ACTIVO.md`, otros vaults |
+| **Inicio de sesión / retomar trabajo** | `index.md` raíz + `CONTEXTO_ACTIVO.md` + `## Decisiones vigentes` de `memory.md` | Historial completo de `memory.md` ni todos los vaults |
+| **Crear o editar notas** en un vault | `<vault>/AGENTS.md` + `<vault>/index.md` + bloque aplicable de `config.json` | Otros vaults, `ROADMAP.md`, historial de `memory.md` |
+| **Ordenar bandeja** (*"ordena la captura"*) | `CAPTURA.md` + `index.md` raíz (Regla de oro) + `index.md` de vaults destino | Notas individuales no implicadas |
+| **Decisión transversal / cambio de harness** | `memory.md` (vigentes + cola) + `.opencode/rules/memoria.md` + `harness-config` | Notas de dominio |
+| **Tareas y deuda** (*"pendientes"*, *"¿qué caducó?"*) | `TODO.md` (raíz / vault) o `python .opencode/scripts/todo.py --check` | Historial de logs |
+| **Auditoría o salud del sistema** | `check_sistema.py`, `check_schema.py`, `check_agents.py`, `sync_agentes.py --check` | Revisión manual antes del diagnóstico |
 
-1. Lee [`index.md`](index.md) de la raíz (catálogo y Regla de oro).
-2. Lee el `index.md` de la carpeta donde vas a trabajar (qué hay).
-3. Lee el `AGENTS.md` más profundo que aplique (cómo se trabaja).
+## 3. Commits (genéricos y atómicos)
 
-## 3. Commits
+Git es **recomendado pero opcional**. Si el repo tiene Git activo, el agente que hace el trabajo
+commitea — o agrupa commits con `cierre_sesion.py` si el usuario prefiere revisar antes.
 
-El agente que hace el trabajo es el que lo commitea. Si no lo haces tú, no lo hace nadie.
-
-### Formato
-
-```
+```text
 tipo(ámbito): qué se hizo, en imperativo y en minúscula
 ```
 
-| Tipo | Cuándo |
-|------|--------|
-| `feat` | nota nueva |
-| `docs` | ampliar o editar una nota existente |
-| `fix` | corregir algo que estaba mal |
-| `refactor` | reorganizar: mover, renombrar, dividir |
-| `chore` | mantenimiento: `.gitignore`, índices, permisos |
+| Tipo | Cuándo usarlo |
+|---|---|
+| `feat` | Nota nueva, vault nuevo o capacidad nueva del harness |
+| `docs` | Ampliar, aclarar o corregir notas o documentación |
+| `fix` | Corregir un error, enlace roto, YAML inválido o fallo de script |
+| `refactor` | Reorganizar, mover, renombrar o archivar sin perder contenido |
+| `chore` | Mantenimiento: índices, `.gitignore`, permisos, rotación de memoria |
 
-El **ámbito** es la parte del vault que tocaste. Es lo que más valor aporta al leer el
-historial de un vistazo.
+El **ámbito** es libre y descriptivo (nombre del vault, `harness`, `scripts`, `skills`, `raiz`),
+sin vocabularios cerrados privados.
 
+```text
+feat(estudio): añadir zettel sobre repaso espaciado
+fix(scripts): corregir detección de anclas en Windows
+chore(memoria): rotar entradas antiguas de memory.md
 ```
-feat(ejemplo): añadir nota sobre modelos mixtos
-docs(ejemplo): ampliar el apartado de fuentes
-fix(harness): corregir el permiso de edición del subagente
-chore(harness): actualizar el .gitignore
-```
 
-### Reglas
-
-- **Commit atómico.** Un commit = un cambio con sentido propio. Si lo que hiciste necesita
-  una "y" en el mensaje, probablemente son dos commits.
-- **Commitea antes de cerrar la sesión.** No acumules trabajo sin guardar.
-- **Nunca dejes cambios sin commitear al terminar.**
+- **Commit atómico:** un commit = una unidad coherente (si necesita *"y"*, son dos commits).
+- **Un solo repo en la raíz:** nunca ejecutar `git init` dentro de un vault.
+- **Nunca `git push --force`** ni reescritura destructiva del historial sin instrucción explícita.
 
 ## 4. Innegociables
 
-- **Idioma: español.** En notas y en conversación (cambiable en tu fork; sé consistente).
-- **Nunca un secreto en un fichero de notas.** Punteros a dónde está la credencial, jamás el
-  valor. El conocimiento se comparte y se versiona; las claves no.
-- **El conocimiento vive en su vault, no en la raíz.** La raíz enruta.
-- **Agentes no escriben ficheros vía shell** (redirecciones `>`, `Set-Content`, `Out-File`,
-  `WriteAllText`): un fallo a medias corrompe el fichero. Para contenido, SIEMPRE las
-  herramientas de edición del harness; bash lee y ejecuta, no escribe.
-- **Los `.venv` nunca dentro del vault**, y los notebooks se guardan **sin salidas**.
+1. **Idioma: español** por defecto en notas y conversación (cambiable en tu fork; consistente).
+2. **Nunca un secreto en ningún fichero versionado.** Cero tokens, API keys ni credenciales
+   (`.env*`, `credentials/`, `*.key`, `*.pem`). Punteros a dónde vive la credencial, jamás su valor.
+3. **El conocimiento vive en su vault, nunca en la raíz.** La raíz enruta y coordina.
+4. **Nunca escribir ficheros vía shell.** Prohibido modificar archivos con `>`, `>>`,
+   `Set-Content`, `Out-File`, `WriteAllText`, `tee` o heredocs a disco: un fallo a medias corrompe
+   el fichero. La shell lee y ejecuta herramientas; para contenido, usa **siempre** las
+   herramientas nativas de edición del harness.
+5. **Una edición a la vez por fichero.** No lances ediciones paralelas sobre el mismo archivo; lee
+   el estado actual antes de editar y verifica en disco si algo falló a medias.
+6. **Higiene de entornos:** nunca `.venv/` dentro de un vault; notebooks sin salidas; temporales
+   fuera de Git (`.opencode/state/`, `_local/`, `_no-sync/`, `_artefactos/`).
 
-## 5. Agentes (`.opencode/agents/`)
+## 5. Cautela en refactor, foco y memoria transversal
 
-**Un orquestador primario (`obsidian`) + un subagente por vault.**
+- **Cautela en refactor (no borrar a ciegas):** archiva antes de destruir (p. ej.
+  `.opencode/skills-archivadas/` para skills jubiladas). Antes de mover o renombrar notas, mide
+  referencias (`buscar.py` / MCP `vaultgraph` → `impacto`) y pasa `find_broken.py` después. Todo
+  borrado (`rm`, `del`, `Remove-Item`) requiere confirmación explícita.
+- **Foco activo (`CONTEXTO_ACTIVO.md`):** máximo **3 casillas activas**. Para abrir una cuarta,
+  cierra o congela una de las tres moviendo su siguiente paso a `TODO.md`. Casilla sin avance >14
+  días → proponer reactivar o congelar.
+- **Memoria transversal (`memory.md`):** dos bloques — `## Decisiones vigentes` (editable, foto
+  actual) + `## Registro` (estrictamente append-only: `- [YYYY-MM-DD] tipo | resumen`, con tipos
+  `decision`, `acuerdo`, `harness`, `aprendizaje`, `pendiente`, `resuelto`). Solo escribe el
+  orquestador. Rotación de entradas antiguas con `memoria.py rotar` según
+  [`.opencode/rules/memoria.md`](.opencode/rules/memoria.md).
 
-El prompt de un `vault-x` **apunta** al `AGENTS.md` del vault ("léelo y obedece"), **nunca lo
-copia**, y es deliberadamente fino (~20 líneas: arranque + mandatos duros de permiso). Duplicar
-un contrato está prohibido: es fabricar una segunda verdad que diverge.
+## 6. Arquitectura multi-harness y `agentes.json`
 
-- **OpenCode no lanza agentes "desde dentro" de un vault**: los agentes se descubren solo del
-  config de la raíz y del global. Por eso la identidad vive en el vault (su contrato, que el
-  subagente lee) y el enrutamiento en la raíz.
-- **Cada `vault-x` tiene `edit` acotado a su carpeta** (permiso duro, no convención) y
-  `task: deny` — un subagente no re-orquesta. Lo transversal (`memory.md`) lo escribe solo
-  `obsidian`.
-- Skills del harness en `.opencode/skills/` de la raíz. Guía para tocar config: skill
-  `harness-config`.
+Un único núcleo funciona de forma nativa en tres familias de harnesses sin duplicar contratos:
 
-| Agente | Modo | Qué hace | Cuándo usarlo |
-|--------|------|----------|---------------|
-| `obsidian` | primary | Orquestador: enruta según la Regla de oro, delega en los `vault-*`, escribe lo transversal (`memory.md`), teje relaciones y explica el sistema a quien empieza (uso; la config técnica va a `opencode-expert`) | Por defecto (Tab) |
-| `opencode-expert` | primary | Experto en OpenCode y en este vault: mantiene la config, crea skills, y explica el sistema a quien empieza | Dudas de config o "¿cómo funciona esto?" |
-| `vault-*` | subagent | Uno por vault: lee el `AGENTS.md` del vault y obedece; solo escribe en su carpeta | Delegado por `obsidian`, o directo con `@vault-x` |
-| `vault-crear` | subagent | Ritual completo de alta de un vault nuevo | Al pedir un vault nuevo |
-| `harness-auditor` | subagent | Compara `index.md` y contratos contra la realidad de las carpetas (solo lee, reporta) | Tras crear/renombrar carpetas, o al sospechar que la doc miente |
+| Harness | Entrada | Seguridad / guardrails |
+|---|---|---|
+| **OpenCode** | `.opencode/opencode.jsonc` + `.opencode/agents/` | Permisos duros (`edit` acotado por vault, `task: deny` en subagentes) |
+| **Antigravity / T3 Code** | `AGENTS.md` + `.agents/` (`rules/`, `skills.json`, `plugins/`) | Hook determinista `.agents/scripts/guard_pre_tool.py` + MCP `vaultgraph` |
+| **Claude Code** | `CLAUDE.md` → `AGENTS.md` | Contrato canónico + skill `harness-config` (sin selector de agente) |
 
-Dónde escribe cada cosa exactamente: [`index.md`](index.md) → *Regla de oro*.
+- **Fuente única de roles (`agentes.json` + `sync_agentes.py`):** 5 roles (`orquestador`, `vault`,
+  `ejecutor`, `auditor`, `harness`) con **`model: null` por defecto** para no imponer proveedores.
+  El usuario rellena sus modelos y ejecuta `sync_agentes.py`; `sync_agentes.py --check` verifica
+  sincronía.
+- **Agentes principales y subagentes:**
+  - `obsidian` (primary): enruta según `index.md`, delega en `vault-*`, escribe `memory.md` y
+    `relaciones.md`, detecta arranque limpio y guía onboarding.
+  - `harness-expert` (primary): experto técnico multi-harness (`agentes.json`, `.opencode/` y
+    trampa de permisos en Windows, `.agents/` + `guard_pre_tool.py`, `CLAUDE.md`, T3 Code —
+    `delegate_task` vs `t3_thread_launch`). En harnesses sin selector de agente primario, este
+    conocimiento vive en la skill **`harness-config`**.
+  - `vault-*` (subagent): uno por vault; **apunta** al `<vault>/AGENTS.md` (nunca lo copia), tiene
+    `edit` acotado a su carpeta y `task: deny`.
+  - `vault-crear` (subagent) / skill `create-vault`: ritual completo de alta de un vault nuevo
+    (carpeta, `AGENTS.md`, `index.md`, `log.md`, `TODO.md`, alta raíz, `config.json`, subagente).
+  - `harness-auditor` (subagent): solo lectura; contrasta contratos e índices contra el disco.
+- **Onboarding automático:** si existe `ejemplo/` o `agentes.json` tiene modelos en `null` (o el
+  usuario dice *"quiero empezar"*), guía el arranque con `harness-guide` +
+  `references/primer-uso.md`.
 
-## 6. Memoria del sistema
+## 7. `TODO.md` y `CAPTURA.md` (frontera de trabajo)
 
-- `memory.md` (raíz) — decisiones **transversales** y acuerdos de cómo trabajamos. Append-only,
-  una línea por evento, con fecha. Lo escribe solo el orquestador.
-- Cada vault puede tener su propio registro (`log.md`) y su contrato si sus reglas cambian.
+| Fichero | Quién añade | Qué entra |
+|---|---|---|
+| [`CAPTURA.md`](CAPTURA.md) | **Solo el humano** | Ideas, recados y pensamientos sueltos (se procesa solo al pedir *"ordena la captura"*) |
+| [`TODO.md`](TODO.md) | Humano u orquestador | Tareas y deuda del **harness** o **transversal** (`- [ ] [YYYY-MM-DD] ...`) |
+| `<vault>/TODO.md` | Humano o `vault-*` | Tareas y deuda de **ese dominio** (`- [ ] [YYYY-MM-DD] ...`) |
 
-## 7. Añadir un vault nuevo
+- **Prohibido volcar deuda de agentes en `CAPTURA.md`.** Todo pendiente detectado por un agente va
+  a `TODO.md` (raíz o vault) con fecha.
+- **Caducidad (>120 días):** `todo.py --check` señala tareas envejecidas para ejecutar, replantear
+  o descartar explícitamente con el humano.
 
-No lo improvises: existe la skill **`create-vault`** y el subagente `vault-crear`, que ejecutan
-el ritual completo (estructura, contrato, alta en la raíz, subagente, registros). Úsalo.
+## 8. Esquema YAML v3.0 (`config.json` y motor determinista)
 
-## 8. YAML de notas: `config.json` y scripts
+Los valores cerrados del frontmatter viven en [`config.json`](config.json) (v3.0) y se validan con
+un motor único compartido (`.opencode/scripts/_esquema.py`, solo stdlib Python):
 
-- Los **VALORES cerrados** del frontmatter (tipos, estados, campos por tipo) viven en
-  [`config.json`](config.json) (raíz), legible por máquina. Los agentes lo LEEN para escribir
-  YAML; los scripts de [`.opencode/scripts/`](.opencode/scripts/) lo validan de forma
-  determinista (`check_schema.py`). Añadir o cambiar un valor = editar `config.json` y
-  documentar en el contrato en la MISMA sesión.
-- Con humanos sin filosofía AI: skill **`harness-proactive`** — el humano habla en lenguaje
-  natural, el agente ejecuta de principio a fin (YAML correcto, índices, validador, commit) y
-  responde sin jerga.
+- **Requeridos en toda nota nueva (`schema_base.requeridos_nueva_nota`):** `tipo` y `created`
+  (`YYYY-MM-DD`). Fechas canónicas: `created`, `updated` (se aceptan temporalmente fechas legacy
+  `fecha`, `fecha_creacion`, `fecha_actualizacion`).
+- **Tipos base (`comun.tipos`):** `zettel`, `moc`, `recurso`, `todo`, `tema`, `persona`,
+  `proyecto`, `tarea`, `libro`, `plantilla`, `estado`, `herramienta`.
+- **`estado` acotado:** solo válido para `estado_solo_para_tipos` (`tarea`, `proyecto`,
+  `protocolo`). Las notas de conocimiento usan `madurez` cuando aplique.
+- **Claves prohibidas:** nunca `type`, `status`, `alias`, `date` ni claves con mayúsculas
+  (`migracion_alias`, `migracion_tipos_en` y `migracion_madurez` asisten la normalización).
+- **Perfiles por vault:** `config.json` → `vaults` mapea cada vault a su perfil (por defecto
+  `"comun"`). Cambiar valores = editar `config.json` y documentarlo en la misma sesión.
+- **Scripts deterministas:** `nota.py` (`crear`, `validar`, `normalizar`, `types-json`),
+  `check_schema.py` (`--all`, `--vault`, `--ratchet`, `--out`), `check_sistema.py`, `find_broken.py`,
+  `buscar.py` y MCP `vaultgraph.py`.
+- **Con humanos no técnicos:** aplica **`harness-proactive`** — ejecuta el ciclo completo (YAML,
+  índices, validación, commit) y responde sin jerga.
