@@ -3,8 +3,13 @@
 Thumbs.db
 desktop.ini
 
-# --- Cachés generadas por herramientas (no contenido) ---
+# --- Cachés y estado local del harness (no versionados) ---
 .atl/
+.opencode/state/
+_artefactos/
+_local/
+_no-sync/
+_private/
 
 # --- Entornos y cachés de Python ---
 .venv/
@@ -22,11 +27,12 @@ __pycache__/
 .obsidian/
 .trash/
 
-# --- Secretos (nunca versionados) ---
+# --- Secretos y credenciales (nunca versionados) ---
 .env
 .env.*
+credentials/
 *.key
 *.pem
 
-# --- Conflictos de sincronización (si algún día usas sync) ---
+# --- Conflictos de sincronización ---
 *.sync-conflict-*

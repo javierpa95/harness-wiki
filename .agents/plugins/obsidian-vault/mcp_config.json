@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "vaultgraph": {
+      "command": "python",
+      "args": [".agents/scripts/run_mcp.py"],
+      "description": "Servidor MCP local de Harness-Wiki (estado, huecos, impacto, deuda, esquema, buscar). Solo stdlib Python."
+    }
+  }
+}

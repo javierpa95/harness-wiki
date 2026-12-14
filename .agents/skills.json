@@ -1,0 +1,88 @@
+{
+  "version": "2.0",
+  "updated": "2026-12-14",
+  "skills_root": ".opencode/skills",
+  "catalogo": ".opencode/skills/CATALOGO.md",
+  "skills": [
+    {
+      "name": "harness-guide",
+      "path": ".opencode/skills/harness-guide/SKILL.md",
+      "triggers": ["quiero empezar", "onboarding", "cómo funciona", "qué es un vault"]
+    },
+    {
+      "name": "harness-config",
+      "path": ".opencode/skills/harness-config/SKILL.md",
+      "triggers": ["agentes.json", "sync_agentes", "permisos", "opencode", "t3 code", ".agents", "guard_pre_tool", "CLAUDE.md"]
+    },
+    {
+      "name": "harness-memory",
+      "path": ".opencode/skills/harness-memory/SKILL.md",
+      "triggers": ["memory.md", "decisión transversal", "rotar memoria", "decisiones vigentes"]
+    },
+    {
+      "name": "harness-proactive",
+      "path": ".opencode/skills/harness-proactive/SKILL.md",
+      "triggers": ["guarda esto", "apunta esto", "no sé dónde va", "ordena el vault"]
+    },
+    {
+      "name": "harness-profesor",
+      "path": ".opencode/skills/harness-profesor/SKILL.md",
+      "triggers": ["explícame", "por qué", "duda del harness"]
+    },
+    {
+      "name": "create-vault",
+      "path": ".opencode/skills/create-vault/SKILL.md",
+      "triggers": ["crear vault", "nuevo vault", "renombrar ejemplo"]
+    },
+    {
+      "name": "create-skills",
+      "path": ".opencode/skills/create-skills/SKILL.md",
+      "triggers": ["crear skill", "mejorar skill", "archivar skill"]
+    },
+    {
+      "name": "git-vault",
+      "path": ".opencode/skills/git-vault/SKILL.md",
+      "triggers": ["commit", "cierre de sesión", "git", "historial"]
+    },
+    {
+      "name": "llm-wiki",
+      "path": ".opencode/skills/llm-wiki/SKILL.md",
+      "triggers": ["filosofía", "llm-wiki", "cómo crece el wiki"]
+    },
+    {
+      "name": "zettelkasten",
+      "path": ".opencode/skills/zettelkasten/SKILL.md",
+      "triggers": ["zettelkasten", "nota atómica", "basb", "madurez", "moc"]
+    },
+    {
+      "name": "obsidian-basics",
+      "path": ".opencode/skills/obsidian-basics/SKILL.md",
+      "triggers": ["obsidian", "wikilinks", "grafo"]
+    },
+    {
+      "name": "obsidian-markdown",
+      "path": ".opencode/skills/obsidian-markdown/SKILL.md",
+      "triggers": ["callout", "embed", "propiedades"]
+    },
+    {
+      "name": "obsidian-bases",
+      "path": ".opencode/skills/obsidian-bases/SKILL.md",
+      "triggers": ["bases", ".base", "vista tabla"]
+    },
+    {
+      "name": "json-canvas",
+      "path": ".opencode/skills/json-canvas/SKILL.md",
+      "triggers": ["canvas", ".canvas", "tablero visual"]
+    },
+    {
+      "name": "obsidian-cli",
+      "path": ".opencode/skills/obsidian-cli/SKILL.md",
+      "triggers": ["obsidian cli", "automatizar obsidian"]
+    },
+    {
+      "name": "defuddle",
+      "path": ".opencode/skills/defuddle/SKILL.md",
+      "triggers": ["extraer web", "defuddle", "artículo web"]
+    }
+  ]
+}

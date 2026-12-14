@@ -1,0 +1,12 @@
+{
+  "version": "2.0",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "write|edit|replace_file_content|write_to_file|bash|run_command|shell",
+        "command": ["python", ".agents/scripts/guard_pre_tool.py"],
+        "description": "Bloquea secretos, escritura vía shell, git init en vaults, git push --force y YAML v3.0 inválido; pide confirmación en borrados destructivos."
+      }
+    ]
+  }
+}

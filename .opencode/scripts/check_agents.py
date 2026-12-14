@@ -44,6 +44,7 @@ RAIZ_REQUERIDA = [
     "README.md",
     "ROADMAP.md",
     "config.json",
+    "agentes.json",
 ]
 VAULT_REQUERIDOS = ["AGENTS.md", "index.md", "log.md", "TODO.md"]
 MAX_AGENTS_BYTES = 24 * 1024

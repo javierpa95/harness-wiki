@@ -1,0 +1,41 @@
+{
+  "version": "2.0",
+  "updated": "2026-12-14",
+  "_nota": "Fuente única de roles y modelos para todos los harnesses. Por defecto todos los modelos son null para no imponer proveedores ni cuentas. Rellena tus modelos y ejecuta: python .opencode/scripts/sync_agentes.py",
+  "_ejemplo": {
+    "orquestador": "proveedor/modelo-razonador",
+    "vault": "proveedor/modelo-rapido",
+    "ejecutor": "proveedor/modelo-equilibrado",
+    "auditor": "proveedor/modelo-lectura",
+    "harness": "proveedor/modelo-tecnico"
+  },
+  "roles": {
+    "orquestador": {
+      "model": null,
+      "descripcion": "Orquestador primario de la raíz (enruta, delega, teje relaciones, escribe memory.md y guía onboarding)."
+    },
+    "vault": {
+      "model": null,
+      "descripcion": "Subagentes de dominio (vault-*), acotados a escribir solo dentro de su propia carpeta."
+    },
+    "ejecutor": {
+      "model": null,
+      "descripcion": "Subagentes de tareas estructuradas y rituales mecánicos (vault-crear)."
+    },
+    "auditor": {
+      "model": null,
+      "descripcion": "Agentes de solo lectura que contrastan contratos, índices y salud del sistema (harness-auditor)."
+    },
+    "harness": {
+      "model": null,
+      "descripcion": "Experto técnico multi-harness (harness-expert: .opencode/, .agents/, CLAUDE.md, T3 Code y permisos)."
+    }
+  },
+  "mapeo_agentes": {
+    "obsidian": "orquestador",
+    "harness-expert": "harness",
+    "harness-auditor": "auditor",
+    "vault-crear": "ejecutor",
+    "vault-*": "vault"
+  }
+}

@@ -1,17 +1,18 @@
 {
-  // Config del harness de agentes de esta raíz.
+  // Config del harness de agentes de esta raíz (OpenCode).
   // Fuente de verdad del formato: https://opencode.ai/config.json (skill `harness-config`).
-  // No hay hot-reload: tras editar este fichero, reinicia opencode.
+  // No hay hot-reload: tras editar este fichero o los agentes, reinicia OpenCode.
   //
-  // NOTA: esto es config de PROYECTO. Los proveedores/modelos y las claves de API NO van
-  // aquí: van en tu config global (~/.config/opencode/opencode.json) y nunca versionados.
+  // MODELOS: se declaran en `agentes.json` (raíz, con `model: null` por defecto) y se propagan
+  // con `python .opencode/scripts/sync_agentes.py`. Las claves API van SIEMPRE en tu config
+  // global (~/.config/opencode/opencode.json), nunca versionadas aquí.
   "$schema": "https://opencode.ai/config.json",
 
-  // El orquestador entra por defecto (Tab cicla obsidian ↔ build ↔ plan).
+  // El orquestador entra por defecto (Tab cicla obsidian ↔ harness-expert ↔ build ↔ plan).
   "default_agent": "obsidian",
 
-  // Las skills de ESTA raíz se autodescubren (.opencode/skills). Aquí solo se registrarían
-  // las skills de vaults anidados, que opencode NO descubre por sí solo:
+  // Las skills de esta raíz se autodescubren en .opencode/skills/.
+  // Para skills específicas dentro de un vault anidado:
   //   "skills": { "paths": ["mi-vault/.opencode/skills"] },
 
   "permission": {
@@ -19,33 +20,38 @@
     "read": {
       ".env*": "deny",
       "**/.env*": "deny",
+      "credentials/**": "deny",
+      "**/credentials/**": "deny",
+      "_private/**": "deny",
+      "**/_private/**": "deny",
+      "_local/**": "deny",
       "**/_local/**": "deny",
+      "_no-sync/**": "deny",
       "**/_no-sync/**": "deny"
     },
     "edit": {
       ".env*": "deny",
       "**/.env*": "deny",
+      "credentials/**": "deny",
+      "**/credentials/**": "deny",
+      "_private/**": "deny",
+      "**/_private/**": "deny",
+      "_local/**": "deny",
       "**/_local/**": "deny",
+      "_no-sync/**": "deny",
       "**/_no-sync/**": "deny"
     },
-    // bash por defecto: preguntar. El orquestador y los vault-* abren git de lectura.
+    // bash por defecto: preguntar. El orquestador y los vault-* abren lectura segura.
     "bash": {
       "*": "ask"
     }
   }
 
-  // --- MCP servers (opcional) -----------------------------------------------------------
-  // Descomenta y ajusta si quieres herramientas extra. Ejemplos:
-  //
+  // --- MCP local vaultgraph (descomenta para activarlo en OpenCode) ---------------------
   // "mcp": {
-  //   "context7": {
-  //     "type": "remote",
-  //     "url": "https://mcp.context7.com/mcp",
-  //     "enabled": true
-  //   },
-  //   "engram": {
+  //   "vaultgraph": {
   //     "type": "local",
-  //     "command": ["engram", "mcp", "--tools=agent"],
+  //     "command": ["python", ".opencode/mcp/vaultgraph.py"],
   //     "enabled": true
   //   }
   // }

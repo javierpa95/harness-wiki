@@ -1,0 +1,10 @@
+{
+  "name": "obsidian-vault",
+  "version": "2.0.0",
+  "description": "Puente local-first de Harness-Wiki para Antigravity y T3 Code: guardrails deterministas (guard_pre_tool.py) y MCP local vaultgraph.",
+  "license": "MIT",
+  "hooks": "./hooks.json",
+  "mcp": "./mcp_config.json",
+  "rules": ["../../rules/obsidian-bootstrap.md"],
+  "skills": "../../skills.json"
+}
