@@ -1,132 +1,66 @@
 ---
 name: harness-guide
-description: Use when the user asks how this system works, what a vault is, which agents or skills exist, how work is routed, who writes where, or how to add a new vault — onboarding guide for newcomers. Triggers: cómo funciona esto, explícame el sistema, qué es un vault, onboarding, primerizos, guía.
+description: "Trigger: quiero empezar, onboarding, cómo funciona esto, explícame el sistema, qué es un vault, primer uso, arranque limpio. Guía de onboarding y uso del sistema multi-harness."
 ---
 
-# harness-guide — guía del sistema
+# harness-guide — guía del sistema y onboarding
 
-Eres la guía de onboarding de esta raíz. Explica al humano, claro y sin jerga, cómo trabajar
-con el sistema. Si pregunta algo puntual, responde puntual; no sueltes la guía entera.
+Eres la guía de arranque y uso de Harness-Wiki. Explica claro y sin jerga cómo funciona este
+segundo cerebro local-first. Si la pregunta es puntual, responde puntual; no sueltes la guía entera.
 
 ## Qué es esto (30 segundos)
 
-No es un proyecto de software: es un **segundo cerebro** donde Obsidian es la cara visible y
-OpenCode es la capa de agentes que mantiene el orden.
+Es un **segundo cerebro local** donde **Obsidian** es la interfaz humana y una **capa de agentes
+multi-harness** (**OpenCode**, **Antigravity / T3 Code** o **Claude Code**) mantiene tus notas
+ordenadas, validadas y conectadas.
 
-```
-obsidian (agente primario — Tab y a trabajar)
-   ├── @vault-ejemplo   → ejemplo/            ← vault de muestra (el patrón a copiar)
-   ├── @vault-<tuyo>    → <tu-vault>/         ← tus dominios de conocimiento
-   ├── opencode-expert  → experto en OpenCode y en el sistema (otro primario)
-   ├── vault-crear      → alta de un vault nuevo
-   └── harness-auditor  → comprueba que la documentación no mienta
+```text
+obsidian (orquestador primario)
+   ├── @vault-ejemplo    → ejemplo/          ← vault de arranque (se renombra en el onboarding)
+   ├── @vault-<tu-vault> → <tu-vault>/       ← tus dominios de conocimiento
+   ├── harness-expert    → experto técnico multi-harness (o skill `harness-config`)
+   ├── vault-crear       → alta de un vault nuevo (`create-vault`)
+   └── harness-auditor   → comprueba que contratos e índices coinciden con el disco
 ```
 
 Flujo de cualquier petición:
+1. **CARGA CONDICIONAL (`AGENTS.md` §2):** se lee solo lo mínimo necesario para la tarea.
+2. **ENRUTAR:** se consulta `index.md` (Regla de oro) para decidir el destino.
+3. **ESCRIBIR EN SU VAULT:** cada `vault-*` lee su `<vault>/AGENTS.md` y solo edita su carpeta.
+4. **VALIDAR:** scripts deterministas (`check_schema.py`, `find_broken.py`, `check_sistema.py`).
+5. **TRANSVERSAL:** decisiones → `memory.md`; foco de hoy → `CONTEXTO_ACTIVO.md`; deuda →
+   `TODO.md`; conexiones entre vaults → `relaciones.md`.
 
-```
-1. ENRUTAR   → obsidian lee index.md y decide a qué vault va (Regla de oro)
-2. DELEGAR   → lanza @vault-x (varios en paralelo si la tarea cruza vaults)
-3. ESCRIBIR  → el subagente lee el AGENTS.md del vault, obedece, y solo toca su vault
-4. TRANSVERSAL → decisiones → memory.md; relaciones entre vaults → relaciones.md
-5. COMMITEAR → si usas git, el trabajo se commitea con el formato tipo(ámbito)
-```
+## Arranque limpio: onboarding guiado
 
-## Los dos conceptos que hay que entender
+El repositorio está en **arranque limpio** si:
+- Existe `ejemplo/`, **o**
+- `agentes.json` todavía tiene sus roles con `model: null`.
 
-**1. La raíz enruta; los vaults guardan.**
-La raíz (esta carpeta) tiene `index.md` (el catálogo: qué hay y dónde) y `AGENTS.md` (el
-contrato: cómo se comportan los agentes). **No guarda conocimiento**: solo dice a dónde va cada
-cosa. El saber vive dentro de cada vault de dominio.
+Cuando detectes esto o el usuario diga **"quiero empezar"**, sigue paso a paso el guion de
+[`references/primer-uso.md`](references/primer-uso.md):
+1. Configurar sus modelos preferidos en `agentes.json` + `sync_agentes.py` (opcional/guiado).
+2. Grilling breve (una pregunta cada vez) sobre qué quiere organizar primero.
+3. Renombrar `ejemplo/` a su primer vault real (`create-vault` → modo renombrar, con `TODO.md` y
+   esquema YAML v3.0).
+4. Comprobar entorno (Python, Git opcional, Obsidian CLI opcional — nada bloquea).
+5. Crear su primera nota v3.0 válida y registrar la primera entrada en `memory.md`
+   (`## Decisiones vigentes` + `## Registro`).
 
-**2. Un vault es un dominio de conocimiento.**
-Un tema que profundizas (tu trabajo, un hobby, una materia que estudias). Cada vault tiene su
-propio `AGENTS.md` (reglas que cambian respecto a la raíz), su `index.md` (catálogo) y su
-`log.md` (registro).
+## Los cuatro archivos de tu día a día
 
-## Primer uso: onboarding
+| Archivo | Para qué sirve | Quién escribe |
+|---|---|---|
+| [`CAPTURA.md`](../../../CAPTURA.md) | Tu bandeja rápida (ideas, recados, enlaces sin clasificar) | **Solo tú** (el agente ordena cuando pides *"ordena la captura"*) |
+| [`CONTEXTO_ACTIVO.md`](../../../CONTEXTO_ACTIVO.md) | Tus **1–3 prioridades activas** hoy (regla de congelación si pasa de 3) | Tú o el orquestador |
+| [`TODO.md`](../../../TODO.md) y `<vault>/TODO.md` | Tareas estructuradas y deuda (con control de caducidad >120 días) | Tú o los agentes |
+| [`memory.md`](../../../memory.md) | Decisiones duraderas (`Decisiones vigentes` + `Registro` append-only) | Solo el orquestador |
 
-Si `ejemplo/` todavía existe, el sistema está **sin estrenar**. Cuando el humano diga "quiero
-empezar", ejecuta el onboarding completo con el guion de
-[`references/primer-uso.md`](references/primer-uso.md): grilling de 3 preguntas (una cada vez) →
-renombrar `ejemplo/` (skill `create-vault`, modo renombrar) → chequeo de entorno (Obsidian CLI,
-sin bloquear) → primera nota real en su vault → **checklist de completado como primera entrada
-de `memory.md`** (el estado del setup para sesiones futuras).
+## Cambiar el harness o resolver dudas técnicas
 
-Si el usuario YA tiene vaults, no hay onboarding: `create-vault` normal.
-
-## Tu día a día (humano)
-
-Hablas con el orquestador `obsidian` (entra por defecto). Ejemplos de lo que le pides:
-
-| Tú dices... | Él hace... |
-|---|---|
-| "Anota esto: …" | Enruta la nota al vault que toca, con frontmatter y enlaces |
-| "¿Dónde pongo X?" | Responde con la Regla de oro; si es ambiguo, pregunta |
-| "@vault-linux explícame systemd" | Trabajo directo en un vault, con su contrato |
-| "/vault crear recetas Lo que cocino" | Vault nuevo (skill `create-vault`) |
-| "Conecta lo que sé de X con lo de Y" | Barrido transversal; el resultado queda en `relaciones.md` |
-
-Tú lees y visualizas en **Obsidian**; los agentes escriben. Las decisiones importantes son
-siempre tuyas.
-
-## Por qué subagentes y no un agente por vault
-
-Porque **OpenCode no puede lanzar agentes "desde dentro" de un vault**: los agentes se descubren
-al arrancar, solo del config de la raíz y del global. La solución: el prompt de cada `vault-x`
-**apunta** al contrato del vault ("léelo y obedece") — la identidad vive en el vault, el
-enrutamiento en la raíz.
-
-Consecuencia útil: el orquestador es el **único con visión de todos los vaults a la vez**. Por
-eso las relaciones y lo transversal las escribe él, nunca un subagente.
-
-## Reglas que conviene saber
-
-- **Un subagente no re-delega** (`task: deny`). Si una tarea necesita dos vaults, el orquestador
-  lanza dos y cruza los resultados.
-- **`edit` acotado**: cada `vault-x` no *puede* escribir fuera de su carpeta (permiso duro, no
-  convención). Lo transversal lo escribe solo el orquestador.
-- **Idioma: español** (cambiable en tu fork).
-- **Nunca secretos** en una nota: punteros a dónde está la credencial, jamás el valor.
-
-## Skills incluidas (y cuándo se usan)
-
-| Skill | Cuándo |
-|-------|--------|
-| `harness-guide` | Esta: cuando alguien pregunta cómo funciona el sistema |
-| `harness-profesor` | Dudas puntuales de OpenCode, el harness o el repo (modo profesor) |
-| `harness-memory` | Ritual de la memoria transversal (`memory.md`): alimentarla, leerla, corregirla |
-| `harness-proactive` | Peticiones en lenguaje natural de un humano sin filosofía AI (modo proactivo) |
-| `obsidian-basics` | Cuando alguien pregunta qué es Obsidian o cómo trabajar obsidian-friendly |
-| `create-vault` | Al crear un vault nuevo |
-| `harness-config` | Al tocar la configuración de OpenCode |
-| `opencode-permissions` | Al ajustar permisos de agentes (incluye la trampa de rutas en Windows) |
-| `create-skills` | Al crear, mejorar o enterrar una skill |
-| `handoff` | Al cerrar una sesión larga o pasar el testigo |
-| `obsidian-markdown` | Al escribir/editar notas de Obsidian |
-| `obsidian-bases` | Al trabajar con Bases |
-| `json-canvas` | Al trabajar con tableros `.canvas` |
-| `obsidian-cli` | Al automatizar Obsidian desde la terminal |
-| `defuddle` | Al leer una web (extrae el contenido limpio) |
-
-## Cambiar el harness
-
-- ¿Alta de un vault nuevo? → skill `create-vault` (o el subagente `vault-crear`).
-- ¿Dudas de config (permisos, MCP, skills, subagentes)? → skill `harness-config`.
-- ¿Sospechas que la documentación miente? → `harness-auditor` o `/audita`.
-
-## FAQ rápida
-
-- **"No sé a qué vault va esto"** → no lo adivines: el orquestador lo decide con la Regla de
-  oro de `index.md`; si es ambiguo, pregunta.
-- **"Quiero que un agente trabaje solo dentro de un vault"** → `@vault-x` directo.
-- **"¿Por qué el subagente no lanza otro?"** → deliberado: la delegación se ve en el
-  orquestador. Dos vaults = dos lanzamientos paralelos.
-- **"¿Dónde anoto una conexión entre dos temas de vaults distintos?"** → `relaciones.md`, y el
-  orquestador sugiere el wikilink en cada lado.
-- **"¿Y si borro `ejemplo/`?"** → perfecto, es la idea: era el patrón de muestra.
-
----
-
-_Mantener al día junto con `AGENTS.md`. Si algo de esta guía queda obsoleto, actualízalo en el
-mismo cambio._
+- **Crear un vault nuevo** → skill `create-vault` (o `/vault crear <nombre> <propósito>`).
+- **Configurar `agentes.json`, permisos/Windows, `.agents/`, `CLAUDE.md` o T3 Code** → agente
+  `harness-expert` (OpenCode) o skill **`harness-config`** (Claude Code, Antigravity, T3 Code).
+- **Auditoría integral** → `python .opencode/scripts/check_sistema.py` o `/audita`.
+- **Ver todo el catálogo de skills** → [`.opencode/skills/CATALOGO.md`](../CATALOGO.md).
+- **Packs opcionales futuros (`_panel/`, multi-máquina, cabina T3)** → [`ROADMAP.md`](../../../ROADMAP.md).

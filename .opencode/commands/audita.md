@@ -5,12 +5,10 @@ Lanza el subagente `harness-auditor` para auditar el harness de esta raíz y de 
 
 Contraste a comprobar:
 
-- Que cada carpeta de vault real está dada de alta en `index.md`, y que cada fila de la tabla
-  existe de verdad.
-- Que cada vault tiene su entrada de nacimiento en `memory.md`.
-- Que hay un subagente `.opencode/agents/vault-<slug>.md` por cada vault, con `edit` acotado
-  (con las variantes de Windows) y `task: deny`.
-- Que los ficheros que cada contrato de vault promete (`AGENTS.md`, `index.md`, `log.md`) existen.
+- Que `python .opencode/scripts/check_sistema.py` y `python .opencode/scripts/sync_agentes.py --check` pasan sin fallos.
+- Que cada carpeta de vault real está dada de alta en `index.md` y `config.json -> vaults`, y cada fila de la tabla existe de verdad.
+- Que cada vault tiene los 4 ficheros mínimos (`AGENTS.md`, `index.md`, `log.md`, `TODO.md`) y su subagente `.opencode/agents/vault-<slug>.md` con `edit` acotado (variantes POSIX/Windows) y `task: deny`.
+- Que `CLAUDE.md` (no symlink), `.agents/`, `CONTEXTO_ACTIVO.md` y `memory.md` (dos bloques) son coherentes.
 
 Devuelve el reporte con el formato del auditor (🔴 divergencias / 🟡 menores / ✅ coherente /
 sugerencias). No corrijas nada: solo reporta.

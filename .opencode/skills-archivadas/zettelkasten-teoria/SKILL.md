@@ -4,7 +4,7 @@ description: "Trigger: zettelkasten, teoría de notas, Luhmann, nota permanente,
 license: Apache-2.0
 compatibility: opencode
 metadata:
-  author: "Javier Peñate + opencode"
+  author: "harness-wiki"
   version: "1.0"
 ---
 

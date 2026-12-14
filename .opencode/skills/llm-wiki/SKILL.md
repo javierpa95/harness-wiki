@@ -4,7 +4,7 @@ description: "Trigger: llm-wiki, filosofía del wiki, por qué index y log, cóm
 license: Apache-2.0
 compatibility: opencode
 metadata:
-  author: "Javier Peñate + opencode"
+  author: "harness-wiki"
   version: "1.0"
 ---
 

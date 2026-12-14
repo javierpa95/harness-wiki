@@ -1,121 +1,106 @@
 ---
 name: harness-config
-description: Use when editing or creating OpenCode configuration in this project — opencode.jsonc, MCP servers, permission rules, agents, skills, commands. Also when adding a vault subagent, registering nested skills, or troubleshooting config load order. Do NOT use for the content of the vaults themselves.
+description: "Trigger: agentes.json, sync_agentes, opencode.jsonc, permisos, trampa Windows, edit acotado, .agents, guard_pre_tool, CLAUDE.md, T3 Code, delegate_task, t3_thread_launch, MCP vaultgraph, configurar harness. Configuración técnica multi-harness (absorbe opencode-permissions)."
 ---
 
-# harness-config — tocar la configuración del harness
+# harness-config — configuración técnica multi-harness
 
-Guía para tocar con seguridad la infraestructura de agentes de esta raíz (`.opencode/`). Cada
-cambio aquí afecta a todos los flujos.
+Manual operativo unificado para mantener la infraestructura de Harness-Wiki en **OpenCode**,
+**Antigravity / T3 Code** y **Claude Code** (absorbe la antigua skill `opencode-permissions`).
+En harnesses sin selector de agente primario, esta skill hace las veces del agente `harness-expert`.
 
-> Fuente autorizada: `https://opencode.ai/config.json` (schema) y `https://opencode.ai/docs/`.
-> Si un campo no está cubierto aquí, **consulta el schema antes de adivinar**: un campo mal deja
-> el config inválido y OpenCode no arranca.
-
-## Reglas de oro
-
-1. **El config se valida estricto**: OpenCode rechaza un `opencode.jsonc` inválido y no arranca.
-   Valida contra `https://opencode.ai/config.json` antes de asumir que un campo existe.
-2. **No hay hot-reload**: el config se carga al arrancar. Tras cualquier cambio, **avisa al
-   usuario de reiniciar OpenCode**.
-3. **Fusión (merge) de configs**, no reemplazo. Orden de precedencia (lo último sobrescribe):
-   remote → global (`~/.config/opencode/opencode.json`) → custom (`OPENCODE_CONFIG`) → proyecto
-   (`.opencode/opencode.jsonc`) → `.opencode/` (agent/command/plugin) → inline
-   (`OPENCODE_CONFIG_CONTENT`).
-4. **No uses `tools:`** en agentes: deprecado desde v1.1.1, fusionado en `permission`.
-5. **Los `.opencode/` anidados NO se autodescubren**: OpenCode solo escanea el proyecto y el
-   global. Para exponer una skill de un vault, regístrala en `skills.paths` del
-   `.opencode/opencode.jsonc` o copia el comando a la raíz.
-
-## Permisos
-
-Cada regla resuelve a `"allow"`, `"ask"` o `"deny"`.
-
-- Claves: `read, edit (cubre write/edit/patch), glob, grep, list, bash, task, skill, lsp,
-  question, webfetch, websearch, external_directory, doom_loop, todowrite`.
-- `read, edit, glob, grep, list, bash, task, external_directory, lsp, skill`: acción u **objeto
-  por patrón**.
-- `question, webfetch, websearch, doom_loop, todowrite`: solo acción plana.
-- **Objeto por patrón: la ÚLTIMA que matchea gana.** Pon `"*"` al inicio y lo específico después.
-- **Los permisos de agente PRIMAN sobre el config global.**
-- Detalle y trampas (Windows): skill `opencode-permissions`.
-
-```json
-"permission": {
-  "edit": { "*": "deny", "mi-vault/**": "allow" },
-  "bash": { "*": "ask", "git status*": "allow" }
-}
-```
-
-## `task` — quién puede lanzar a quién
-
-`permission.task` controla qué subagentes puede lanzar un agente vía Task (globs, última regla
-gana).
-
-Política de esta raíz:
-
-- `obsidian` (primario): `task: allow` — orquesta los `vault-*` y lanza `harness-auditor` y
-  `vault-crear`.
-- `vault-*` (subagentes): `task: deny` — un subagente no re-orquesta. Si una tarea necesita dos
-  vaults, el orquestador lanza dos en paralelo y cruza él.
-- El usuario siempre puede `@vault-x` a mano, aunque el permiso lo niegue al modelo.
-
-## MCP servers
-
-En `.opencode/opencode.jsonc` bajo `mcp`, objeto por nombre, discriminado por `type`:
-
-```json
-"mcp": {
-  "context7": { "type": "remote", "url": "https://mcp.context7.com/mcp", "enabled": true },
-  "engram": { "type": "local", "command": ["engram", "mcp", "--tools=agent"], "enabled": true }
-}
-```
-
-- `type` es `"local"` (con `command`, array de strings) o `"remote"` (con `url` y `headers`
-  opcional).
-- Prefiere **nombre de binario portable** sobre rutas absolutas — el config puede viajar entre
-  dispositivos.
-- Para desactivar un server heredado del global: `"nombre": { "enabled": false }`.
-
-## Archivo de agente
-
-`.opencode/agents/<name>.md`: frontmatter + body (el body es el `prompt`).
-
-Campos válidos: `name, model, variant, description, mode, hidden, color, steps, options,
-permission, disable, temperature, top_p`. Otros se rutean a `options`.
-
-- `mode`: `primary` (Tab), `subagent` (vía Task o `@`), `all`.
-- Un subagente hereda el modelo del primario salvo `model:` explícito.
-- Regla de oro: el prompt de un subagente **apunta** al `AGENTS.md` del vault ("léelo y
-  obedece"), **nunca lo copia**.
-
-## Skills
-
-El loader escanea `**/SKILL.md` dentro de los directorios de skills: `.opencode/skills/` de la
-raíz, el global, y las rutas de `skills.paths`. La carpeta se llama como la skill; el archivo es
-`SKILL.md` exacto.
-
-```markdown
 ---
-name: mi-skill
-description: One sentence with what it does AND when to trigger. Front-load keywords.
+
+## 1. Fuente única de roles y modelos (`agentes.json` + `sync_agentes.py`)
+
+Los modelos **no** se fijan a mano en cada agente ni se versionan claves API:
+- [`agentes.json`](../../../agentes.json) define los 5 roles (`orquestador`, `vault`, `ejecutor`,
+  `auditor`, `harness`) con **`model: null` por defecto** (hereda el modelo por defecto del
+  harness).
+- Para asignar modelos: edita `agentes.json` y propaga con:
+  ```bash
+  python .opencode/scripts/sync_agentes.py --show
+  python .opencode/scripts/sync_agentes.py --dry-run
+  python .opencode/scripts/sync_agentes.py
+  python .opencode/scripts/sync_agentes.py --check
+  ```
+- Las **claves API y credenciales de proveedor** viven siempre en la configuración global de tu
+  harness (`~/.config/opencode/opencode.json`, etc.), jamás en este repositorio.
+
 ---
-(cuerpo)
-```
 
-- `name` obligatorio, minúsculas con guiones, ≤64 chars, **coincide con el nombre de carpeta**.
-- `description` efectivamente obligatorio: sin él la skill se filtra y el modelo nunca la ve.
-- **Nombres duplicados**: si la misma skill existe en dos rutas, gana la de proyecto (raíz).
+## 2. OpenCode (`.opencode/`) y permisos
 
-## Commands
+### Reglas clave de OpenCode
+- **Validación estricta:** `opencode.jsonc` debe respetar `https://opencode.ai/config.json`.
+- **Sin hot-reload:** tras tocar `opencode.jsonc` o `.opencode/agents/*.md`, **reinicia OpenCode**.
+- **No uses `tools:`** (obsoleto desde v1.1.1; todo vive bajo `permission`).
+- **`.opencode/` anidados en vaults no se autodescubren:** registra skills anidadas en
+  `skills.paths` de `.opencode/opencode.jsonc`.
+- **Agentes:** prompt en el body del `.md`; frontmatter permitido (`name`, `model`, `variant`,
+  `description`, `mode`, `hidden`, `color`, `steps`, `options`, `permission`, `disable`,
+  `temperature`, `top_p`). Los subagentes `vault-*` siempre **apuntan** al `<vault>/AGENTS.md`
+  (nunca lo copian) y llevan `task: deny`.
 
-En `.opencode/commands/<name>.md`. `$ARGUMENTS` se reemplaza con lo que el usuario escriba;
-`$1`, `$2` son posicionales. **Solo se descubren los de la raíz y el global.**
+### Permisos y la trampa de rutas en Windows
+- Acciones posibles: `"allow"`, `"ask"`, `"deny"`.
+- **Evaluación por patrón:** **la ÚLTIMA regla que coincide gana** → pon `'*': 'deny'` primero y
+  los `'allow'` específicos después. Los permisos del agente priman sobre el config global.
+- **Trampa de Windows:** en Windows, las herramientas `edit`/`write` reciben rutas absolutas con
+  barra invertida (`C:\...\mi-vault\nota.md`), y OpenCode compara literal sin normalizar `\`.
+  Si solo pones `'mi-vault/**'`, el subagente queda bloqueado o intenta escapar vía shell.
+- **Solución obligatoria en todo `vault-<slug>.md`:** declara las **tres variantes**:
+  ```yaml
+  permission:
+    edit:
+      '*': 'deny'
+      'mi-vault/**': 'allow'
+      '**/mi-vault/**': 'allow'
+      '**/mi-vault\**': 'allow'
+    task: deny
+  ```
+- Nunca "arregles" un `edit` que falla abriendo `bash` para escribir ficheros.
+- **Escape hatches** si OpenCode no arranca por config inválido:
+  `OPENCODE_DISABLE_PROJECT_CONFIG=1`, `OPENCODE_DISABLE_DEFAULT_PLUGINS=1`, `OPENCODE_PURE=1`.
 
-## Checklist antes de terminar
+---
 
-- [ ] ¿Validé el JSON/JSONC contra el schema?
-- [ ] ¿El agente/skill tiene frontmatter válido (`description`, `mode`, `permission`)?
-- [ ] ¿El subagente nuevo tiene su `edit` acotado (con las variantes de Windows) y `task: deny`?
-- [ ] ¿Documenté el cambio en `AGENTS.md` §5 y en `index.md`?
-- [ ] ¿Avisé al usuario de reiniciar OpenCode?
+## 3. Antigravity / T3 Code (`.agents/`, hooks y MCP)
+
+Estructura del puente nativo en `.agents/`:
+- `.agents/rules/obsidian-bootstrap.md` — regla de arranque (remite a `AGENTS.md` §2).
+- `.agents/skills.json` — índice de las skills de `.opencode/skills/`.
+- `.agents/plugins/obsidian-vault/{plugin.json, hooks.json, mcp_config.json}` — plugin local.
+- `.agents/scripts/run_mcp.py` — lanzador portable de `.opencode/mcp/vaultgraph.py` (6 verbos:
+  `estado`, `huecos`, `impacto`, `deuda`, `esquema`, `buscar`).
+- `.agents/scripts/guard_pre_tool.py` — barrera determinista `PreToolUse`:
+  - **`deny`:** `.env*`, `credentials/`, `_private/`, `_local/`, `_no-sync/`, `*.key`, `*.pem`,
+    escritura por shell (`>`, `Set-Content`, `Out-File`, `WriteAllText`, `tee`), `git init`
+    dentro de vaults, `git push --force`/`-f`, y notas Markdown de vault con YAML v3.0 inválido
+    (validado vía `_esquema.py`).
+  - **`ask`:** comandos destructivos de borrado (`rm`, `del`, `Remove-Item`, `rmdir`).
+
+### Trabajo con hilos y worktrees en T3 Code
+- **`delegate_task`:** úsalo para delegar una subtarea concreta, invocar otro proveedor/modelo o
+  aislar cambios en un worktree separado (`isolation: "worktree"`).
+- **`t3_thread_launch` / `create_threads`:** úsalos **solo** cuando el usuario pida explícitamente
+  abrir un nuevo hilo independiente de nivel superior (nunca para sustituir una subtarea).
+- Nunca crees worktrees a mano por shell para suplantar el ciclo de vida de delegación de T3 Code.
+
+---
+
+## 4. Claude Code (`CLAUDE.md`)
+
+- [`CLAUDE.md`](../../../CLAUDE.md) es una **copia mínima real (no symlink)** para funcionar sin
+  privilegios extra en Windows y worktrees.
+- Si algo contradice a `AGENTS.md`, **gana `AGENTS.md`**. Al cambiar reglas estructurales en
+  `AGENTS.md`, actualiza `CLAUDE.md` en el mismo commit manteniendo su brevedad.
+
+---
+
+## Checklist tras cualquier cambio técnico
+
+1. `python .opencode/scripts/sync_agentes.py --check`
+2. `python .opencode/scripts/check_sistema.py`
+3. `python -m unittest discover -s .opencode/scripts/tests -v`
+4. Si tocaste `.opencode/`, recuerda al usuario **reiniciar OpenCode**.

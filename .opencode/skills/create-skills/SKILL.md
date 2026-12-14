@@ -4,7 +4,7 @@ description: "Trigger: crear skill, modificar skill, nueva skill, editar SKILL.m
 license: MIT
 compatibility: opencode
 metadata:
-  author: "harness-know"
+  author: "harness-wiki"
   version: "1.1"
 ---
 

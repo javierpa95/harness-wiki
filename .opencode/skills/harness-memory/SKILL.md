@@ -1,47 +1,45 @@
 ---
 name: harness-memory
-description: Trigger al arrancar sesión, antes de tomar o proponer una decisión transversal, al completar el onboarding, o cuando alguien pregunte cómo recuerda el sistema. Cómo funciona memory.md, el ritual que la mantiene viva y por qué hay que tratarla como frágil.
+description: "Trigger: memory.md, memoria transversal, decisión vigente, registrar acuerdo, rotar memoria, cómo recuerda el sistema. Ritual de los dos bloques de memory.md y memoria.py."
 ---
 
-# harness-memory — la memoria del sistema
+# harness-memory — ritual de la memoria transversal
 
-`memory.md` (raíz) es la memoria transversal: decisiones que cruzan vaults y acuerdos de cómo
-trabajamos. Es lo único que permite que el sistema **recuerde entre sesiones** — sin ella, cada
-arranque es amnesia y las decisiones se vuelven a discutir desde cero.
+[`memory.md`](../../../memory.md) (raíz) es la memoria entre sesiones para decisiones que cruzan
+vaults o cambian *cómo trabajamos*. Detalle completo en
+[`.opencode/rules/memoria.md`](../../rules/memoria.md).
 
-## Cómo funciona
+## Dos bloques con contratos opuestos
 
-- **Append-only**: una entrada por evento, con fecha, en el formato del contrato. El pasado no
-  se edita ni se borra: corregir es escribir una entrada nueva que lo corrige explícitamente.
-- **Quién escribe**: solo el orquestador (`obsidian`). Los subagentes no la tocan.
-- **Qué entra**: decisiones transversales (harness, proceso, reglas nuevas, acuerdos). El
-  conocimiento de un dominio va a su vault, no aquí.
-- **Qué NO es**: no es un diario de actividad (eso es `log.md` de cada vault) ni base de datos
-  buscable — es un registro corto de acuerdos que se lee entero.
+1. **`## Decisiones vigentes`** *(editable y limpio)*: foto actual de las decisiones activas en
+   una línea cada una. Es lo que se lee al arrancar sesión (carga condicional, `AGENTS.md` §2).
+2. **`## Registro`** *(estrictamente append-only)*: historial cronológico inmutable. Nunca se
+   editan ni se borran líneas pasadas; corregir es añadir una línea nueva citando la fecha previa.
 
-## Por qué es frágil (trátala como frágil)
+### Formato exacto del Registro
 
-1. **Es convención, no mecanismo.** Nadie fuerza que se escriba: si una decisión transversal se
-   toma sin registrarla, para el futuro **no existió**.
-2. **Solo sirve si se lee.** Un registro que nadie abre es decorativo. Por eso el arranque de
-   sesión incluye leerla, antes de actuar.
-3. **Deriva.** Una entrada vieja puede contradecir la realidad actual. Gana la realidad: se
-   registra la corrección como entrada nueva y se arregla la doc que miente (`harness-auditor`
-   si hace falta).
-4. **Un solo fichero.** Su única copia de seguridad es git. Sin repo, sin memoria.
+```markdown
+- [YYYY-MM-DD] tipo | resumen concreto y accionable
+```
 
-## El ritual (reglas duras)
+**Tipos cerrados:** `decision` · `acuerdo` · `harness` · `aprendizaje` · `pendiente` · `resuelto`.
 
-1. **Decisión transversal tomada → entrada AHORA**, en la misma sesión. "Luego lo anoto" = no
-   lo anotas.
-2. **Arranque de sesión → leer `memory.md`** junto a `index.md` y `AGENTS.md`, antes de
-   decidir nada. Lo ya decidido no se re-decide: se aplica.
-3. **Corregir → entrada nueva** que cite qué corrige. Nunca editar el historial.
-4. **Onboarding completado → primera entrada** = checklist de setup (guion en
-   `harness-guide/references/primer-uso.md`).
+## Reglas duras
 
-## References
-
-- `memory.md` (raíz) — el registro.
-- `AGENTS.md` §6 — la regla del contrato.
-- Skill `harness-guide` — dónde nace la primera entrada (onboarding).
+1. **Quién escribe:** solo el orquestador (`obsidian`, o el agente activo en harnesses sin
+   subagentes dedicados). Nunca los subagentes `vault-*`.
+2. **Decisión tomada → escrita en la misma sesión.** Si afecta a una norma activa, actualiza
+   **ambos** bloques (`Decisiones vigentes` + línea nueva en `Registro`).
+3. **Frontera limpia:**
+   - Conocimiento de dominio → `<vault>/`.
+   - Actividad diaria del vault → `<vault>/log.md`.
+   - Foco de la semana (máx. 3) → `CONTEXTO_ACTIVO.md`.
+   - Tareas ejecutables → `TODO.md` o `<vault>/TODO.md`.
+4. **Rotación sin pérdida (`memoria.py`):**
+   ```bash
+   python .opencode/scripts/memoria.py resumen
+   python .opencode/scripts/memoria.py cola -n 15
+   python .opencode/scripts/memoria.py rotar --mantener 25 --archivo _archivo/memoria --dry-run
+   ```
+   Al rotar, `## Decisiones vigentes` y la cola reciente se quedan en `memory.md`; las entradas
+   antiguas se archivan en la carpeta configurada y se añade una línea `harness` de trazabilidad.

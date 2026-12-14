@@ -4,7 +4,7 @@ description: "Trigger: <palabras gatillo que dirÃ¡ el usuario o un agente>. <QuÃ
 license: MIT
 compatibility: opencode
 metadata:
-  author: "harness-know"
+  author: "harness-wiki"
   version: "1.0"
 ---
 

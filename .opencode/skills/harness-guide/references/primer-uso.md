@@ -1,84 +1,100 @@
-# Onboarding de primer uso — guion completo
+# Onboarding de primer uso — guion completo (v2)
 
-Cuándo: `ejemplo/` todavía existe y el humano dice **"quiero empezar"** (o pide arrancar).
-Objetivo: cerrar con su primer vault real, el entorno verificado, una primera nota y el estado
-del setup registrado en `memory.md`. Máximo ~10 minutos, una pregunta cada vez, cero jerga.
+**Cuándo se activa:** existe `ejemplo/` o `agentes.json` tiene sus roles con `model: null`, o el
+humano dice **"quiero empezar"**.
+**Objetivo:** dejar configurado `agentes.json`, renombrar `ejemplo/` a su primer vault real (con
+`TODO.md` y YAML v3.0), crear una primera nota validada y registrar el estado inicial en
+`memory.md` en **< 10 minutos**, haciendo **una pregunta cada vez** y sin jerga.
+
+---
 
 ## Paso 0 — Contexto en 30 segundos
 
-Tres frases, nada más:
+Tres ideas claras:
+1. Esta carpeta es tu **vault de Obsidian** (Markdown plano en tu disco, sin nube).
+2. La **raíz enruta y coordina** (`index.md`, `CONTEXTO_ACTIVO.md`, `TODO.md`, `memory.md`); tus
+   notas viven **dentro de cada vault de dominio**.
+3. Tu punto de entrada diario es **`CAPTURA.md`**: todo lo suelto de tu cabeza entra ahí y luego
+   pides *"ordena la captura"*. (Los agentes nunca ensuciarán `CAPTURA.md` con tareas técnicas.)
 
-1. Esta carpeta es un **vault de Obsidian**: tú lo lees y lo ves (grafo, enlaces, propiedades).
-2. Yo soy la **capa de agentes** que mantiene el orden: escribe, valida y commitea.
-3. La raíz enruta; cada vault guarda un dominio. Ya tiene un vault de muestra que ahora
-   vamos a convertir en el tuyo.
+---
 
-Y una regla que enseña en cuanto acaba el alta: **`CAPTURA.md` (raíz) es su archivo
-principal** — todo lo suelto va ahí primero, sin pensar dónde va, y tú lo ordenas después
-cuando diga *"ordena la captura"*. Así no se le llena el vault de notas sueltas en mil sitios.
+## Paso 1 — Configurar modelos en `agentes.json` (opcional, sin imponer proveedor)
 
-## Paso 1 — Grilling (una pregunta cada vez, esperando respuesta)
+Comprueba `agentes.json`: viene con `"model": null` en los 5 roles (`orquestador`, `vault`,
+`ejecutor`, `auditor`, `harness`) para no atarte a ningún proveedor.
 
-1. **¿Qué quieres organizar o aprender primero?** — el dominio de su primer vault. Si duda,
-   2-3 ejemplos concretos y pregunta de nuevo.
-2. **Nombre corto** para la carpeta — propón tú un slug en minúsculas (p. ej. "trabajo" →
-   `trabajo/`) y pide confirmación.
-3. **¿Empiezas de cero o trae notas de otro sitio?** — si trae, apunta el traspaso como
-   pendiente; no lo mezcles con el alta.
+1. Pregunta al humano:
+   > *"¿Quieres usar por ahora el modelo por defecto de tu harness (dejando `agentes.json` en `null`) o prefieres asignar modelos concretos por rol?"*
+2. Si quiere asignar modelos:
+   - Pide el identificador `"proveedor/modelo"` para `orquestador` y (opcional) para los roles más
+     ligeros (`vault`, `ejecutor`, `auditor`, `harness`).
+   - Edita `agentes.json` (nunca metas claves API aquí: viven en la configuración global del
+     harness).
+   - Ejecuta `python .opencode/scripts/sync_agentes.py` y verifica con `--check`.
+3. Si prefiere dejarlo en `null` por ahora: perfecto, sigue al Paso 2 sin bloquear.
 
-## Paso 2 — Renombrar `ejemplo/`
+---
 
-Ejecuta la skill `create-vault` en su **modo renombrar**: convierte `ejemplo/` en `<nombre>/`
-(carpeta, subagente `vault-<slug>`, índices y registros). Si el usuario YA tiene vaults, no hay
-onboarding: `create-vault` normal.
+## Paso 2 — Grilling corto (una pregunta cada vez)
 
-## Paso 3 — Chequeo de entorno (Obsidian CLI)
+1. **¿Qué dominio o tema quieres organizar primero?** (ej. trabajo, estudios, lecturas, proyectos).
+2. **Nombre corto de carpeta (slug en minúsculas):** propón uno limpio (ej. `estudio/`) y confirma.
+3. **¿Empiezas de cero o traerás notas existentes?** (si traerá notas, anótalo como tarea en
+   `<nombre>/TODO.md`, no lo mezcles con el alta inicial).
 
-El CLI oficial de Obsidian (`obsidian`) permite a los agentes leer, crear y buscar notas en la
-app abierta. No es obligatorio, pero desbloquea bastante.
+---
 
-1. Prueba: `obsidian help`.
-2. **Si responde** → ✅ CLI listo. Muestra una cosa útil en vivo (`obsidian search` o similar).
-3. **Si falla** → explica en lenguaje humano qué hacer:
-   - Abre esta carpeta como vault en **Obsidian** (*Abrir carpeta como vault*).
-   - Habilita el CLI en los ajustes de Obsidian (docs: `https://help.obsidian.md/cli`).
-   - Cuando diga "listo", vuelve a probar.
-4. **No bloquees**: si no lo quiere o falla, queda 🔲 en el checklist y se sigue. Git igual
-   (opcional): `git --version`.
+## Paso 3 — Renombrar `ejemplo/` a `<nombre>/`
 
-## Paso 4 — Primera nota real
+Ejecuta la skill **`create-vault`** en su **Modo renombrar**:
+1. Renombra la carpeta `ejemplo/` → `<nombre>/`.
+2. Actualiza las referencias vivas (`index.md` raíz, `config.json -> vaults`, `<nombre>/AGENTS.md`,
+   `<nombre>/index.md`, `<nombre>/TODO.md`; en `<nombre>/log.md` añade una entrada nueva sin
+   reescribir el pasado).
+3. Renombra `.opencode/agents/vault-ejemplo.md` → `.opencode/agents/vault-<slug>.md` y actualiza
+   sus 3 variantes de `permission.edit` (incluyendo la de Windows `\`).
+4. Si el usuario configuró modelos en el Paso 1, vuelve a ejecutar
+   `python .opencode/scripts/sync_agentes.py --check`.
 
-En su vault nuevo, crea su primera nota en **modo proactivo** (skill `harness-proactive`):
-frontmatter según `config.json`, wikilinks, `index.md` y `log.md` del vault actualizados,
-validadores (`check_schema.py`) y commit.
+---
 
-Si aún no sabe qué anotar: crea `Bienvenida a <nombre>.md` con enlaces a su `index.md` y
-3 ejemplos de peticiones que puede hacerle al agente. Si sabe: su nota real, ya útil.
+## Paso 4 — Chequeo rápido de entorno (nada bloquea)
 
-## Paso 5 — Checklist de completado (primera entrada de `memory.md`)
+Ejecuta `python .opencode/scripts/check_sistema.py` y comprueba de forma silenciosa:
+- Python y scripts deterministas (`check_sistema.py` en verde).
+- Git (`git --version`, opcional).
+- Obsidian CLI (`obsidian help`, opcional — si no está habilitado, solo queda anotado).
 
-El orquestador escribe la **primera entrada** del registro (append-only, formato del
-contrato):
+---
 
-```
-## [AAAA-MM-DD] onboarding | setup inicial
-- Vault creado: <nombre>/ ✅
-- Obsidian CLI: ✅ | 🔲 (qué falta: instalar / habilitar / abrir vault)
-- Primera nota: <fichero> ✅
-- Git: ✅ | 🔲
-- Pendiente: <traspaso de notas, CLI, etc.>
-```
+## Paso 5 — Primera nota real (YAML v3.0) y foco inicial
 
-Esa entrada es el **estado del setup**: las sesiones futuras la leen para saber qué falta.
-Completar un pendiente después = tacharlo con una nueva entrada (nunca editar la original).
+1. Crea su primera nota en `<nombre>/` con `nota.py crear` (o herramientas de edición siguiendo
+   `config.json` v3.0: `tipo` + `created` obligatorios, `madurez: semilla` si es `zettel`).
+   - Si ya tiene un tema real → créala directamente.
+   - Si no sabe aún → crea `bienvenida.md` con enlace a `[[index]]` y 3 ejemplos de uso.
+2. Actualiza `<nombre>/index.md` y `<nombre>/log.md`.
+3. Rellena la **Casilla 1** de `CONTEXTO_ACTIVO.md` con su primer objetivo (si quiere) y marca
+   como completada la tarea de onboarding en `TODO.md` (`todo.py --done onboarding`).
+4. Valida con:
+   ```bash
+   python .opencode/scripts/check_schema.py --all
+   python .opencode/scripts/check_sistema.py
+   ```
 
-## Reglas del onboarding
+---
 
-- Una pregunta cada vez; nunca una batería.
-- Presenta `CAPTURA.md` como EL archivo del humano: todo entra ahí primero, el agente lo
-  enruta después. Nunca sugieras crear notas sueltas en la raíz — eso es la basura que el
-  sistema evita.
-- Lo que falle NO bloquea: 🔲 y se sigue. Nada debe impedir tener su vault y su primera nota.
-- Cero jerga de harness: "lo dejé en tu vault", no "delegué en el subagente".
-- Al terminar, muestra la nota en Obsidian (si el CLI funciona: `obsidian read` o abre el
-  fichero) y di en una frase qué puede pedirle al agente a partir de ahora.
+## Paso 6 — Primera entrada en `memory.md`
+
+Actualiza los dos bloques de `memory.md` (regla en `.opencode/rules/memoria.md`):
+
+- En **`## Decisiones vigentes`**: añade 1–2 líneas concisas (idioma, primer vault `<nombre>/`,
+  modelo/harness elegido).
+- En **`## Registro`** (append-only):
+  ```markdown
+  - [YYYY-MM-DD] harness | Onboarding completado: vault `<nombre>/` creado (renombrado desde `ejemplo/`), `agentes.json` revisado, primera nota validada con esquema v3.0.
+  ```
+
+Cierra recordando al humano (en una frase sin jerga): si tocaste `.opencode/` en OpenCode,
+reinicia la app; a partir de ahora, todo lo suelto entra en `CAPTURA.md`.

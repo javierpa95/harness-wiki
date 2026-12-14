@@ -1,136 +1,88 @@
 ---
 name: create-vault
-description: Use when adding a new domain vault to this Obsidian harness — full ritual: structure, contract, root registration, subagent, records. Triggers: crear vault, nuevo vault, añadir vault, alta de vault, create vault.
+description: "Trigger: crear vault, nuevo vault, añadir vault, renombrar ejemplo, alta de vault. Ritual v2 completo: estructura de 4 ficheros (con TODO.md), config.json v3.0, subagente acotado POSIX/Windows y validación."
 license: MIT
-compatibility: opencode
+compatibility: opencode, antigravity, claude-code
 metadata:
-  author: "harness-know"
-  version: "1.0"
+  author: "harness-wiki"
+  version: "2.0"
 ---
 
-# create-vault — ritual de alta de un vault nuevo
+# create-vault — ritual v2 de alta (o renombrado) de un vault
 
-Un vault nuevo repite siempre las mismas decisiones. Saltarse una se paga después (un subagente
-que no existe, una nota que no está dada de alta, un permiso demasiado abierto). Ejecuta el
-ritual COMPLETO, en orden.
-
-## Activation Contract
-
-Úsala cuando haya que **crear un vault de dominio** en esta raíz: un ámbito de conocimiento
-nuevo con su carpeta, su contrato y su subagente. NO para añadir una nota a un vault que ya
-existe (eso es simplemente escribirlo donde toca).
+Ejecuta el ritual **completo y en orden** para crear un vault nuevo o convertir `ejemplo/` en el
+primer vault real durante el onboarding.
 
 ## Hard Rules
 
-- **Antes de crear nada, confirma con el humano**: nombre de carpeta y propósito. Una pregunta
-  cada vez. Si no lo tiene claro, ayúdale a decidirlo — pero no lo inventes.
-- **Verifica que no duplica** un vault existente: lee `index.md` de la raíz y comprueba que el
-  propósito no encaja ya en otro.
-- El `AGENTS.md` del vault **hereda** las reglas de la raíz y declara **solo lo que cambia**.
-  Copiar el contrato raíz entero está prohibido: fabrica una segunda verdad que diverge.
-- El subagente `vault-<slug>` **debe** llevar `edit` acotado a su carpeta y `task: deny`.
-- Todo en español. Nunca secretos.
+1. **Confirma antes de crear:** nombre de carpeta (slug limpio en minúsculas) y propósito (una
+   pregunta cada vez). Verifica en `index.md` que no duplica un vault existente.
+2. **Estructura mínima v2 (4 ficheros):** todo vault lleva `AGENTS.md`, `index.md`, `log.md` y
+   `TODO.md`.
+3. **Herencia sin copia:** `<vault>/AGENTS.md` declara **solo lo que cambia** respecto al
+   `AGENTS.md` de la raíz.
+4. **Subagente acotado:** `.opencode/agents/vault-<slug>.md` debe llevar `permission.edit` con
+   `'*': 'deny'` y las **3 variantes POSIX/Windows** (`'<slug>/**'`, `'**/<slug>/**'`,
+   `'**/<slug>\**'`) más `task: deny`.
+5. **Esquema v3.0:** registra el vault en `config.json -> vaults` (perfil `"comun"` por defecto).
 
-## Decision Gates
+---
 
-| Situación | Acción |
-|---|---|
-| El propósito ya lo cubre un vault existente | No crear; enruta ahí |
-| Es un dominio nuevo | Sigue el ritual |
-| Plantilla sin estrenar (`ejemplo/` existe) y es el primer vault del usuario | **Modo renombrar** (abajo) |
-| El usuario no sabe dónde va algo concreto | No es un vault nuevo: es enrutamiento (Regla de oro) |
+## Modo renombrar (primer uso, cuando `ejemplo/` aún existe)
 
-## Execution Steps
+Si el humano aún no tiene vaults reales, **convierte `ejemplo/`** en su primer vault:
+1. Renombra `ejemplo/` → `<slug>/` (`git mv` si hay Git, o mover carpeta).
+2. Actualiza las referencias vivas:
+   - `config.json` (`"vaults": { "<slug>": "comun" }`)
+   - `index.md` raíz (tabla de vaults y textos de referencia)
+   - `<slug>/AGENTS.md`, `<slug>/index.md`, `<slug>/TODO.md`
+   - En `<slug>/log.md`: añade arriba una nueva entrada `## [YYYY-MM-DD] vault | Renombrado desde ejemplo/` sin borrar el historial previo.
+3. Renombra `.opencode/agents/vault-ejemplo.md` → `.opencode/agents/vault-<slug>.md` y sustituye
+   `ejemplo` por `<slug>` en `description`, las 3 variantes de `permission.edit` y el cuerpo.
+4. Ejecuta las validaciones del Paso 5.
 
-### Modo renombrar — primer uso de la plantilla
+---
 
-Si `ejemplo/` existe y el humano aún no tiene vaults, NO crees uno desde cero: **convierte el
-ejemplo en su primer vault**. Las preguntas previas vienen del grilling (skill `harness-guide`
-→ *Primer uso*: qué dominio, nombre, ¿trae notas o empieza de cero?). Después:
+## Flujo normal (crear un segundo vault o posterior)
 
-1. `mv ejemplo <nombre>` — renombra la carpeta ANTES de tocar nada más.
-2. Grep de `ejemplo` en toda la raíz (`index.md`, `AGENTS.md`, `memory.md`, `.opencode/`,
-   `<nombre>/`) y actualiza cada referencia viva (los logs append-only NO se reescriben: añade
-   una línea nueva).
-3. Renombra `.opencode/agents/vault-ejemplo.md` → `vault-<slug>.md` y ajusta su `description`,
-   las variantes de `edit` y su cuerpo.
-4. Ajusta los ficheros internos del vault (`AGENTS.md`, `index.md`, `log.md`): nombre nuevo y
-   propósito real. La nota de muestra: bórrala o pídele al humano su primera nota de verdad.
-5. Alta en la raíz (Paso 2) y entrada en `memory.md`.
-6. **Reinicio de OpenCode** (tocaste `.opencode/`).
+### Paso 1 — Crear la estructura de 4 ficheros en `<slug>/`
 
-A partir del segundo vault, el ritual es el flujo normal de abajo.
-
-### Paso 0 — Antes de crear nada
-
-1. Lee `index.md` y `memory.md` de la raíz. Enumera los vaults existentes.
-2. Pregunta (y espera respuesta): **nombre** de carpeta y **para qué** es el vault.
-3. Comprueba que no duplica otro vault.
-
-### Paso 1 — Estructura mínima
-
-Crea dentro de `<nombre>/`:
-
-```
-<nombre>/
-├── AGENTS.md     # contrato: qué es este vault + reglas propias (lo que cambia respecto a la raíz)
-├── index.md      # catálogo: notas del vault, cómo se escribe aquí
-└── log.md        # registro append-only (una línea por evento)
+```text
+<slug>/
+├── AGENTS.md   # contrato local (solo lo que cambia respecto a la raíz; con updated: YYYY-MM-DD)
+├── index.md    # catálogo del vault
+├── log.md      # registro append-only con la entrada de nacimiento
+└── TODO.md     # tareas y deuda propias del dominio (formato - [ ] [YYYY-MM-DD] ...)
 ```
 
-Reglas del `AGENTS.md` del vault:
-- Declara arriba: "**Fuente canónica del vault.** Si hay contradicción, gana este fichero."
-- **Menciona** lo innegociable heredado de la raíz; **no** lo copies en extenso.
-- Añade SOLO las reglas que cambian respecto a la raíz. Escaso: un contrato desactualizado
-  miente con autoridad.
+### Paso 2 — Alta en la raíz y `config.json` v3.0
 
-### Paso 2 — Alta en la raíz (si no se hace, el vault no existe para los agentes)
+1. **`config.json`:** añade `"<slug>": "comun"` en `"vaults"` (o un perfil propio si lo requiere).
+2. **`index.md` (raíz):** añade fila en `## Los vaults` y, si aplica, ajusta la Regla de oro.
+3. **`memory.md` (raíz):** añade una línea `- [YYYY-MM-DD] harness | Nuevo vault \`<slug>/\`: <propósito>.`
+   en `## Registro` (y refleja en `## Decisiones vigentes` si fija una frontera nueva).
 
-1. `index.md` de la raíz:
-   - Fila en la **tabla de vaults** (nombre, tipo, qué es, harness).
-   - Extiende la frase-resumen.
-   - Fila en la **Regla de oro** (si es… → va a…).
-2. `memory.md` de la raíz:
-   - Entrada `## [AAAA-MM-DD] harness | Nuevo vault: <nombre>/` con las decisiones (tipo, qué va,
-     qué no va, git sí/no).
-3. Actualiza el campo `updated:` del frontmatter de los ficheros que toques.
+### Paso 3 — Crear subagente `.opencode/agents/vault-<slug>.md`
 
-### Paso 3 — Subagente (obligatorio)
+Copia el patrón fino (~25 líneas) de `vault-ejemplo.md`:
+- `mode: subagent`, `task: deny`, `edit` acotado con las 3 variantes POSIX/Windows.
+- El cuerpo apunta a `<slug>/AGENTS.md` y `<slug>/index.md`, recuerda YAML v3.0, actualizar
+  `log.md`/`index.md`/`TODO.md` y nunca escribir en `memory.md` ni `CAPTURA.md`.
+- No pongas `model:` a mano: lo gestiona `agentes.json` + `sync_agentes.py`.
 
-Crea `.opencode/agents/vault-<slug>.md` siguiendo el patrón de `vault-ejemplo.md`:
+### Paso 4 — Propagar modelo (si `agentes.json` tiene rol `vault` configurado)
 
-- `mode: subagent`, `description` que nombre el vault y su propósito en una línea.
-- `permission.edit`: **`'*': 'deny'` + el scope con SUS TRES VARIANTES** — relativa
-  (`'<carpeta>/**'`), con cualquier prefijo (`'**/<carpeta>/**'`) y con separador de Windows
-  (`'**/<carpeta>\**'`). Sin las variantes, en Windows el `allow` no matchea y el subagente no
-  puede escribir (ver skill `opencode-permissions`).
-- `permission.task: 'deny'` — un subagente no re-orquesta.
-- **Cuerpo fino (~15-20 líneas): arranca leyendo el `AGENTS.md`/`index.md` del vault ("su
-  contrato manda sobre este prompt"), luego solo mandatos duros (acotación, registro,
-  innegociables heredados) y a quién reportar lo transversal.**
-  **NUNCA copies reglas del contrato al prompt.**
-- Elige un color distinto a los agentes existentes.
+```bash
+python .opencode/scripts/sync_agentes.py
+```
 
-Si el vault trae `.opencode/skills/` propios: **regístralos en `skills.paths` de
-`.opencode/opencode.jsonc`** (los `.opencode/` anidados NO se autodescubren). Si trae
-`commands/`: copia el comando a `.opencode/commands/` de la raíz como puntero.
+### Paso 5 — Validación obligatoria antes de entregar
 
-Actualiza la tabla de agentes de `AGENTS.md` §5. Tras tocar `.opencode/`, **avisa de reiniciar
-OpenCode** (no hay hot-reload).
+```bash
+python .opencode/scripts/sync_agentes.py --check
+python .opencode/scripts/check_agents.py --vault <slug>
+python .opencode/scripts/check_schema.py --vault <slug>
+python .opencode/scripts/check_sistema.py
+```
 
-### Paso 4 — Reporte final
-
-Enumera: ficheros creados, ficheros de la raíz actualizados, pendientes, y recuérdale al humano
-reiniciar OpenCode si tocaste `.opencode/`.
-
-## Output Contract
-
-Devuelve: rutas de los ficheros creados y editados + el nuevo subagente + si hay que reiniciar
-OpenCode + ambigüedades sin resolver.
-
-## References
-
-- `.opencode/agents/vault-ejemplo.md` — el patrón de subagente a copiar.
-- `AGENTS.md` (raíz) → §5 Agentes y §7 Añadir un vault.
-- Skill `harness-config` — si el vault toca la config (skills anidadas, permisos).
-- Skill `opencode-permissions` — las variantes de rutas en Windows.
+Avisa al usuario de **reiniciar OpenCode** tras crear o renombrar agentes.

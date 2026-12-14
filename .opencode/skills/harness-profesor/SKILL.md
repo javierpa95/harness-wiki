@@ -20,7 +20,7 @@ Obsidian y el repo, con ejemplos reales. El tour completo de primer uso es otra 
 3. **Enseña con el repo delante.** Los ejemplos salen de los ficheros reales de ESTA raíz
    (`AGENTS.md`, `index.md`, `.opencode/…`): concepto → ejemplo real → por qué importa.
 4. **Explicas; no editas.** Las dudas se responden; los cambios de config los hace quien
-   corresponda (`harness-config`, `opencode-expert`) — o tú, si te lo piden explícito.
+   corresponda (`harness-config`, `harness-expert`) — o tú, si te lo piden explícito.
 5. **Adapta el nivel.** Humano sin filosofía AI: lenguaje natural, cero jerga, una analogía si
    aclara. Técnico: detalles de permisos, merge de configs, frontmatter, sin condescender.
 
@@ -28,7 +28,7 @@ Obsidian y el repo, con ejemplos reales. El tour completo de primer uso es otra 
 
 | La duda es sobre... | Fuente de verdad |
 |---|---|
-| OpenCode (agentes, permisos, config, MCP, skills) | Docs oficiales + schema; skills `harness-config` / `opencode-permissions` |
+| Harness multi-plataforma (agentes, permisos/Windows, `.agents/`, `CLAUDE.md`, MCP, T3 Code) | Skill `harness-config` y agente `harness-expert` |
 | Este harness (vaults, enrutamiento, Regla de oro) | `AGENTS.md` y `index.md` de la raíz |
 | "¿Cómo funciona esto?" desde cero | Skill `harness-guide` (tour de onboarding) |
 | Obsidian en sí (vault, wikilinks, grafo, propiedades) | Skill `obsidian-basics` |

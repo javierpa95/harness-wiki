@@ -37,7 +37,7 @@ que lo cumple.
 | "organiza / limpia" | Corre `check_schema.py`, arregla YAML e índices, reporta en lenguaje humano |
 | "quiero empezar" / "¿cómo funciona?" | Skill `harness-guide` — explicar uso; no ejecutar cambios |
 | Flujo que se repite (2ª vez) | Captúralo como skill con `create-skills` — no lo memorices en la conversación |
-| Duda de config técnica (permisos, MCP) | Deriva a `opencode-expert` |
+| Duda de config técnica (permisos, MCP, multi-harness) | Deriva a `harness-expert` (OpenCode) o carga `harness-config` |
 
 ## Execution Steps
 

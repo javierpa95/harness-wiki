@@ -4,7 +4,7 @@ description: "Trigger: obsidian, qué es un vault, wikilink, grafo, propiedades,
 license: MIT
 compatibility: opencode
 metadata:
-  author: "harness-know"
+  author: "harness-wiki"
   version: "1.0"
 ---
 
