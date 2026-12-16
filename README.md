@@ -1,5 +1,9 @@
 # Harness-Wiki — segundo cerebro local multi-harness sobre Obsidian
 
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.0-blue.svg)](CHANGELOG.md)
+[![Licencia](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
+[![checks](https://github.com/javierpa95/harness-wiki/actions/workflows/checks.yml/badge.svg)](https://github.com/javierpa95/harness-wiki/actions/workflows/checks.yml)
+
 Plantilla **local-first** (licencia MIT) para combinar **Obsidian como interfaz humana** con una
 **capa de agentes multi-harness** (**OpenCode**, **Antigravity / T3 Code** y **Claude Code**) y un
 **motor determinista en Python** (solo biblioteca estándar) que mantiene tu conocimiento ordenado,
@@ -10,6 +14,12 @@ disco en Markdown y JSON planos.
 
 > **Filosofía intacta:** la raíz enruta y coordina; los vaults guardan el conocimiento.
 > **Tú decides qué y por qué; los agentes ejecutan el cómo.**
+
+> **Novedad — v2.0.0 (multi-harness):** el mismo repositorio funciona en OpenCode, Antigravity /
+> T3 Code y Claude Code, con `agentes.json` como fuente única de modelos, esquema YAML v3.0,
+> memoria en dos bloques, foco (`CONTEXTO_ACTIVO.md`), deuda (`TODO.md`), búsqueda FTS5 + grafo
+> local (`vaultgraph`) y guardas deterministas en runtime. Cambios completos en
+> [`CHANGELOG.md`](CHANGELOG.md) y lo diferido a packs opcionales en [`ROADMAP.md`](ROADMAP.md).
 
 ## ¿Qué problema resuelve?
 
@@ -85,19 +95,21 @@ mi-cerebro/                        ← carpeta raíz (tu vault contenedor de Obs
 ├── config.json                    # esquema YAML v3.0 (valores cerrados y perfiles por vault)
 ├── agentes.json                   # fuente única de roles y modelos (model: null por defecto)
 ├── ROADMAP.md                     # packs opcionales previstos para v2.1+ (_panel/, etc.)
+├── CHANGELOG.md                   # historial de versiones (v2.0.0 y anteriores)
 ├── README.md                      # esta portada
 ├── .opencode/                     # capa OpenCode + núcleo compartido de scripts, reglas y skills
 │   ├── opencode.jsonc
 │   ├── agents/                    # obsidian, harness-expert, vault-*, vault-crear, harness-auditor
 │   ├── commands/                  # /vault, /audita
 │   ├── mcp/                       # vaultgraph.py (6 verbos locales: estado, huecos, impacto...)
+│   ├── plugins/obsidian-guard/    # guarda de runtime en OpenCode (fallback TS fail-closed)
 │   ├── rules/                     # memoria.md, yaml-y-plantillas.md, tareas.md
 │   ├── scripts/                   # _esquema.py, check_schema.py, nota.py, buscar.py, check_sistema.py...
 │   ├── skills/                    # catálogo de skills (ver CATALOGO.md)
 │   └── skills-archivadas/         # archivo cauteloso de skills jubiladas
 ├── .agents/                       # puente nativo para Antigravity / T3 Code
 │   ├── skills.json
-│   ├── rules/obsidian-bootstrap.md
+│   ├── rules/                     # obsidian-bootstrap.md, t3-orquestacion.md
 │   ├── plugins/obsidian-vault/    # plugin.json, hooks.json, mcp_config.json
 │   └── scripts/                   # guard_pre_tool.py, run_mcp.py
 └── ejemplo/                       # vault de arranque (el onboarding lo renombra a tu primer vault)

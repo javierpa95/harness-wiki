@@ -43,6 +43,7 @@ RAIZ_REQUERIDA = [
     "CAPTURA.md",
     "README.md",
     "ROADMAP.md",
+    "CHANGELOG.md",
     "config.json",
     "agentes.json",
 ]

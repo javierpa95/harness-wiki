@@ -23,7 +23,7 @@ Antigravity, T3 Code o Claude Code). Si otro fichero de orientación lo contradi
 | [`CAPTURA.md`](CAPTURA.md) | **Bandeja única del humano** — entrada rápida sin clasificar | Solo añade el humano |
 | [`config.json`](config.json) | **Esquema YAML v3.0** — valores cerrados y perfiles por vault | Cambio explícito + scripts |
 | [`agentes.json`](agentes.json) | **Fuente única de roles y modelos** (`model: null` por defecto) | Usuario / `harness-expert` |
-| [`README.md`](README.md) / [`ROADMAP.md`](ROADMAP.md) | Portada humana y packs previstos v2.1+ (no son contrato) | Documentación |
+| [`README.md`](README.md) / [`ROADMAP.md`](ROADMAP.md) / [`CHANGELOG.md`](CHANGELOG.md) | Portada humana, packs previstos v2.1+ y historial de versiones (no son contrato) | Documentación |
 
 **Dentro de cada vault (`<vault>/`):** cuatro ficheros base — `AGENTS.md` (solo lo que cambia
 respecto a la raíz), `index.md` (catálogo), `log.md` (registro append-only) y `TODO.md` (tareas
@@ -115,7 +115,7 @@ Un único núcleo funciona de forma nativa en tres familias de harnesses sin dup
 
 | Harness | Entrada | Seguridad / guardrails |
 |---|---|---|
-| **OpenCode** | `.opencode/opencode.jsonc` + `.opencode/agents/` | Permisos duros (`edit` acotado por vault, `task: deny` en subagentes) |
+| **OpenCode** | `.opencode/opencode.jsonc` + `.opencode/agents/` | Permisos duros (`edit` acotado por vault, `task: deny` en subagentes) + plugin `.opencode/plugins/obsidian-guard/` |
 | **Antigravity / T3 Code** | `AGENTS.md` + `.agents/` (`rules/`, `skills.json`, `plugins/`) | Hook determinista `.agents/scripts/guard_pre_tool.py` + MCP `vaultgraph` |
 | **Claude Code** | `CLAUDE.md` → `AGENTS.md` | Contrato canónico + skill `harness-config` (sin selector de agente) |
 
@@ -162,8 +162,8 @@ un motor único compartido (`.opencode/scripts/_esquema.py`, solo stdlib Python)
   `fecha`, `fecha_creacion`, `fecha_actualizacion`).
 - **Tipos base (`comun.tipos`):** `zettel`, `moc`, `recurso`, `todo`, `tema`, `persona`,
   `proyecto`, `tarea`, `libro`, `plantilla`, `estado`, `herramienta`.
-- **`estado` acotado:** solo válido para `estado_solo_para_tipos` (`tarea`, `proyecto`,
-  `protocolo`). Las notas de conocimiento usan `madurez` cuando aplique.
+- **`estado` acotado:** solo válido para `estado_solo_para_tipos` (`tarea`, `proyecto`).
+  Las notas de conocimiento usan `madurez` cuando aplique.
 - **Claves prohibidas:** nunca `type`, `status`, `alias`, `date` ni claves con mayúsculas
   (`migracion_alias`, `migracion_tipos_en` y `migracion_madurez` asisten la normalización).
 - **Perfiles por vault:** `config.json` → `vaults` mapea cada vault a su perfil (por defecto
