@@ -46,6 +46,19 @@ class TestEsquemaYNota(unittest.TestCase):
         res_bien = _esquema.validar_texto(texto_bien, self.cfg, vault_name="ejemplo")
         self.assertEqual(res_bien["errores"], [])
 
+    def test_estado_solo_para_tipos_son_tipos_declarados(self) -> None:
+        permitidos = set(self.cfg.get("schema_base", {}).get("estado_solo_para_tipos", []))
+        self.assertTrue(permitidos, "estado_solo_para_tipos no puede estar vacío")
+        perfiles = [v for v in self.cfg.values() if isinstance(v, dict) and "tipos" in v]
+        self.assertTrue(perfiles, "debe existir al menos un perfil con tipos")
+        for perfil in perfiles:
+            tipos = set(perfil.get("tipos", []))
+            self.assertTrue(
+                permitidos <= tipos,
+                f"estado_solo_para_tipos contiene tipos no declarados en el perfil: "
+                f"{sorted(permitidos - tipos)}",
+            )
+
     def test_claves_prohibidas_y_mayusculas(self) -> None:
         texto = "---\ntype: zettel\nFecha: 2026-12-14\nMiClave: valor\n---\n"
         res = _esquema.validar_texto(texto, self.cfg)

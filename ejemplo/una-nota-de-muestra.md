@@ -31,9 +31,9 @@ como adjuntos y anclas `#sección`.
 Arriba, entre `---`, van las propiedades: `title`, `tipo`, `created`, `updated`, `madurez`,
 `tags`… Son buscables y filtrables desde Obsidian.
 
-- **Valores cerrados:** `tipo` y `madurez` (y `estado` únicamente en `tarea`, `proyecto` o
-  `protocolo`) se leen de `config.json` (raíz) y se validan de forma determinista con
-  `check_schema.py` o `nota.py`.
+- **Valores cerrados:** `tipo` y `madurez` (y `estado` únicamente en `tarea` o `proyecto`) se
+  leen de `config.json` (raíz) y se validan de forma determinista con `check_schema.py` o
+  `nota.py`.
 - **Tú no tienes que memorizar el esquema:** dile al agente en lenguaje natural (*"guarda esto"*)
   y él crea la nota con YAML válido y la valida antes de terminar.
 

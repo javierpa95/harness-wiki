@@ -208,7 +208,7 @@ def main(argv: list[str] | None = None) -> int:
     p_crear.add_argument("--tipo", default="zettel", help="tipo de nota (config.json)")
     p_crear.add_argument("--ruta", default="", help="ruta relativa dentro del vault")
     p_crear.add_argument("--madurez", default="", help="valor de madurez (semilla/brote/perenne)")
-    p_crear.add_argument("--estado", default="", help="estado (solo tarea/proyecto/protocolo)")
+    p_crear.add_argument("--estado", default="", help="estado (solo tarea/proyecto)")
     p_crear.add_argument("--tags", default="", help="tags separados por coma")
     p_crear.add_argument("--dry-run", action="store_true", help="mostrar sin escribir")
     p_crear.add_argument("--force", action="store_true", help="sobrescribir si ya existe")

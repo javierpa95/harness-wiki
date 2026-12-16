@@ -236,7 +236,7 @@ def validar_datos(
     tipos_ok = set(perfil["tipos"])
     estados_ok = set(perfil["estados"])
     valores_cerrados = perfil["valores_cerrados"]
-    estado_permitido_en = set(base.get("estado_solo_para_tipos", ["tarea", "proyecto", "protocolo"]))
+    estado_permitido_en = set(base.get("estado_solo_para_tipos", ["tarea", "proyecto"]))
     prohibidas = set(base.get("claves_prohibidas", []))
     fechas_legacy = set(base.get("fechas_legacy_aceptadas", []))
     tipos_obsidian = base.get("tipos_obsidian", {})
@@ -395,7 +395,7 @@ def normalizar_datos(
     mig_alias = base.get("migracion_alias", {})
     mig_tipos = base.get("migracion_tipos_en", {})
     mig_madurez = base.get("migracion_madurez", {})
-    estado_permitido_en = set(base.get("estado_solo_para_tipos", ["tarea", "proyecto", "protocolo"]))
+    estado_permitido_en = set(base.get("estado_solo_para_tipos", ["tarea", "proyecto"]))
     tipos_obsidian = base.get("tipos_obsidian", {})
 
     nuevo: dict[str, Any] = {}

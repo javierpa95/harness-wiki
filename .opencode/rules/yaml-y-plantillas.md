@@ -20,7 +20,7 @@ Esta regla detalla cómo escribir, validar y migrar el frontmatter de notas seg�
 ## 2. `estado` vs `madurez`
 
 - **`estado`** solo está permitido para tipos accionables declarados en
-  `schema_base.estado_solo_para_tipos`: `tarea`, `proyecto` y `protocolo`.
+  `schema_base.estado_solo_para_tipos`: `tarea` y `proyecto`.
 - **Notas de conocimiento** (`zettel`, `tema`, `moc`, `recurso`, `libro`, etc.) **no llevan
   `estado`**: usan `madurez` (`semilla`, `brote`, `perenne`) cuando aporta valor.
 - Si una nota antigua trae `estado: permanente`, `nota.py normalizar --write` lo migra

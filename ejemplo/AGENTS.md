@@ -22,7 +22,7 @@ Vault de **arranque**. Muestra el patrón base completo (`AGENTS.md` + `index.md
 - Registro de actividad del vault: [`log.md`](log.md) (append-only).
 - Tareas y deuda propias del vault: [`TODO.md`](TODO.md) (con fecha `[YYYY-MM-DD]`).
 - Esquema YAML: perfil `comun` en `config.json` v3.0 (`tipo` + `created` obligatorios en notas
-  nuevas; `madurez` para conocimiento; `estado` solo para `tarea`, `proyecto` o `protocolo`).
+  nuevas; `madurez` para conocimiento; `estado` solo para `tarea` o `proyecto`).
 
 ## Innegociables heredados de la raíz
 

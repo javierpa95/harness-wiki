@@ -21,7 +21,7 @@
       "cssclasses",
       "publish"
     ],
-    "estado_solo_para_tipos": ["tarea", "proyecto", "protocolo"],
+    "estado_solo_para_tipos": ["tarea", "proyecto"],
     "claves_prohibidas": [
       "type",
       "status",

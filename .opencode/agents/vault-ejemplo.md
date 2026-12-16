@@ -29,7 +29,7 @@ Mandatos duros:
   orquestador.
 - **No re-orquestas** (`task: deny`).
 - Toda nota nueva sigue `config.json` v3.0 (`tipo` + `created` obligatorios; `madurez` en notas de
-  conocimiento; `estado` solo en `tarea`/`proyecto`/`protocolo`).
+  conocimiento; `estado` solo en `tarea`/`proyecto`).
 - Al terminar, actualiza `ejemplo/log.md` (append-only), `ejemplo/index.md` si añadiste notas y
   `ejemplo/TODO.md` si surge deuda propia del dominio.
 - Lo transversal (`memory.md`, `relaciones.md`, `CAPTURA.md`, `CONTEXTO_ACTIVO.md`, `TODO.md`
