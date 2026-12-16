@@ -89,3 +89,4 @@ siguientes se añaden con `/vault crear <nombre> <para qué>` o la skill `create
 - `.agents/` — puente nativo para Antigravity / T3 Code (`rules/`, `skills.json`, `plugins/`, `guard_pre_tool.py`)
 - [`ROADMAP.md`](ROADMAP.md) — packs opcionales previstos para v2.1+ (`_panel/`, `eval_memoria.py`, multi-máquina, cabina T3)
 - [`CHANGELOG.md`](CHANGELOG.md) — historial de versiones (v2.0.0 multi-harness)
+- [`presentacion/`](presentacion/README.md) — deck editable del sistema, guion de ponente y demo de onboarding para grabar

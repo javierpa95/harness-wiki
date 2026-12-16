@@ -137,6 +137,14 @@ obsidian (orquestador primario)
   búsqueda FTS5, caducidad de tareas, sincronía de `agentes.json`, rotación de `memory.md`) se
   ejecuta con scripts de `.opencode/scripts/`, nunca "a ojo".
 
+## Presentación y demo
+
+¿Quieres enseñar el sistema o grabarte haciendo el onboarding? En [`presentacion/`](presentacion/README.md)
+tienes un deck editable en Markdown para **Slides** de Obsidian
+([`presentacion.md`](presentacion/presentacion.md)), un tema opcional para grabar y el
+[`guion.md`](presentacion/guion.md) con notas del ponente, tiempos, checklist de grabación y el
+paso a paso de la demo *"quiero empezar"*.
+
 ## Personalización y evolución
 
 - **Esquema YAML v3.0:** edita [`config.json`](config.json) (tipos, estados, perfiles por vault) y

@@ -1,0 +1,108 @@
+/*
+ * Tema opcional para el plugin Slides de Obsidian al grabar la presentación.
+ * Uso: copia este fichero a `.obsidian/snippets/` del vault y actívalo en
+ * Ajustes → Apariencia → Fragmentos CSS. No es obligatorio.
+ */
+
+.reveal {
+  font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 30px;
+  color: #e8eaf0;
+  background: radial-gradient(circle at 20% 0%, #1d2a44 0%, #0f1320 55%, #0b0e17 100%);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3 {
+  color: #f4f6fb;
+  text-transform: none;
+  letter-spacing: -0.02em;
+  font-weight: 750;
+  line-height: 1.1;
+}
+
+.reveal h1 {
+  font-size: 1.9em;
+}
+
+.reveal h3 {
+  color: #9fb4d9;
+  font-weight: 500;
+  font-size: 0.95em;
+}
+
+.reveal p,
+.reveal li {
+  line-height: 1.42;
+}
+
+.reveal strong {
+  color: #8fd3ff;
+}
+
+.reveal a {
+  color: #8fd3ff;
+}
+
+.reveal code {
+  background: rgba(143, 211, 255, 0.12);
+  color: #cfe9ff;
+  border-radius: 6px;
+  padding: 1px 6px;
+  font-size: 0.86em;
+}
+
+.reveal pre {
+  background: rgba(6, 10, 18, 0.72);
+  border: 1px solid rgba(143, 211, 255, 0.18);
+  border-radius: 12px;
+  box-shadow: none;
+  width: 100%;
+}
+
+.reveal pre code {
+  background: transparent;
+  color: #d7e6ff;
+  padding: 14px 16px;
+  font-size: 0.74em;
+  line-height: 1.5;
+}
+
+.reveal blockquote {
+  background: rgba(143, 211, 255, 0.08);
+  border-left: 4px solid #8fd3ff;
+  border-radius: 0 10px 10px 0;
+  margin: 0.5em 0;
+  padding: 0.5em 0.9em;
+  width: auto;
+  box-shadow: none;
+  font-style: normal;
+}
+
+.reveal table {
+  width: 100%;
+  font-size: 0.68em;
+  border-collapse: collapse;
+}
+
+.reveal table th {
+  color: #9fb4d9;
+  text-transform: none;
+  border-bottom: 2px solid rgba(143, 211, 255, 0.35);
+  text-align: left;
+  padding: 6px 10px;
+}
+
+.reveal table td {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 6px 10px;
+  vertical-align: top;
+}
+
+.reveal .progress {
+  color: #8fd3ff;
+}
