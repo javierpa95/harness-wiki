@@ -3,7 +3,7 @@
 Todos los cambios relevantes de Harness-Wiki se documentan en este fichero. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado semántico.
 
-## [2.0.0] — 2026-12-16
+## [2.0.0] — en validación (2026-12-16 · sin tag hasta revisión)
 
 Primera versión **multi-harness** de Harness-Wiki. La filosofía no cambia (la raíz enruta, cada
 vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que la sostiene.

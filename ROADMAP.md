@@ -9,7 +9,7 @@ Este documento distingue qué pertenece al **núcleo ligero de v2.0** y qué se 
 para arrancar en menos de 10 minutos, sin cargar de inicio infraestructura que solo necesitan
 usuarios avanzados.
 
-## v2.0.0 — Arquitectura Multi-Harness Universal (publicada · 2026-12-16)
+## v2.0.0 — Arquitectura Multi-Harness Universal (en validación · 2026-12-16)
 
 Detalle de cambios en [`CHANGELOG.md`](CHANGELOG.md). Lo que entrega esta versión sobre la
 filosofía original (*la raíz enruta, los vaults guardan el conocimiento, local-first MIT*):

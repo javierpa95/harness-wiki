@@ -1,6 +1,6 @@
 # Harness-Wiki — segundo cerebro local multi-harness sobre Obsidian
 
-[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.0-blue.svg)](CHANGELOG.md)
+[![Versión](https://img.shields.io/badge/versi%C3%B3n-2.0.0%20en%20validaci%C3%B3n-orange.svg)](CHANGELOG.md)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 [![checks](https://github.com/javierpa95/harness-wiki/actions/workflows/checks.yml/badge.svg)](https://github.com/javierpa95/harness-wiki/actions/workflows/checks.yml)
 
@@ -15,7 +15,7 @@ disco en Markdown y JSON planos.
 > **Filosofía intacta:** la raíz enruta y coordina; los vaults guardan el conocimiento.
 > **Tú decides qué y por qué; los agentes ejecutan el cómo.**
 
-> **Novedad — v2.0.0 (multi-harness):** el mismo repositorio funciona en OpenCode, Antigravity /
+> **Novedad — v2.0 (en validación, multi-harness):** el mismo repositorio funciona en OpenCode, Antigravity /
 > T3 Code y Claude Code, con `agentes.json` como fuente única de modelos, esquema YAML v3.0,
 > memoria en dos bloques, foco (`CONTEXTO_ACTIVO.md`), deuda (`TODO.md`), búsqueda FTS5 + grafo
 > local (`vaultgraph`) y guardas deterministas en runtime. Cambios completos en
