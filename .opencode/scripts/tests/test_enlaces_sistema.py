@@ -49,6 +49,33 @@ class TestEnlacesYSistema(unittest.TestCase):
             res_sin_anclas = find_broken.escanear_vault(vault, validar_anclas=False)
             self.assertEqual(res_sin_anclas["total_rotos"], 1)
 
+    def test_higiene_detecta_conflictos_en_dirs_ocultos_y_memory_grande(self) -> None:
+        cfg_min = '{"version":"3.0","schema_base":{},"comun":{"tipos":[]},"vaults":{}}'
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "config.json").write_text(cfg_min, encoding="utf-8")
+            (raiz / ".obsidian").mkdir()
+            (raiz / ".obsidian" / "app.sync-conflict-20261204-004826-ABC.json").write_text(
+                "{}", encoding="utf-8"
+            )
+            (raiz / ".opencode").mkdir()
+            (raiz / ".opencode" / "agents.sync-conflict-20261204.json").write_text(
+                "{}", encoding="utf-8"
+            )
+            res = check_sistema._cat_higiene(raiz)
+            self.assertEqual(res["estado"], "FAIL")
+            detalles = "\n".join(res["detalles"])
+            self.assertIn(".obsidian/app.sync-conflict", detalles)
+            self.assertIn(".opencode/agents.sync-conflict", detalles)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            (raiz / "config.json").write_text(cfg_min, encoding="utf-8")
+            (raiz / "memory.md").write_text("x" * (51 * 1024), encoding="utf-8")
+            res = check_sistema._cat_higiene(raiz)
+            self.assertEqual(res["estado"], "WARN")
+            self.assertTrue(any("memory.md" in d and "50 KB" in d for d in res["detalles"]))
+
     def test_repo_actual_pasa_check_agents_y_check_sistema(self) -> None:
         self.assertEqual(check_agents.main([]), 0)
         resultados = check_sistema.ejecutar(raiz=_esquema.RAIZ)

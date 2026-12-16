@@ -186,9 +186,11 @@ def _cat_higiene(raiz: Path) -> dict[str, Any]:
     problemas: list[str] = []
     avisos: list[str] = []
 
-    # 1. Conflictos de sync y posibles secretos en la raíz o vaults
+    # 1. Conflictos de sync y posibles secretos (incluye .obsidian/, .opencode/ y .agents/:
+    #    ocultar los directorios ocultos escondía conflictos reales de Syncthing)
+    excluir_dirs = {".git", "node_modules", "__pycache__", ".venv", "venv", ".trash", ".stversions"}
     for raiz_dir, dirs, files in os.walk(raiz):
-        dirs[:] = [d for d in dirs if d not in (".git", ".obsidian", "node_modules", "__pycache__")]
+        dirs[:] = [d for d in dirs if d not in excluir_dirs]
         for f in files:
             rel = (Path(raiz_dir) / f).relative_to(raiz).as_posix()
             if ".sync-conflict-" in f:
@@ -208,6 +210,15 @@ def _cat_higiene(raiz: Path) -> dict[str, Any]:
         casillas = re.findall(r"^###\s+\d+\.", ctx_path.read_text(encoding="utf-8"), re.M)
         if len(casillas) > 3:
             problemas.append(f"CONTEXTO_ACTIVO.md tiene {len(casillas)} casillas (tope: 3)")
+
+    # 4. memory.md ligero: por encima de 50 KB conviene rotar con memoria.py rotar
+    mem_path = raiz / "memory.md"
+    if mem_path.is_file():
+        mem_kb = mem_path.stat().st_size / 1024
+        if mem_kb > 50:
+            avisos.append(
+                f"memory.md pesa {mem_kb:.1f} KB (>50 KB): rota entradas antiguas con memoria.py rotar"
+            )
 
     estado = "FAIL" if problemas else ("WARN" if avisos else "OK")
     return {

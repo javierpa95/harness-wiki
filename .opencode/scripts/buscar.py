@@ -22,6 +22,7 @@ import os
 import re
 import sqlite3
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -57,11 +58,21 @@ def _db_path(raiz: Path) -> Path:
     return raiz / ".opencode" / "state" / "indice_busqueda.sqlite"
 
 
+def _sin_tildes(texto: str) -> str:
+    """Minúsculas y sin diacríticos (coherente con FTS5 unicode61 remove_diacritics)."""
+    descompuesto = unicodedata.normalize("NFKD", texto)
+    return "".join(c for c in descompuesto if not unicodedata.combining(c)).lower()
+
+
 def _extraer_enlaces(texto: str) -> list[str]:
     limpio = RE_FENCED.sub("", RE_INLINE.sub("", texto))
     destinos: list[str] = []
     for m in RE_WIKILINK.finditer(limpio):
-        raw = m.group(1).strip().replace("\\", "/")
+        raw = m.group(1).strip()
+        # En tablas Markdown de Obsidian el alias se escapa como `\|`: no forma parte del destino.
+        if raw.endswith("\\"):
+            raw = raw[:-1]
+        raw = raw.replace("\\", "/")
         base = raw.rsplit("/", 1)[-1]
         if base.lower().endswith(".md"):
             base = base[:-3]
@@ -210,7 +221,11 @@ def buscar_fts(
     forzar_reindex: bool = False,
 ) -> list[dict[str, Any]]:
     db = asegurar_indice(raiz, forzar=forzar_reindex)
-    tokens = [re.sub(r'["\'*]', "", t) for t in consulta.strip().split() if t.strip()]
+    tokens = [
+        re.sub(r'["\'*]', "", t)
+        for t in _sin_tildes(consulta).strip().split()
+        if t.strip()
+    ]
     if not tokens:
         return []
     fts_query = " AND ".join(f'"{t}"*' for t in tokens)
@@ -343,13 +358,14 @@ def main(argv: list[str] | None = None) -> int:
 
     raiz = Path(args.raiz).resolve() if args.raiz else RAIZ
 
-    if args.reindex and not (args.consulta or args.grafo or args.huecos):
+    if args.reindex:
         info = construir_indice(raiz)
-        if args.json:
-            print(json.dumps(info, ensure_ascii=False, indent=2))
-        else:
-            print(f"INDICE OK: {info['notas']} notas indexadas en {info['db']}")
-        return 0
+        if not (args.consulta or args.grafo or args.huecos):
+            if args.json:
+                print(json.dumps(info, ensure_ascii=False, indent=2))
+            else:
+                print(f"INDICE OK: {info['notas']} notas indexadas en {info['db']}")
+            return 0
 
     if args.grafo:
         res = grafo_nota(args.grafo, raiz=raiz)
@@ -389,7 +405,7 @@ def main(argv: list[str] | None = None) -> int:
         vault=args.vault,
         tipo=args.tipo,
         limit=args.limit,
-        forzar_reindex=args.reindex,
+        forzar_reindex=False,
     )
     if args.json:
         print(json.dumps(hits, ensure_ascii=False, indent=2))

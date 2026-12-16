@@ -10,8 +10,9 @@ Expone exactamente 6 verbos locales:
     esquema  Config v3.0 (tipos/valores cerrados) y estado actual de check_schema.py.
     buscar   Búsqueda FTS5 local sobre notas.
 
-Modo CLI de prueba rápida:
+Modo CLI de prueba rápida (--param evita problemas de comillado en PowerShell):
     python .opencode/mcp/vaultgraph.py --call estado
+    python .opencode/mcp/vaultgraph.py --call buscar --param query=wikilinks
     python .opencode/mcp/vaultgraph.py --call buscar --args '{"query":"wikilinks"}'
 """
 from __future__ import annotations
@@ -316,9 +317,23 @@ def bucle_stdio(raiz: Path = RAIZ) -> int:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description="Servidor MCP local vaultgraph (6 verbos).")
+    ap = argparse.ArgumentParser(
+        description="Servidor MCP local vaultgraph (6 verbos).",
+        epilog=(
+            "Ejemplos: --call estado | --call buscar --param query=wikilinks | "
+            "--call deuda --param dias=30 (--param admite clave=valor repetible y "
+            "funciona igual en PowerShell, CMD y bash)."
+        ),
+    )
     ap.add_argument("--call", default="", help="invocar un verbo directamente por CLI")
     ap.add_argument("--args", default="{}", help="argumentos JSON para --call")
+    ap.add_argument(
+        "--param",
+        action="append",
+        default=[],
+        metavar="CLAVE=VALOR",
+        help="argumento clave=valor para --call (repetible; se fusiona con --args)",
+    )
     ap.add_argument("--raiz", default="", help="ruta alternativa de raíz")
     args = ap.parse_args(argv)
 
@@ -326,7 +341,21 @@ def main(argv: list[str] | None = None) -> int:
     if args.call:
         if hasattr(sys.stdout, "reconfigure"):
             sys.stdout.reconfigure(encoding="utf-8")
-        res = ejecutar_verbo(args.call, json.loads(args.args), raiz=raiz)
+        try:
+            entrada = json.loads(args.args)
+        except json.JSONDecodeError as exc:
+            ap.error(f"--args no es JSON válido: {exc}")
+        if not isinstance(entrada, dict):
+            ap.error("--args debe ser un objeto JSON (p. ej. '{\"query\":\"wikilinks\"}')")
+        for par in args.param:
+            if "=" not in par:
+                ap.error(f"--param debe tener forma clave=valor: {par!r}")
+            clave, valor = par.split("=", 1)
+            clave = clave.strip()
+            if not clave:
+                ap.error(f"--param sin clave: {par!r}")
+            entrada[clave] = valor
+        res = ejecutar_verbo(args.call, entrada, raiz=raiz)
         print(json.dumps(res, ensure_ascii=False, indent=2))
         return 0
     return bucle_stdio(raiz)

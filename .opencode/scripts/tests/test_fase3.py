@@ -34,6 +34,29 @@ class TestFase3(unittest.TestCase):
         self.assertTrue(g["encontrada"])
         self.assertIn("index", g["salientes"])
 
+    def test_buscar_normaliza_tildes_y_aliases_escapados_en_tablas(self) -> None:
+        # Consulta sin tilde debe encontrar el término acentuado ("sección")
+        hits = buscar.buscar_fts("seccion", raiz=RAIZ, vault="ejemplo", forzar_reindex=True)
+        self.assertTrue(any("una-nota-de-muestra.md" in h["ruta"] for h in hits))
+        # Un wikilink escapado en tabla (`[[nota\|alias]]`) cuenta como enlace entrante
+        g = buscar.grafo_nota("una-nota-de-muestra", raiz=RAIZ)
+        self.assertTrue(g["encontrada"])
+        self.assertIn("ejemplo/index.md", g["entrantes"])
+
+    def test_vaultgraph_cli_param(self) -> None:
+        import contextlib
+        import io
+
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = vaultgraph.main(
+                ["--call", "buscar", "--param", "query=wikilinks", "--raiz", str(RAIZ)]
+            )
+        self.assertEqual(rc, 0)
+        data = json.loads(buf.getvalue())
+        self.assertEqual(data["query"], "wikilinks")
+        self.assertTrue(data["resultados"])
+
     def test_vaultgraph_6_verbos_y_jsonrpc(self) -> None:
         resp_init = vaultgraph.manejar_mensaje(
             {"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, raiz=RAIZ
@@ -122,6 +145,18 @@ class TestFase3(unittest.TestCase):
             raiz=RAIZ,
         )
         self.assertEqual(r_force["decision"], "deny")
+
+        # 3-bis. Formato {toolCall: {name, args}} (el que envía el plugin obsidian-guard)
+        r_tc = guard_pre_tool.evaluar_evento(
+            {
+                "toolCall": {
+                    "name": "bash",
+                    "args": {"command": "echo hola > nota.md"},
+                }
+            },
+            raiz=RAIZ,
+        )
+        self.assertEqual(r_tc["decision"], "deny")
 
         # 4. Pedir ask en destructivos rm / del / Remove-Item
         for cmd in ("rm archivo.md", "del archivo.md", "Remove-Item archivo.md"):

@@ -186,8 +186,12 @@ def _evaluar_fichero(
 
 
 def evaluar_evento(evento: dict[str, Any], raiz: Path = RAIZ) -> dict[str, str]:
-    tool = str(evento.get("tool") or evento.get("tool_name") or "").lower()
-    inp = evento.get("input") or evento.get("tool_input") or {}
+    # Formatos aceptados: {tool, input} / {tool_name, tool_input} / {toolCall: {name, args}}
+    tc = evento.get("toolCall")
+    if not isinstance(tc, dict):
+        tc = {}
+    tool = str(evento.get("tool") or evento.get("tool_name") or tc.get("name") or "").lower()
+    inp = evento.get("input") or evento.get("tool_input") or tc.get("args") or {}
     if not isinstance(inp, dict):
         inp = {}
 
