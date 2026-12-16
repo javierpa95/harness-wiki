@@ -11,6 +11,17 @@ En harnesses sin selector de agente primario, esta skill hace las veces del agen
 
 ---
 
+## 0. Plugin de guarda de runtime (`obsidian-guard`)
+
+`.opencode/plugins/obsidian-guard/` (`index.ts` + `guard.mjs`) es un plugin de servidor OpenCode
+V2 que engancha `execute.before` y delega en `.agents/scripts/guard_pre_tool.py` (mismo motor
+determinista que usa Antigravity / T3 Code). Si Python falla, `guard.mjs` aplica un fallback
+TS fail-closed (secretos, escritura vía shell, `git init` / `push --force`). Se autodescubre:
+no requiere entrada en `opencode.jsonc`. Si tu versión de OpenCode no lo carga, revísala o
+desactívalo retirando la carpeta; los permisos duros de `opencode.jsonc` siguen vigentes.
+
+---
+
 ## 1. Fuente única de roles y modelos (`agentes.json` + `sync_agentes.py`)
 
 Los modelos **no** se fijan a mano en cada agente ni se versionan claves API:
@@ -62,6 +73,9 @@ Los modelos **no** se fijan a mano en cada agente ni se versionan claves API:
 - Nunca "arregles" un `edit` que falla abriendo `bash` para escribir ficheros.
 - **Escape hatches** si OpenCode no arranca por config inválido:
   `OPENCODE_DISABLE_PROJECT_CONFIG=1`, `OPENCODE_DISABLE_DEFAULT_PLUGINS=1`, `OPENCODE_PURE=1`.
+- **MCP local `vaultgraph` en OpenCode:** está comentado en `.opencode/opencode.jsonc`; descomenta
+  el bloque `"mcp"` para activarlo (6 verbos locales, solo stdlib). También se prueba desde CLI:
+  `python .opencode/mcp/vaultgraph.py --call estado` (o `--call buscar --param query=tema`).
 
 ---
 
@@ -69,6 +83,8 @@ Los modelos **no** se fijan a mano en cada agente ni se versionan claves API:
 
 Estructura del puente nativo en `.agents/`:
 - `.agents/rules/obsidian-bootstrap.md` — regla de arranque (remite a `AGENTS.md` §2).
+- `.agents/rules/t3-orquestacion.md` — operativa opcional de T3 Code con varios hilos
+  (`freshContext`, `[COMPACTABLE]`, subhilos efímeros, escritor único por fichero).
 - `.agents/skills.json` — índice de las skills de `.opencode/skills/`.
 - `.agents/plugins/obsidian-vault/{plugin.json, hooks.json, mcp_config.json}` — plugin local.
 - `.agents/scripts/run_mcp.py` — lanzador portable de `.opencode/mcp/vaultgraph.py` (6 verbos:

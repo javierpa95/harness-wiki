@@ -12,6 +12,10 @@ permission:
     '**/credentials/**': 'deny'
     '_private/**': 'deny'
     '**/_private/**': 'deny'
+    '_local/**': 'deny'
+    '**/_local/**': 'deny'
+    '_no-sync/**': 'deny'
+    '**/_no-sync/**': 'deny'
   bash:
     '*': 'allow'
     'git push*': 'ask'
