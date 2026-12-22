@@ -18,7 +18,8 @@ disco en Markdown y JSON planos.
 > **Novedad — v2.0 (en validación, multi-harness):** el mismo repositorio funciona en OpenCode, Antigravity /
 > T3 Code y Claude Code, con `agentes.json` como fuente única de modelos, esquema YAML v3.0,
 > memoria en dos bloques, foco (`CONTEXTO_ACTIVO.md`), deuda (`TODO.md`), búsqueda FTS5 + grafo
-> local (`vaultgraph`) y guardas deterministas en runtime. Cambios completos en
+> local (`vaultgraph`), gate único (`gate.py` + `guard_diff.py`), guardas deterministas en
+> runtime, **`onboarding-profesor` (`/start`)** y **`harness-sistema`**. Cambios completos en
 > [`CHANGELOG.md`](CHANGELOG.md) y lo diferido a packs opcionales en [`ROADMAP.md`](ROADMAP.md).
 
 ## ¿Qué problema resuelve?
@@ -52,14 +53,16 @@ cd mi-cerebro
 
 1. **Abre la carpeta como vault de Obsidian** (*Abrir carpeta como vault*).
 2. **Abre tu harness en la carpeta raíz** (`opencode`, Claude Code, Antigravity o T3 Code).
-3. **Di al agente: *"quiero empezar"***.
+3. **Di al agente: `/start` o *"quiero empezar"***.
    - Al detectar un arranque limpio (`ejemplo/` presente o `agentes.json` con modelos en `null`),
-     el agente inicia el onboarding guiado (`harness-guide`):
-     1. Te ayuda a rellenar tus modelos preferidos en [`agentes.json`](agentes.json) y ejecutar
-        `python .opencode/scripts/sync_agentes.py` (nunca metemos claves API en el repo).
+     se activa **`onboarding-profesor`** (4 etapas, 8 hitos esenciales, práctica real y checklist
+     en `.opencode/progreso-aprendizaje.md`):
+     1. Te ayuda a revisar tus modelos en [`agentes.json`](agentes.json) y ejecutar
+        `python -B .opencode/scripts/sync_agentes.py` (nunca metemos claves API en el repo).
      2. Te pregunta qué quieres organizar y **renombra `ejemplo/`** a tu primer vault real
         (carpeta, `AGENTS.md`, `index.md`, `log.md`, `TODO.md`, `config.json` y subagente).
      3. Crea tu primera nota validada y registra la primera entrada en [`memory.md`](memory.md).
+     4. Puedes retomar en cualquier momento con *"¿qué me falta?"* o *"siguiente lección"*.
 4. **Crea más vaults cuando los necesites:** pide *"crea un vault para X"* o usa
    `/vault crear <nombre> <para qué>` (skill `create-vault`).
 5. **Ritmo diario:**
@@ -100,11 +103,11 @@ mi-cerebro/                        ← carpeta raíz (tu vault contenedor de Obs
 ├── .opencode/                     # capa OpenCode + núcleo compartido de scripts, reglas y skills
 │   ├── opencode.jsonc
 │   ├── agents/                    # obsidian, harness-expert, vault-*, vault-crear, harness-auditor
-│   ├── commands/                  # /vault, /audita
+│   ├── commands/                  # /start, /vault, /audita
 │   ├── mcp/                       # vaultgraph.py (6 verbos locales: estado, huecos, impacto...)
 │   ├── plugins/obsidian-guard/    # guarda de runtime en OpenCode (fallback TS fail-closed)
 │   ├── rules/                     # memoria.md, yaml-y-plantillas.md, tareas.md
-│   ├── scripts/                   # _esquema.py, check_schema.py, nota.py, buscar.py, check_sistema.py...
+│   ├── scripts/                   # gate.py, guard_diff.py, _esquema.py, nota.py, buscar.py, check_sistema.py...
 │   ├── skills/                    # catálogo de skills (ver CATALOGO.md)
 │   └── skills-archivadas/         # archivo cauteloso de skills jubiladas
 ├── .agents/                       # puente nativo para Antigravity / T3 Code
@@ -133,9 +136,14 @@ obsidian (orquestador primario)
 - **Un orquestador + un subagente por vault:** los subagentes apuntan al `AGENTS.md` de su vault
   (nunca lo copian) y no re-delegan. Si una tarea cruza vaults, el orquestador coordina en
   paralelo y teje conexiones en `relaciones.md`.
-- **Motor determinista:** todo lo repetible o verificable (esquema YAML v3.0, enlaces rotos,
-  búsqueda FTS5, caducidad de tareas, sincronía de `agentes.json`, rotación de `memory.md`) se
-  ejecuta con scripts de `.opencode/scripts/`, nunca "a ojo".
+- **Motor determinista:** un solo comando (`python -B .opencode/scripts/gate.py`) agrupa
+  diagnóstico de 8 categorías, integridad estructural, sincronía de `agentes.json`, enlaces rotos
+  y tests `unittest`. Todo lo repetible o verificable (esquema YAML v3.0, alcance de diffs con
+  `guard_diff.py`, búsqueda FTS5, caducidad de tareas, rotación de `memory.md`) se ejecuta con
+  scripts de `.opencode/scripts/`, nunca "a ojo".
+- **Arquitectura viva y mejora continua:** la skill `harness-sistema` explica las 4 capas del
+  sistema, enlaza al repo e issues, propone 1–3 mejoras locales tras revisar `gate.py` o
+  prepara borradores de issue limpios de datos privados.
 
 ## Presentación y demo
 

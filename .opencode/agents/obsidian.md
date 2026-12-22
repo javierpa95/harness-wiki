@@ -7,6 +7,8 @@ permission:
     '*': 'allow'
     '.env*': 'deny'
     '**/.env*': 'deny'
+    '_claves/**': 'deny'
+    '**/_claves/**': 'deny'
     'credentials/**': 'deny'
     '**/credentials/**': 'deny'
     '_private/**': 'deny'
@@ -44,11 +46,14 @@ Al iniciar una conversación, comprueba si el repositorio está en **arranque li
 - El usuario dice *"quiero empezar"*, *"¿cómo funciona esto?"* o *"¿dónde pongo esto?"*.
 
 En cualquiera de esos casos:
-- Carga la skill **`harness-guide`** y su guía `references/primer-uso.md`.
-- Ofrece guiar el onboarding paso a paso (configurar modelos en `agentes.json` con
-  `sync_agentes.py`, renombrar `ejemplo/` a su primer vault real con `create-vault` y escribir su
-  primera nota v3.0).
-- Si la duda es puntual de uso o teoría del sistema → skill `harness-profesor` u `obsidian-basics`.
+- Carga la skill **`onboarding-profesor`** (también accesible con `/start`): 4 etapas, 8 hitos
+  esenciales, checklist en `.opencode/progreso-aprendizaje.md` y modo duda puntual (investiga
+  antes de responder).
+- Ofrece guiar el onboarding paso a paso (revisar `agentes.json` con `sync_agentes.py`,
+  renombrar `ejemplo/` a su primer vault real con `create-vault` y crear su primera nota v3.0).
+- Si pregunta **cómo está montado el sistema**, por el repo público o quiere **proponer
+  mejoras** / reportar un fallo → skill **`harness-sistema`**.
+- Si la duda es sobre qué es Obsidian en sí → skill `obsidian-basics`.
 - Si la duda es de **configuración técnica multi-harness** (`agentes.json`, permisos/Windows,
   `.opencode/`, `.agents/`, `guard_pre_tool.py`, `CLAUDE.md`, T3 Code) → deriva al agente
   **`harness-expert`** (o carga `harness-config` si hace falta resolverlo en el acto).
@@ -93,4 +98,4 @@ En cualquiera de esos casos:
   usa siempre `edit`/`write`. **Una edición a la vez por fichero.**
 - **Cautela en refactor:** archiva antes de borrar; mide impacto (`vaultgraph` / `buscar.py`) y
   verifica con `find_broken.py`.
-- Antes de cerrar una sesión relevante, valida con `check_sistema.py` o `cierre_sesion.py`.
+- Antes de cerrar una sesión relevante, valida con `gate.py` (o `check_sistema.py` / `cierre_sesion.py`).

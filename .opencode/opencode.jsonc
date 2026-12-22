@@ -1,7 +1,8 @@
 {
   // Config del harness de agentes de esta raíz (OpenCode).
   // Fuente de verdad del formato: https://opencode.ai/config.json (skill `harness-config`).
-  // No hay hot-reload: tras editar este fichero o los agentes, reinicia OpenCode.
+  // OpenCode V2 recarga en caliente agentes, skills, MCP y plugins; si algo no entra,
+  // usa `/reload` (o `opencode reload`) y verifica con `opencode debug config`.
   //
   // MODELOS: se declaran en `agentes.json` (raíz, con `model: null` por defecto) y se propagan
   // con `python .opencode/scripts/sync_agentes.py`. Las claves API van SIEMPRE en tu config
@@ -20,6 +21,8 @@
     "read": {
       ".env*": "deny",
       "**/.env*": "deny",
+      "_claves/**": "deny",
+      "**/_claves/**": "deny",
       "credentials/**": "deny",
       "**/credentials/**": "deny",
       "_private/**": "deny",
@@ -32,6 +35,8 @@
     "edit": {
       ".env*": "deny",
       "**/.env*": "deny",
+      "_claves/**": "deny",
+      "**/_claves/**": "deny",
       "credentials/**": "deny",
       "**/credentials/**": "deny",
       "_private/**": "deny",

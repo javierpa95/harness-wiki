@@ -2,7 +2,7 @@
 title: Una nota de muestra
 tipo: zettel
 created: 2026-09-19
-updated: 2026-12-14
+updated: 2026-12-22
 madurez: perenne
 tags:
   - ejemplo
@@ -39,5 +39,5 @@ Arriba, entre `---`, van las propiedades: `title`, `tipo`, `created`, `updated`,
 
 ## Para qué sirve esto
 
-Cuando digas **"quiero empezar"**, el onboarding renombrará `ejemplo/` a tu primer vault real.
-Más detalles en la skill `harness-guide`.
+Cuando digas **`/start`** o **"quiero empezar"**, el onboarding renombrará `ejemplo/` a tu primer vault real.
+Más detalles en la skill `onboarding-profesor`.

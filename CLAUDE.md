@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [meta, raiz, harness, claude]
 ---
 # CLAUDE.md — puntero para Claude Code
@@ -15,13 +15,13 @@ tags: [meta, raiz, harness, claude]
 2. Usa [`index.md`](index.md) para enrutar cada tema a su vault y [`CONTEXTO_ACTIVO.md`](CONTEXTO_ACTIVO.md)
    cuando necesites el foco activo de la sesión.
 3. Si existe `ejemplo/` o [`agentes.json`](agentes.json) tiene modelos en `null` (o el usuario
-   dice *"quiero empezar"*), inicia el onboarding con `.opencode/skills/harness-guide/SKILL.md`
-   y su `references/primer-uso.md`.
+   dice *"quiero empezar"* / `/start`), inicia el onboarding con
+   `.opencode/skills/onboarding-profesor/SKILL.md` (4 etapas, 8 hitos y checklist).
 
 ## Innegociables rápidos
 
 - **Idioma:** español (salvo que el fork defina otro).
-- **Cero secretos** en notas o ficheros versionados (`.env*`, `credentials/`, tokens, claves).
+- **Cero secretos** en notas o ficheros versionados (`.env*`, `_claves/`, `credentials/`, `_private/`, tokens, claves).
 - **La raíz enruta; el conocimiento vive en cada vault** (`<vault>/`), nunca suelto en la raíz.
 - **Nunca escribas ficheros vía shell** (`>`, `Set-Content`, `Out-File`, heredocs a fichero): usa
   siempre las herramientas nativas de edición/escritura del harness.
@@ -38,4 +38,5 @@ tags: [meta, raiz, harness, claude]
 Claude Code no tiene selector de agente primario como OpenCode (`obsidian` / `harness-expert`).
 Cuando el usuario pregunte por configuración técnica del harness, permisos, `agentes.json`,
 `.agents/`, hooks o scripts, carga directamente `.opencode/skills/harness-config/SKILL.md`.
-Para explicar el sistema o hacer onboarding, carga `.opencode/skills/harness-guide/SKILL.md`.
+Para explicar el sistema o hacer onboarding, carga `.opencode/skills/onboarding-profesor/SKILL.md`;
+para arquitectura, repo público o proponer mejoras, carga `.opencode/skills/harness-sistema/SKILL.md`.

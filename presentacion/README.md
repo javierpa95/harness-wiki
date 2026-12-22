@@ -35,7 +35,7 @@ otro visor de Markdown que acepte separadores de diapositiva.
 
 En [`guion.md`](guion.md) tienes el checklist previo, los tiempos y el paso a paso de la demo.
 La idea: clonar limpio → abrir en Obsidian → decir **"quiero empezar"** → seguir el onboarding
-real (`harness-guide` + `references/primer-uso.md`) → terminar con `check_sistema.py` en verde.
+real (`onboarding-profesor` / `/start`) → terminar con `gate.py` en verde.
 
 > **Regla de oro al grabar:** nada de claves API, `.env` ni datos personales en pantalla. El
 > repositorio de demo debe ser un clon limpio, no tu vault personal.

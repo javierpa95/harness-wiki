@@ -2,7 +2,20 @@
 description: Crea o renombra un vault siguiendo el ritual v2 completo (AGENTS.md, index.md, log.md, TODO.md, config.json, subagente vault-* y alta en la raíz). Confirmar nombre y propósito antes de escribir.
 mode: subagent
 permission:
-  edit: allow
+  edit:
+    '*': 'allow'
+    '.env*': 'deny'
+    '**/.env*': 'deny'
+    '_claves/**': 'deny'
+    '**/_claves/**': 'deny'
+    'credentials/**': 'deny'
+    '**/credentials/**': 'deny'
+    '_private/**': 'deny'
+    '**/_private/**': 'deny'
+    '_local/**': 'deny'
+    '**/_local/**': 'deny'
+    '_no-sync/**': 'deny'
+    '**/_no-sync/**': 'deny'
   bash: allow
   task: deny
   webfetch: deny
@@ -23,4 +36,5 @@ Reglas duras:
 - Crea el subagente `.opencode/agents/vault-<slug>.md` con `edit` acotado (las 3 variantes
   POSIX/Windows) y `task: deny`; valida con `sync_agentes.py --check`, `check_agents.py` y
   `check_schema.py --vault <slug>`.
-- Recuerda reiniciar OpenCode tras crear o renombrar agentes. Todo en español; cero secretos.
+- Tras crear o renombrar agentes, usa `/reload` en OpenCode V2 (o reinicia si tu versión no
+  recarga en caliente). Todo en español; cero secretos.

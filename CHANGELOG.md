@@ -3,7 +3,7 @@
 Todos los cambios relevantes de Harness-Wiki se documentan en este fichero. El formato sigue
 [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado semántico.
 
-## [2.0.0] — en validación (2026-12-16 · sin tag hasta revisión)
+## [2.0.0] — en validación (2026-12-22 · sin tag hasta revisión)
 
 Primera versión **multi-harness** de Harness-Wiki. La filosofía no cambia (la raíz enruta, cada
 vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que la sostiene.
@@ -28,9 +28,16 @@ vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que l
   defecto) + `sync_agentes.py`.
 - **Guarda de runtime en OpenCode:** plugin `.opencode/plugins/obsidian-guard/` con
   `guard.mjs` (fallback fail-closed si Python falla) y delegación en `guard_pre_tool.py`.
-- **Onboarding y experto unificados:** `harness-guide` + `references/primer-uso.md`,
-  `harness-expert` (evolución de `opencode-expert`) y skill `harness-config` (absorbe
-  `opencode-permissions`).
+- **Onboarding profesor y skill del sistema:** `onboarding-profesor` (+ comando `/start`) con
+  4 etapas, 8 hitos esenciales, práctica real, checklist en `.opencode/progreso-aprendizaje.md`
+  y modo duda puntual (sustituye y archiva `harness-guide` y `harness-profesor`), más
+  `harness-sistema` (mapa vivo en 4 capas, repo oficial, issues y propuestas de mejora en dos
+  carriles).
+- **Experto unificado:** `harness-expert` (evolución de `opencode-expert`) y skill
+  `harness-config` (absorbe `opencode-permissions`).
+- **Gate único y scope guard:** `gate.py` (envuelve `check_sistema.py`, `check_agents.py`,
+  `sync_agentes.py --check`, `find_broken.py` y `unittest`, con `--rapido`, `--vault` y
+  `--json`, integrado en CI) y `guard_diff.py` (alcance permitido y zonas rojas).
 - **Skills consolidadas y catálogo:** `.opencode/skills/CATALOGO.md`, `.agents/skills.json`,
   `zettelkasten` y `git-vault`; skills jubiladas archivadas en `.opencode/skills-archivadas/`.
 - **Regla opcional de orquestación T3 Code:** `.agents/rules/t3-orquestacion.md`
@@ -43,6 +50,9 @@ vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que l
 
 ### Corregido
 
+- Protección de `_claves/` alineada en `opencode.jsonc`, agentes con `edit: allow`,
+  `guard_pre_tool.py`, `obsidian-guard/guard.mjs` y `guard_diff.py`; avisos de recarga
+  actualizados a OpenCode V2 (`/reload`, `opencode debug config`).
 - `estado_solo_para_tipos` incluye ahora solo tipos declarados en los perfiles (`tarea`,
   `proyecto`); se elimina la referencia huérfana a `protocolo`.
 - `buscar.py` normaliza tildes y minúsculas en consultas, respeta `--reindex` combinado con

@@ -129,8 +129,8 @@ de **12–15 minutos** + demo de onboarding.
 
 ### 16. Skills principales
 - "Las skills son manuales de procedimiento; se cargan cuando tocan, no todas siempre."
-- Destaca tres: `harness-guide` (onboarding), `create-vault` (alta de vault) y
-  `harness-proactive` ("guarda esto": lo hace todo sin jerga).
+- Destaca tres: `onboarding-profesor` (`/start`, 8 hitos con checklist), `harness-sistema`
+  (mapa en 4 capas y mejora continua) y `harness-proactive` ("guarda esto": lo hace todo sin jerga).
 - "El catálogo completo está en `.opencode/skills/CATALOGO.md`."
 
 ### 17. Guardas y seguridad
@@ -149,7 +149,7 @@ de **12–15 minutos** + demo de onboarding.
 - Di la verdad del directo: "Esto está recién clonado; vamos a hacer el onboarding de cero."
 - Muestra rápido la raíz en Obsidian y `python .opencode/scripts/check_sistema.py` en verde.
 - Di al agente: **"quiero empezar"**.
-- Sigue el onboarding real (skill `harness-guide` + `references/primer-uso.md`):
+- Sigue el onboarding real (skill `onboarding-profesor` / `/start`):
   1. Modelos en `agentes.json` (puedes dejar `null` o asignar un rol).
   2. Te pregunta qué quieres organizar; responde con un dominio cualquiera (p. ej. "estudio").
   3. Renombra `ejemplo/` a tu primer vault real; muestra los 4 ficheros.
@@ -173,4 +173,4 @@ de **12–15 minutos** + demo de onboarding.
 - [ ] Si descubres algo que mejorar durante la demo, anótalo en `TODO.md` (raíz) o en una nota,
       no en `CAPTURA.md`.
 - [ ] Si el onboarding se atasca en un paso, guarda el momento: es la mejor info para pulir la
-      skill `harness-guide` o `create-vault`.
+      skill `onboarding-profesor` o `create-vault`.

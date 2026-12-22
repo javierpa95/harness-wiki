@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [meta, raiz, roadmap, harness]
 ---
 # ROADMAP — evolución de Harness-Wiki
@@ -26,9 +26,7 @@ filosofía original (*la raíz enruta, los vaults guardan el conocimiento, local
 - **Multi-harness nativo:** OpenCode (`.opencode/`), Antigravity / T3 Code (`.agents/` +
   `guard_pre_tool.py`) y Claude Code (`CLAUDE.md`), alimentados por una fuente única de roles y
   modelos (`agentes.json` con `model: null` por defecto + `sync_agentes.py`).
-- **Onboarding y experto unificados:** arranque guiado automático (`harness-guide` +
-  `references/primer-uso.md`) y evolución de `opencode-expert` a `harness-expert` + skill
-  `harness-config`.
+- **Onboarding, sistema y experto unificados:** `onboarding-profesor` (`/start`, 4 etapas, 8 hitos y checklist), `harness-sistema` (mapa en 4 capas y mejora continua), `gate.py` + `guard_diff.py` y evolución de `opencode-expert` a `harness-expert` + skill `harness-config`.
 
 ---
 

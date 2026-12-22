@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [meta, orientacion, raiz]
 ---
 # 📂 Mi cerebro — raíz
@@ -23,8 +23,8 @@ paso: configurará tus modelos en `agentes.json`, te preguntará qué quieres or
 registros).
 
 > **Agentes:** si `ejemplo/` aún existe o `agentes.json` tiene modelos en `null` al arrancar por
-> primera vez, OFRECE el onboarding antes de ejecutar otra cosa. Guion: skill `harness-guide` →
-> `references/primer-uso.md`. Renombrado: skill `create-vault`.
+> primera vez, OFRECE el onboarding antes de ejecutar otra cosa. Guion: skill `onboarding-profesor`
+> (`/start`). Mapa del sistema y mejoras: skill `harness-sistema`. Renombrado: skill `create-vault`.
 
 ## 🗂️ Los vaults
 
@@ -39,8 +39,11 @@ siguientes se añaden con `/vault crear <nombre> <para qué>` o la skill `create
 
 ### Puertas de entrada rápidas
 
-- **🚀 Primera vez** → di al agente *"quiero empezar"*: configura `agentes.json` y convierte
-  `ejemplo/` en tu primer vault.
+- **🚀 Primera vez** → di al agente **`/start`** o *"quiero empezar"*: `onboarding-profesor`
+  te calibra, revisa `agentes.json`, convierte `ejemplo/` en tu primer vault y lleva tu checklist
+  en `.opencode/progreso-aprendizaje.md`.
+- **🧭 Arquitectura y mejoras** → skill `harness-sistema`: mapa vivo en 4 capas, repo oficial,
+  issues y propuestas de mejora local o para la plantilla.
 - **🎯 Foco de hoy (máx. 3)** → [`CONTEXTO_ACTIVO.md`](CONTEXTO_ACTIVO.md): qué tienes encima de
   la mesa ahora mismo.
 - **📥 Vaciar la cabeza (solo humano)** → [`CAPTURA.md`](CAPTURA.md): todo lo suelto entra ahí;

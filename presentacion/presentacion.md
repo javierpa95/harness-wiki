@@ -203,12 +203,12 @@ obsidian (orquestador)
 
 | Skill | Cuándo se carga |
 |---|---|
-| `harness-guide` | Onboarding y explicar cómo funciona el sistema |
+| `onboarding-profesor` | `/start`: profesor paso a paso (4 etapas, 8 hitos, checklist y dudas puntuales) |
+| `harness-sistema` | Mapa vivo en 4 capas, repo oficial, issues y mejora continua |
 | `create-vault` | Crear o renombrar un vault (ritual completo) |
 | `harness-memory` | Ritual de los dos bloques y rotación de memoria |
 | `harness-proactive` | "Guarda esto", "no sé dónde va": flujo completo y cero jerga |
 | `harness-config` | Configuración técnica multi-harness (agentes.json, permisos, .agents, T3) |
-| `harness-profesor` | Dudas puntuales, con ejemplos reales del repo |
 | `git-vault` | Commits atómicos y cierre de sesión |
 | `llm-wiki` · `zettelkasten` | Filosofía del wiki y método opcional de notas |
 | `obsidian-*` · `defuddle` | Sintaxis, bases, canvas, extracción de webs |
@@ -219,7 +219,7 @@ Catálogo completo en `.opencode/skills/CATALOGO.md`
 
 # Guardas y seguridad
 
-- **Cero secretos:** `.env*`, `credentials/`, `_private/`, `_local/`, `_no-sync/`,
+- **Cero secretos:** `.env*`, `_claves/`, `credentials/`, `_private/`, `_local/`, `_no-sync/`,
   `*.key`, `*.pem` bloqueados en lectura y escritura.
 - **Nunca escribir ficheros por shell** (`>`, `Set-Content`, `Out-File`, `tee`):
   siempre las herramientas de edición del harness.

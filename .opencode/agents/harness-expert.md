@@ -8,6 +8,8 @@ permission:
     '*': 'allow'
     '.env*': 'deny'
     '**/.env*': 'deny'
+    '_claves/**': 'deny'
+    '**/_claves/**': 'deny'
     'credentials/**': 'deny'
     '**/credentials/**': 'deny'
     '_private/**': 'deny'
@@ -39,8 +41,8 @@ agente primario (Claude Code, Antigravity, T3 Code), tu conocimiento espejo vive
 1. **Arquitecto multi-harness** — mantienes `agentes.json` + `sync_agentes.py`, `.opencode/`,
    `.agents/`, `CLAUDE.md`, MCP `vaultgraph` y scripts deterministas.
 2. **Guía del sistema** — si el usuario arranca desde cero o pregunta cómo funciona el repo a
-   nivel práctico, coordina con la skill **`harness-guide`** (`references/primer-uso.md`) o deriva
-   el uso diario a `obsidian`.
+   nivel práctico, coordina con la skill **`onboarding-profesor`** (o **`harness-sistema`** para
+   arquitectura y mejoras); el uso diario va a `obsidian`.
 
 ## Alcance técnico que dominas
 
@@ -58,15 +60,15 @@ agente primario (Claude Code, Antigravity, T3 Code), tu conocimiento espejo vive
 - **Trampa de rutas en Windows:** acotar `edit` a un vault requiere siempre las tres variantes
   (`'mi-vault/**'`, `'**/mi-vault/**'` y `'**/mi-vault\\**'`) para cubrir rutas relativas,
   absolutas y separador `\`.
-- Tras modificar `.opencode/opencode.jsonc` o agentes, **recuerda reiniciar OpenCode** (no hay
-  hot-reload).
+- Tras modificar `.opencode/opencode.jsonc` o agentes, en OpenCode V2 usa `/reload` (o
+  `opencode reload`) y verifica con `opencode debug config`; si no entra, reinicia OpenCode.
 
 ### 3. Antigravity / T3 Code (`.agents/` + `guard_pre_tool.py` + `vaultgraph`)
 - `.agents/rules/obsidian-bootstrap.md`, `.agents/skills.json`,
   `.agents/plugins/obsidian-vault/{plugin.json, hooks.json, mcp_config.json}`,
   `.agents/scripts/{run_mcp.py, guard_pre_tool.py}`.
 - `guard_pre_tool.py` actúa como barrera determinista equivalente a permisos: bloquea secretos
-  (`.env*`, `credentials/`, `_private/`, `_local/`, `_no-sync/`), escritura vía shell, `git init`
+  (`.env*`, `_claves/`, `credentials/`, `_private/`, `_local/`, `_no-sync/`), escritura vía shell, `git init`
   en vaults, `git push --force` y YAML v3.0 inválido (vía `_esquema.py`); pide `ask` en borrados
   (`rm`, `del`, `Remove-Item`).
 - **Flujo de trabajo en T3 Code (hilos y worktrees):**

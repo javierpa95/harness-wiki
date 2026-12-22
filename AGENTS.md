@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [meta, raiz, harness, contrato]
 ---
 # AGENTS.md — contrato canónico de la raíz
@@ -40,14 +40,15 @@ gana por profundidad.
 
 | Situación / petición | Qué leer obligatorio | Qué NO cargar salvo necesidad |
 |---|---|---|
-| **Arranque limpio** (`ejemplo/` existe o `agentes.json` con modelos `null`) o *"quiero empezar"* | `harness-guide` + `references/primer-uso.md` + `index.md` | Resto de skills o notas |
+| **Arranque limpio** (`ejemplo/` existe o `agentes.json` con modelos `null`) o *"quiero empezar"* / `/start` | `onboarding-profesor` (`references/guion-arranque.md`) + `index.md` | Resto de skills o notas |
+| **Arquitectura, repo público o mejoras** | `harness-sistema` + `index.md` + `.opencode/scripts/README.md` | Notas de dominio |
 | **Consulta puntual** sobre un tema o nota | `index.md` raíz → `index.md` del vault (o `buscar.py` / MCP `vaultgraph`) | `memory.md`, `TODO.md`, `CONTEXTO_ACTIVO.md`, otros vaults |
 | **Inicio de sesión / retomar trabajo** | `index.md` raíz + `CONTEXTO_ACTIVO.md` + `## Decisiones vigentes` de `memory.md` | Historial completo de `memory.md` ni todos los vaults |
 | **Crear o editar notas** en un vault | `<vault>/AGENTS.md` + `<vault>/index.md` + bloque aplicable de `config.json` | Otros vaults, `ROADMAP.md`, historial de `memory.md` |
 | **Ordenar bandeja** (*"ordena la captura"*) | `CAPTURA.md` + `index.md` raíz (Regla de oro) + `index.md` de vaults destino | Notas individuales no implicadas |
 | **Decisión transversal / cambio de harness** | `memory.md` (vigentes + cola) + `.opencode/rules/memoria.md` + `harness-config` | Notas de dominio |
 | **Tareas y deuda** (*"pendientes"*, *"¿qué caducó?"*) | `TODO.md` (raíz / vault) o `python .opencode/scripts/todo.py --check` | Historial de logs |
-| **Auditoría o salud del sistema** | `check_sistema.py`, `check_schema.py`, `check_agents.py`, `sync_agentes.py --check` | Revisión manual antes del diagnóstico |
+| **Auditoría o salud del sistema** | `gate.py` (`check_sistema.py`, `check_schema.py`, `check_agents.py`, `sync_agentes.py --check`, `find_broken.py`, `tests/`) | Revisión manual antes del diagnóstico |
 
 ## 3. Commits (genéricos y atómicos)
 
@@ -83,7 +84,7 @@ chore(memoria): rotar entradas antiguas de memory.md
 
 1. **Idioma: español** por defecto en notas y conversación (cambiable en tu fork; consistente).
 2. **Nunca un secreto en ningún fichero versionado.** Cero tokens, API keys ni credenciales
-   (`.env*`, `credentials/`, `*.key`, `*.pem`). Punteros a dónde vive la credencial, jamás su valor.
+   (`.env*`, `_claves/`, `credentials/`, `_private/`, `_local/`, `_no-sync/`, `*.key`, `*.pem`). Punteros a dónde vive la credencial, jamás su valor.
 3. **El conocimiento vive en su vault, nunca en la raíz.** La raíz enruta y coordina.
 4. **Nunca escribir ficheros vía shell.** Prohibido modificar archivos con `>`, `>>`,
    `Set-Content`, `Out-File`, `WriteAllText`, `tee` o heredocs a disco: un fallo a medias corrompe
@@ -136,8 +137,9 @@ Un único núcleo funciona de forma nativa en tres familias de harnesses sin dup
     (carpeta, `AGENTS.md`, `index.md`, `log.md`, `TODO.md`, alta raíz, `config.json`, subagente).
   - `harness-auditor` (subagent): solo lectura; contrasta contratos e índices contra el disco.
 - **Onboarding automático:** si existe `ejemplo/` o `agentes.json` tiene modelos en `null` (o el
-  usuario dice *"quiero empezar"*), guía el arranque con `harness-guide` +
-  `references/primer-uso.md`.
+  usuario dice *"quiero empezar"* o `/start`), guía el arranque con `onboarding-profesor`
+  (4 etapas, 8 hitos y checklist en `.opencode/progreso-aprendizaje.md`). Para mapa del sistema
+  y propuestas de mejora, usa `harness-sistema`.
 
 ## 7. `TODO.md` y `CAPTURA.md` (frontera de trabajo)
 
@@ -168,7 +170,7 @@ un motor único compartido (`.opencode/scripts/_esquema.py`, solo stdlib Python)
   (`migracion_alias`, `migracion_tipos_en` y `migracion_madurez` asisten la normalización).
 - **Perfiles por vault:** `config.json` → `vaults` mapea cada vault a su perfil (por defecto
   `"comun"`). Cambiar valores = editar `config.json` y documentarlo en la misma sesión.
-- **Scripts deterministas:** `nota.py` (`crear`, `validar`, `normalizar`, `types-json`),
+- **Scripts deterministas:** `gate.py`, `guard_diff.py`, `nota.py` (`crear`, `validar`, `normalizar`, `types-json`),
   `check_schema.py` (`--all`, `--vault`, `--ratchet`, `--out`), `check_sistema.py`, `find_broken.py`,
   `buscar.py` y MCP `vaultgraph.py`.
 - **Con humanos no técnicos:** aplica **`harness-proactive`** — ejecuta el ciclo completo (YAML,
