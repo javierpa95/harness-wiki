@@ -228,6 +228,20 @@ def _cat_higiene(raiz: Path) -> dict[str, Any]:
     }
 
 
+def _version_changelog(texto: str) -> str | None:
+    m = re.search(r"^##\s+\[(\d+\.\d+\.\d+)\]", texto, re.M)
+    return m.group(1) if m else None
+
+
+def _version_presentacion_html(texto: str) -> str | None:
+    m = re.search(
+        r'<meta\s+name=["\']harness-wiki-version["\']\s+content=["\'](\d+\.\d+\.\d+)["\']',
+        texto,
+        re.I,
+    )
+    return m.group(1) if m else None
+
+
 def _cat_harness(raiz: Path) -> dict[str, Any]:
     probs, _ = check_agents.check_raiz(raiz)
     for v in vaults_de_la_raiz(raiz):
@@ -241,6 +255,21 @@ def _cat_harness(raiz: Path) -> dict[str, Any]:
             memoria.parsear_memoria(mem_path.read_text(encoding="utf-8"))
         except ValueError as exc:
             probs.append(f"memory.md: {exc}")
+
+    pres_html = raiz / "presentacion" / "index.html"
+    cl_path = raiz / "CHANGELOG.md"
+    if pres_html.is_file() and cl_path.is_file():
+        ver_cl = _version_changelog(cl_path.read_text(encoding="utf-8", errors="replace"))
+        ver_html = _version_presentacion_html(pres_html.read_text(encoding="utf-8", errors="replace"))
+        if ver_cl and not ver_html:
+            probs.append(
+                'presentacion/index.html: falta <meta name="harness-wiki-version" content="X.Y.Z">'
+            )
+        elif ver_cl and ver_html and ver_html != ver_cl:
+            probs.append(
+                f"presentacion/index.html está en v{ver_html} pero CHANGELOG.md está en v{ver_cl}: "
+                "actualiza la presentación HTML"
+            )
 
     return {
         "estado": "FAIL" if probs else "OK",

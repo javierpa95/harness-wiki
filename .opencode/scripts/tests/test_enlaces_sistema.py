@@ -76,6 +76,64 @@ class TestEnlacesYSistema(unittest.TestCase):
             self.assertEqual(res["estado"], "WARN")
             self.assertTrue(any("memory.md" in d and "50 KB" in d for d in res["detalles"]))
 
+    def test_harness_valida_version_presentacion_html(self) -> None:
+        self.assertEqual(check_sistema._version_changelog("## [2.0.0] — en validación\n"), "2.0.0")
+        self.assertEqual(
+            check_sistema._version_presentacion_html(
+                '<meta name="harness-wiki-version" content="2.0.0" />'
+            ),
+            "2.0.0",
+        )
+
+        with tempfile.TemporaryDirectory() as tmp:
+            raiz = Path(tmp)
+            for nombre in check_agents.RAIZ_REQUERIDA:
+                if nombre == "CHANGELOG.md":
+                    (raiz / nombre).write_text("# Changelog\n\n## [2.0.0] — prueba\n", encoding="utf-8")
+                elif nombre == "memory.md":
+                    (raiz / nombre).write_text("## Decisiones vigentes\n\n## Registro\n", encoding="utf-8")
+                elif nombre == "config.json":
+                    (raiz / nombre).write_text(
+                        '{"version":"3.0","schema_base":{},"comun":{"tipos":[]},"vaults":{}}',
+                        encoding="utf-8",
+                    )
+                elif nombre == "agentes.json":
+                    (raiz / nombre).write_text('{"roles":{}}', encoding="utf-8")
+                else:
+                    (raiz / nombre).write_text("# doc\n", encoding="utf-8")
+
+            # 1. Sin presentacion/index.html -> sin error de presentación
+            res_sin = check_sistema._cat_harness(raiz)
+            self.assertEqual(res_sin["estado"], "OK", res_sin["detalles"])
+
+            # 2. Con versión desfasada -> FAIL mencionando presentacion/index.html y 2.0.0
+            (raiz / "presentacion").mkdir()
+            html_path = raiz / "presentacion" / "index.html"
+            html_path.write_text(
+                '<!doctype html><html><head><meta name="harness-wiki-version" content="1.9.0" /></head></html>',
+                encoding="utf-8",
+            )
+            res_mal = check_sistema._cat_harness(raiz)
+            self.assertEqual(res_mal["estado"], "FAIL")
+            self.assertTrue(
+                any("presentacion/index.html" in d and "2.0.0" in d for d in res_mal["detalles"]),
+                res_mal["detalles"],
+            )
+
+            # 3. Sin meta tag -> FAIL explícito
+            html_path.write_text("<!doctype html><html><head></head></html>", encoding="utf-8")
+            res_falta = check_sistema._cat_harness(raiz)
+            self.assertEqual(res_falta["estado"], "FAIL")
+            self.assertTrue(any("harness-wiki-version" in d for d in res_falta["detalles"]))
+
+            # 4. Versión alineada -> OK
+            html_path.write_text(
+                '<!doctype html><html><head><meta name="harness-wiki-version" content="2.0.0" /></head></html>',
+                encoding="utf-8",
+            )
+            res_ok = check_sistema._cat_harness(raiz)
+            self.assertEqual(res_ok["estado"], "OK", res_ok["detalles"])
+
     def test_repo_actual_pasa_check_agents_y_check_sistema(self) -> None:
         self.assertEqual(check_agents.main([]), 0)
         resultados = check_sistema.ejecutar(raiz=_esquema.RAIZ)
