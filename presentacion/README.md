@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-16
+updated: 2026-12-22
 tags: [presentacion, demo, onboarding, documentacion]
 ---
 # Presentación de Harness-Wiki
@@ -8,13 +8,32 @@ Material para enseñar el sistema y grabar una **demo de onboarding**:
 
 | Fichero | Qué es |
 |---|---|
+| [`index.html`](index.html) | **Presentación HTML interactiva** (12 diapositivas, sin dependencias ni servidor) vinculada a la versión de `CHANGELOG.md`. |
 | [`presentacion.md`](presentacion.md) | Deck editable en Markdown, listo para **Slides** de Obsidian (o cualquier visor de slides Markdown). Las diapositivas se separan con `---`. |
 | [`guion.md`](guion.md) | Notas del ponente slide a slide, con tiempos, checklist de grabación y guion de la demo. |
 | [`obsidian-slides-theme.css`](obsidian-slides-theme.css) | Tema opcional para el plugin Slides de Obsidian (más legible en vídeo). |
 
 ## Cómo pasarla
 
-### Opción A — Obsidian (la más natural para este repo)
+### Opción A — Presentación HTML interactiva (recomendada para publicar o compartir)
+
+Abre [`index.html`](index.html) directamente en cualquier navegador (no requiere servidor ni
+conexión a internet).
+
+- **Atajos:** `←` / `→` o `Espacio` para avanzar, `Home` / `End`, **`G`** para abrir el índice
+  visual de 12 diapositivas y `Esc` para cerrarlo.
+- **Enlaces directos por diapositiva:** usa `#1`…`#12` (por ejemplo, `#3` arquitectura global,
+  `#5` construir un vault con LLM-Wiki, `#6` sistema de memoria).
+- **Exportar a PDF:** `Ctrl+P` / `Cmd+P` en horizontal (cada diapositiva ocupa una página).
+
+#### Cómo mantenerla al día con cada versión
+
+`index.html` declara `<meta name="harness-wiki-version" content="X.Y.Z">` en su `<head>`.
+`check_sistema.py` (y por tanto `gate.py` y CI) comprueba automáticamente que coincide con la
+última versión `## [X.Y.Z]` de [`../CHANGELOG.md`](../CHANGELOG.md). Al publicar una versión
+nueva, actualiza la presentación y su etiqueta `harness-wiki-version` en el mismo cambio.
+
+### Opción B — Obsidian (deck Markdown editable)
 
 1. Abre la carpeta del repositorio como vault de Obsidian.
 2. Activa el plugin principal **Slides**: *Ajustes → Plugins principales → Slides*.
@@ -26,7 +45,7 @@ Material para enseñar el sistema y grabar una **demo de onboarding**:
 vault (esa carpeta está en `.gitignore`) y actívalo en *Ajustes → Apariencia → Fragmentos CSS*.
 Sin el snippet también se ve correctamente, solo que con el estilo por defecto.
 
-### Opción B — otro visor de slides Markdown
+### Opción C — otro visor de slides Markdown
 
 `presentacion.md` usa separadores `---` estándar; funciona en Marp, `reveal-md`, VS Code u
 otro visor de Markdown que acepte separadores de diapositiva.

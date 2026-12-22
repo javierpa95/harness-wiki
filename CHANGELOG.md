@@ -44,9 +44,11 @@ vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que l
   (`freshContext`, `[COMPACTABLE]`, subhilos efímeros, escritor único por fichero).
 - **CI:** workflow de GitHub Actions para Linux y Windows (diagnóstico, integridad, sincronía,
   enlaces y tests).
-- **Presentación y demo:** carpeta `presentacion/` con deck editable para Slides de Obsidian
-  (`presentacion.md`), notas del ponente y checklist de grabación (`guion.md`), tema CSS
-  opcional y guía de uso (`README.md`).
+- **Presentación y demo:** carpeta `presentacion/` con presentación HTML interactiva sin
+  dependencias (`index.html`, con diapositivas del sistema global, LLM-Wiki y memoria, y
+  validación automática de versión contra `CHANGELOG.md` en `check_sistema.py` / `gate.py`), deck
+  editable para Slides de Obsidian (`presentacion.md`), notas del ponente y checklist de
+  grabación (`guion.md`), tema CSS opcional y guía de uso (`README.md`).
 
 ### Corregido
 

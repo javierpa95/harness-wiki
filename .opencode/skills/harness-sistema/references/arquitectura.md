@@ -61,7 +61,9 @@ Las actualizaciones son **manuales y revisadas** — nunca automáticas:
 2. En tu copia, crea una rama o copia de seguridad.
 3. Trae solo lo que necesites (`.opencode/scripts/`, `.agents/`, skills, agentes, docs) y adapta
    lo que choque con tus personalizaciones.
-4. Ejecuta `python -B .opencode/scripts/gate.py` y revisa el diff antes de commitear.
+4. Ejecuta `python -B .opencode/scripts/gate.py` y revisa el diff antes de commitear (si
+   subes versión en `CHANGELOG.md`, `gate.py` valida que `presentacion/index.html` también
+   esté sincronizada mediante su meta `harness-wiki-version`).
 
 Si tienes deuda YAML previa al adoptar `--ratchet`, congélala con
 `python -B .opencode/scripts/check_schema.py --all --ratchet` (ver `.opencode/scripts/README.md`).

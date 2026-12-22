@@ -1,0 +1,1983 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="harness-wiki-version" content="2.0.0" />
+  <meta name="harness-wiki-updated" content="2026-12-22" />
+  <title>Harness-Wiki v2.0.0 — Segundo cerebro local multi-harness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08080e;
+      --bg-stage: #0b0c14;
+      --surface: rgba(17, 19, 31, 0.82);
+      --surface-soft: rgba(22, 24, 39, 0.62);
+      --surface-strong: rgba(20, 22, 36, 0.94);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.14);
+      --text: #f3f5fa;
+      --text-dim: #b7bdd0;
+      --text-muted: #7f87a0;
+      --violet: #8b5cf6;
+      --violet-bright: #a78bfa;
+      --violet-soft: rgba(139, 92, 246, 0.14);
+      --violet-border: rgba(139, 92, 246, 0.34);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-soft: rgba(16, 185, 129, 0.12);
+      --emerald-border: rgba(52, 211, 153, 0.34);
+      --cyan: #06b6d4;
+      --cyan-bright: #67e8f9;
+      --cyan-soft: rgba(6, 182, 212, 0.12);
+      --cyan-border: rgba(103, 232, 249, 0.3);
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.12);
+      --amber-border: rgba(251, 191, 36, 0.32);
+      --rose: #f43f5e;
+      --rose-bright: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.11);
+      --rose-border: rgba(251, 113, 133, 0.28);
+      --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+      --scale: 1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: geometricPrecision;
+      overflow: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    /* Top hairline progress */
+    .progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.05);
+      z-index: 40;
+      cursor: pointer;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 8.33%;
+      background: linear-gradient(90deg, var(--violet) 0%, #6366f1 45%, var(--emerald) 100%);
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 12px rgba(52, 211, 153, 0.55);
+    }
+
+    /* Viewport & 16:9 scaled stage */
+    .viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 65%),
+        radial-gradient(900px 520px at 85% 90%, rgba(16, 185, 129, 0.1) 0%, transparent 65%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    .deck-stage {
+      position: relative;
+      width: 1280px;
+      height: 720px;
+      transform: scale(var(--scale));
+      transform-origin: center center;
+      background:
+        radial-gradient(620px 380px at 6% 4%, rgba(139, 92, 246, 0.2) 0%, rgba(139, 92, 246, 0.05) 45%, transparent 72%),
+        radial-gradient(640px 420px at 94% 16%, rgba(16, 185, 129, 0.14) 0%, rgba(16, 185, 129, 0.03) 50%, transparent 74%),
+        radial-gradient(520px 300px at 82% 96%, rgba(6, 182, 212, 0.08) 0%, transparent 70%),
+        linear-gradient(180deg, #0d0e17 0%, #090a11 60%, #08090f 100%);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      border-radius: 18px;
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    /* Dot grid inside stage */
+    .deck-stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.075) 1px, transparent 1px);
+      background-size: 24px 24px;
+      opacity: 0.36;
+      pointer-events: none;
+      mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 45%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 88% at 50% 48%, #000 45%, transparent 100%);
+    }
+
+    /* Slide base */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 42px 54px 72px;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 220ms;
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      transition: opacity 240ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+      z-index: 2;
+    }
+
+    .slide-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-height: 0;
+    }
+
+    /* Header block */
+    .slide-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #d8caff;
+    }
+    .kicker.emerald { background: var(--emerald-soft); border-color: var(--emerald-border); color: #a7f3d0; }
+    .kicker.cyan { background: var(--cyan-soft); border-color: var(--cyan-border); color: #a5f3fc; }
+    .kicker.amber { background: var(--amber-soft); border-color: var(--amber-border); color: #fde68a; }
+    .kicker.rose { background: var(--rose-soft); border-color: var(--rose-border); color: #fecdd3; }
+    .kicker .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 8px currentColor;
+    }
+
+    h1.hero-title {
+      font-size: 74px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, #ffffff 18%, #cdd4e8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    h2.slide-title {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+    }
+
+    .lead {
+      font-size: 17.5px;
+      font-weight: 500;
+      line-height: 1.42;
+      color: var(--text-dim);
+      max-width: 1020px;
+    }
+    .lead strong { color: #ffffff; font-weight: 700; }
+    .lead em { font-style: normal; color: var(--emerald-bright); font-weight: 600; }
+
+    /* Chips */
+    code.chip {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 12.2px;
+      font-weight: 600;
+      line-height: 1.3;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e6eaf5;
+      white-space: nowrap;
+      vertical-align: baseline;
+    }
+    code.chip.em { background: var(--emerald-soft); border-color: var(--emerald-border); color: #a7f3d0; }
+    code.chip.vi { background: var(--violet-soft); border-color: var(--violet-border); color: #ddd2ff; }
+    code.chip.cy { background: var(--cyan-soft); border-color: var(--cyan-border); color: #a5f3fc; }
+    code.chip.am { background: var(--amber-soft); border-color: var(--amber-border); color: #fde68a; }
+    code.chip.ro { background: var(--rose-soft); border-color: var(--rose-border); color: #fecdd3; }
+
+    /* Cards & Layout utilities */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+    .card.emerald {
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.1) 0%, rgba(15, 18, 28, 0.9) 65%);
+      border-color: var(--emerald-border);
+    }
+    .card.violet {
+      background: linear-gradient(160deg, rgba(139, 92, 246, 0.12) 0%, rgba(15, 17, 29, 0.92) 68%);
+      border-color: var(--violet-border);
+    }
+    .card.cyan {
+      background: linear-gradient(160deg, rgba(6, 182, 212, 0.1) 0%, rgba(15, 18, 29, 0.92) 68%);
+      border-color: var(--cyan-border);
+    }
+    .card.rose {
+      background: linear-gradient(160deg, rgba(244, 63, 94, 0.08) 0%, rgba(17, 17, 27, 0.92) 68%);
+      border-color: var(--rose-border);
+    }
+    .card.amber {
+      background: linear-gradient(160deg, rgba(245, 158, 11, 0.09) 0%, rgba(17, 18, 28, 0.92) 68%);
+      border-color: var(--amber-border);
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      margin-bottom: 10px;
+    }
+
+    .icon-box {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: var(--violet-soft);
+      border: 1px solid var(--violet-border);
+      color: var(--violet-bright);
+    }
+    .icon-box.em { background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald-bright); }
+    .icon-box.cy { background: var(--cyan-soft); border-color: var(--cyan-border); color: var(--cyan-bright); }
+    .icon-box.am { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-bright); }
+    .icon-box.ro { background: var(--rose-soft); border-color: var(--rose-border); color: var(--rose-bright); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .grow { flex: 1; min-height: 0; }
+
+    .clean-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .clean-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14.8px;
+      line-height: 1.44;
+      color: var(--text-dim);
+    }
+    .clean-list li strong { color: #f8fafc; font-weight: 700; }
+    .bullet-mark {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .bullet-mark.ok { background: var(--emerald-soft); border: 1px solid var(--emerald-border); color: var(--emerald-bright); }
+    .bullet-mark.bad { background: var(--rose-soft); border: 1px solid var(--rose-border); color: var(--rose-bright); }
+    .bullet-mark.vi { background: var(--violet-soft); border: 1px solid var(--violet-border); color: var(--violet-bright); }
+
+    .callout {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.085);
+      border: 1px solid var(--emerald-border);
+      font-size: 14.5px;
+      color: #d1fae5;
+      flex-shrink: 0;
+    }
+    .callout.violet { background: rgba(139, 92, 246, 0.1); border-color: var(--violet-border); color: #e9e0ff; }
+    .callout.rose { background: rgba(244, 63, 94, 0.085); border-color: var(--rose-border); color: #ffe4e6; }
+    .callout strong { color: #ffffff; }
+
+    /* Slide 1 Hero */
+    .cover-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 28px;
+    }
+    .cover-title-row {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: nowrap;
+    }
+    .version-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 48%, #10b981 100%);
+      color: #fff;
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 600;
+      box-shadow: 0 10px 30px rgba(124, 58, 237, 0.34), 0 4px 20px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transform: translateY(4px);
+    }
+    .cover-sub {
+      font-size: 24px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: var(--text-dim);
+      max-width: 860px;
+    }
+    .cover-sub strong { color: #ffffff; font-weight: 700; }
+    .cover-pillars .card { padding: 18px 20px; }
+    .cover-pillars .p-label { font-size: 16px; font-weight: 700; color: #fff; margin-top: 10px; }
+    .cover-pillars .p-desc { font-size: 13.8px; color: var(--text-muted); margin-top: 4px; line-height: 1.4; }
+    .cover-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .repo-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-strong);
+      color: #e2e8f0;
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+    .repo-pill:hover { border-color: var(--emerald-border); background: var(--emerald-soft); }
+
+    /* Slide 3 — 4-layer architecture stack */
+    .golden-banner {
+      padding: 12px 20px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.14) 0%, rgba(16, 185, 129, 0.12) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: #f8fafc;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .golden-banner span { color: var(--emerald-bright); }
+    .layer-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 0;
+    }
+    .arch-layer {
+      display: grid;
+      grid-template-columns: 235px 1fr 185px;
+      align-items: center;
+      gap: 18px;
+      padding: 15px 20px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      position: relative;
+      flex: 1;
+    }
+    .arch-layer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      bottom: 10px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+    }
+    .arch-layer.l1::before { background: var(--cyan); box-shadow: 0 0 12px rgba(6, 182, 212, 0.6); }
+    .arch-layer.l2::before { background: var(--violet); box-shadow: 0 0 12px rgba(139, 92, 246, 0.6); }
+    .arch-layer.l3::before { background: var(--amber); box-shadow: 0 0 12px rgba(245, 158, 11, 0.6); }
+    .arch-layer.l4::before { background: var(--emerald); box-shadow: 0 0 12px rgba(16, 185, 129, 0.6); }
+    .layer-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .layer-name { font-size: 17px; font-weight: 700; color: #fff; margin-top: 2px; }
+    .layer-chips { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .layer-role {
+      font-size: 13px;
+      color: var(--text-dim);
+      text-align: right;
+      line-height: 1.35;
+    }
+    .layer-role strong { color: #fff; display: block; font-size: 13.5px; }
+    .layer-arrow {
+      display: flex;
+      justify-content: center;
+      height: 8px;
+      align-items: center;
+      color: rgba(255, 255, 255, 0.25);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      flex-shrink: 0;
+    }
+
+    /* Slide 4 — House + Routing table */
+    .house-col { display: flex; flex-direction: column; gap: 12px; }
+    .room-pills { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
+    .route-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.8px;
+    }
+    .route-table th {
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0 8px 10px;
+      border-bottom: 1px solid var(--border-strong);
+    }
+    .route-table td {
+      padding: 9.5px 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.055);
+      color: var(--text-dim);
+      vertical-align: middle;
+      line-height: 1.35;
+    }
+    .route-table tr:last-child td { border-bottom: none; }
+    .route-table td:first-child { color: #eef2ff; font-weight: 600; }
+
+    /* Slide 5 — LLM-Wiki pillars & 5-step loop */
+    .pillar-list { display: flex; flex-direction: column; gap: 11px; }
+    .pillar-item {
+      display: grid;
+      grid-template-columns: 118px 1fr;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+    }
+    .pillar-item p { font-size: 13.6px; color: var(--text-dim); line-height: 1.38; }
+    .pillar-item p strong { color: #fff; }
+    .loop-steps {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .loop-steps::before {
+      content: "";
+      position: absolute;
+      left: 19px;
+      top: 18px;
+      bottom: 18px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--violet) 0%, var(--cyan) 50%, var(--emerald) 100%);
+      opacity: 0.55;
+    }
+    .loop-step {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px 10px 8px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.068);
+    }
+    .step-num {
+      position: relative;
+      z-index: 1;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #14172a;
+      border: 1.5px solid var(--emerald-bright);
+      color: var(--emerald-bright);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.25);
+    }
+    .step-body { font-size: 13.7px; line-height: 1.36; color: var(--text-dim); }
+    .step-body strong { color: #fff; }
+    .antipatterns {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: nowrap;
+    }
+    .ap-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.8px;
+      font-weight: 600;
+      color: #fecdd3;
+      white-space: nowrap;
+    }
+
+    /* Slide 6 — Memory code preview */
+    .md-window {
+      border-radius: 12px;
+      background: #0a0b12;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+      font-family: var(--font-mono);
+      font-size: 12.3px;
+      line-height: 1.55;
+      margin-top: 8px;
+    }
+    .md-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 13px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .md-bar .dots { display: inline-flex; gap: 5px; }
+    .md-bar .dots span { width: 8px; height: 8px; border-radius: 50%; }
+    .md-bar .dots span:nth-child(1) { background: rgba(244, 63, 94, 0.7); }
+    .md-bar .dots span:nth-child(2) { background: rgba(245, 158, 11, 0.7); }
+    .md-bar .dots span:nth-child(3) { background: rgba(16, 185, 129, 0.75); }
+    .md-body { padding: 12px 14px; color: #cbd5e1; white-space: pre-wrap; }
+    .md-h { color: #a78bfa; font-weight: 600; }
+    .md-tag { color: #6ee7b7; }
+    .md-date { color: #67e8f9; }
+    .md-cmt { color: #64748b; }
+    .mem-types { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .horizon-stack { display: flex; flex-direction: column; gap: 13px; height: 100%; justify-content: space-between; }
+    .horizon-card { padding: 16px 19px; flex: 1; display: flex; flex-direction: column; justify-content: center; }
+    .horizon-card p { font-size: 13.9px; line-height: 1.44; color: var(--text-dim); }
+    .horizon-card p strong { color: #fff; }
+    .horizon-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 9px; }
+
+    /* Slide 7 — Multi-harness strip */
+    .harness-card { display: flex; flex-direction: column; gap: 10px; padding: 20px 22px; }
+    .harness-card .h-meta { font-size: 13.8px; color: var(--text-dim); line-height: 1.42; }
+    .harness-card .h-block {
+      padding: 9px 12px;
+      border-radius: 9px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      font-size: 12.6px;
+      color: #dce2f2;
+      line-height: 1.45;
+    }
+    .harness-card .h-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+    .harness-card .h-block code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #eef2ff;
+    }
+    .unified-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 22px;
+      border-radius: 14px;
+      background: linear-gradient(90deg, rgba(139, 92, 246, 0.12) 0%, rgba(16, 185, 129, 0.1) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* Slide 8 — Org chart */
+    .org-diagram {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+    }
+    .org-root {
+      padding: 16px 32px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(139, 92, 246, 0.18) 100%);
+      border: 1.5px solid rgba(251, 191, 36, 0.45);
+      text-align: center;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      min-width: 440px;
+    }
+    .org-root-title { font-size: 20px; font-weight: 800; color: #fff; font-family: var(--font-mono); }
+    .org-root-sub { font-size: 13.5px; color: #fde68a; margin-top: 4px; }
+    .org-lines { width: 100%; height: 48px; display: block; }
+    .org-children {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .org-child {
+      padding: 16px 16px;
+      border-radius: 13px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .org-child.vault { border-color: var(--emerald-border); background: linear-gradient(180deg, rgba(16, 185, 129, 0.1) 0%, rgba(17, 19, 31, 0.9) 65%); }
+    .org-child-name { font-family: var(--font-mono); font-size: 14.5px; font-weight: 700; color: #fff; }
+    .org-child-desc { font-size: 13.2px; color: var(--text-dim); line-height: 1.4; }
+    .org-child-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 4px; }
+
+    /* Slide 9 — Gate terminal */
+    .term-card {
+      background: #07080e;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .term-body {
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.66;
+      color: #dbe3f3;
+    }
+    .t-ok { color: #34d399; font-weight: 600; }
+    .t-cmd { color: #a78bfa; font-weight: 600; }
+    .t-dim { color: #7f87a0; }
+    .t-summary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 4px 12px;
+      border-radius: 8px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: #6ee7b7;
+      font-weight: 600;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+    .guard-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .guard-item {
+      padding: 13px 14px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      color: var(--text-dim);
+      line-height: 1.44;
+    }
+    .guard-item code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #eef2ff;
+    }
+    .guard-item strong { display: block; font-family: var(--font-mono); font-size: 11.2px; letter-spacing: 0.07em; margin-bottom: 6px; }
+    .guard-item.deny strong { color: var(--rose-bright); }
+    .guard-item.ask strong { color: var(--amber-bright); }
+
+    /* Slide 10 — Dual spotlight */
+    .stage-mini {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .stage-box {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      font-size: 12.6px;
+      line-height: 1.36;
+      color: var(--text-dim);
+    }
+    .stage-box strong { color: #a7f3d0; display: block; font-size: 11.5px; font-family: var(--font-mono); margin-bottom: 2px; }
+    .lane-box {
+      padding: 12px 14px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      margin-top: 10px;
+    }
+    .lane-box h4 { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .lane-box p { font-size: 13.2px; color: var(--text-dim); line-height: 1.4; }
+
+    /* Slide 11 — Timeline */
+    .timeline {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      position: relative;
+    }
+    .tl-card {
+      padding: 18px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .tl-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      letter-spacing: 0.08em;
+    }
+    .tl-title { font-size: 16.5px; font-weight: 700; color: #fff; line-height: 1.25; }
+    .tl-desc { font-size: 13.4px; color: var(--text-dim); line-height: 1.42; }
+    .demo-result {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 18px;
+      padding: 18px 22px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, rgba(16, 185, 129, 0.1) 0%, rgba(139, 92, 246, 0.08) 100%);
+      border: 1px solid var(--emerald-border);
+    }
+    .demo-cmd {
+      font-family: var(--font-mono);
+      font-size: 12.6px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      background: rgba(7, 8, 14, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    /* Slide 12 — KPIs & CTA */
+    .kpi-tile {
+      padding: 16px 18px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .kpi-tile .num { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: #fff; }
+    .kpi-tile.em .num { color: var(--emerald-bright); }
+    .kpi-tile.vi .num { color: var(--violet-bright); }
+    .kpi-tile.cy .num { color: var(--cyan-bright); }
+    .kpi-tile .lbl { font-size: 13.5px; font-weight: 700; color: #e2e8f0; margin-top: 6px; }
+    .kpi-tile .sub { font-size: 11.8px; font-family: var(--font-mono); color: var(--text-muted); margin-top: 2px; }
+    .cta-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+      padding: 28px 30px;
+      text-align: left;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: fit-content;
+      padding: 11px 20px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #7c3aed 0%, #10b981 100%);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14.5px;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.25);
+    }
+
+    /* Bottom HUD inside stage */
+    .hud {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 52px;
+      padding: 0 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(8, 9, 15, 0.86);
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      backdrop-filter: blur(10px);
+      z-index: 20;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hud-left, .hud-center, .hud-right { display: flex; align-items: center; gap: 10px; }
+    .hud-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+    .hud-ver {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      color: var(--emerald-bright);
+      font-size: 11px;
+    }
+    .hud-section {
+      color: var(--text-dim);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .hud-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 30px;
+      min-width: 30px;
+      padding: 0 9px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.045);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 140ms ease, border-color 140ms ease;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.11); border-color: rgba(255, 255, 255, 0.24); }
+    .hud-btn:disabled { opacity: 0.35; cursor: default; }
+
+    /* Overview Grid (G) */
+    .overview {
+      position: fixed;
+      inset: 0;
+      background: rgba(6, 7, 12, 0.92);
+      backdrop-filter: blur(14px);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      padding: 34px 44px;
+      gap: 20px;
+      overflow-y: auto;
+    }
+    .overview.open { display: flex; }
+    .overview-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .overview-head h3 { font-size: 20px; font-weight: 800; color: #fff; }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .ov-card {
+      padding: 16px 18px;
+      border-radius: 13px;
+      background: rgba(18, 20, 32, 0.92);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      text-align: left;
+      transition: border-color 140ms ease, transform 140ms ease;
+    }
+    .ov-card:hover { border-color: var(--violet-border); transform: translateY(-2px); }
+    .ov-card.current { border-color: var(--emerald-bright); background: rgba(16, 185, 129, 0.08); }
+    .ov-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--emerald-bright); font-weight: 600; }
+    .ov-sec { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    .ov-title { font-size: 14.5px; font-weight: 700; color: #f1f5f9; line-height: 1.3; }
+
+    /* Responsive fallback for narrow mobile screens */
+    @media (max-width: 767px) {
+      html, body { height: auto; overflow: auto; }
+      .progress-track, .hud, .overview { display: none !important; }
+      .viewport { position: static; display: block; overflow: visible; padding: 14px; background: var(--bg); }
+      .deck-stage {
+        width: 100%;
+        height: auto;
+        transform: none !important;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+        overflow: visible;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+      }
+      .deck-stage::before { display: none; }
+      .slide {
+        position: static;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        padding: 22px 18px;
+        border-radius: 16px;
+        background: var(--bg-stage);
+        border: 1px solid var(--border);
+      }
+      .slide-inner { height: auto; gap: 16px; }
+      h1.hero-title { font-size: 42px; }
+      h2.slide-title { font-size: 25px; }
+      .cover-title-row { flex-wrap: wrap; gap: 12px; }
+      .cover-sub { font-size: 18px; }
+      .grid-2, .grid-3, .grid-4, .timeline, .org-children, .demo-result, .guard-grid, .stage-mini {
+        grid-template-columns: 1fr;
+      }
+      .arch-layer { grid-template-columns: 1fr; gap: 10px; }
+      .layer-role { text-align: left; }
+      .org-root { min-width: 0; width: 100%; }
+      .org-lines { display: none; }
+      .pillar-item { grid-template-columns: 1fr; }
+      .antipatterns, .unified-strip, .cover-meta { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Print / PDF export */
+    @media print {
+      @page { size: landscape; margin: 0; }
+      html, body { width: 1280px; height: auto; overflow: visible; background: #090a11; }
+      .progress-track, .hud, .overview { display: none !important; }
+      .viewport { position: static; display: block; overflow: visible; background: #090a11; }
+      .deck-stage { width: 1280px; height: auto; transform: none !important; border: none; border-radius: 0; box-shadow: none; background: transparent; }
+      .slide {
+        position: relative !important;
+        width: 1280px;
+        height: 720px;
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+        padding: 42px 54px 48px;
+        background: #0b0c14 !important;
+        page-break-after: always;
+        break-after: page;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .slide:last-of-type { page-break-after: auto; break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="progress-track" id="progressTrack" title="Clic para saltar a una diapositiva">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+
+  <div class="viewport">
+    <main class="deck-stage" id="deckStage" aria-label="Presentación de Harness-Wiki v2.0.0">
+
+      <!-- SLIDE 1: PORTADA -->
+      <section class="slide active" data-section="Portada" data-title="Harness-Wiki v2.0.0">
+        <div class="slide-inner">
+          <div class="cover-wrap">
+            <div class="kicker emerald">
+              <span class="dot"></span>
+              <span>LOCAL-FIRST · MULTI-HARNESS · MIT · ACTUALIZADO 2026-12-22</span>
+            </div>
+
+            <div class="cover-title-row">
+              <h1 class="hero-title">Harness-Wiki</h1>
+              <span class="version-badge">v2.0.0</span>
+            </div>
+
+            <p class="cover-sub">
+              Tu <strong>segundo cerebro local</strong>, con agentes de IA que trabajan con orden,
+              memoria persistente y controles reales en Python.
+            </p>
+
+            <div class="grid-3 cover-pillars">
+              <div class="card cyan">
+                <div class="icon-box cy">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                </div>
+                <div class="p-label">Obsidian</div>
+                <div class="p-desc">Interfaz humana en Markdown plano. Sin nube, sin cuentas, tuyo para siempre.</div>
+              </div>
+
+              <div class="card violet">
+                <div class="icon-box">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4"/><path d="M6.5 10v7.5h7.5"/></svg>
+                </div>
+                <div class="p-label">Agentes multi-harness</div>
+                <div class="p-desc">Mismo contrato en OpenCode, Antigravity / T3 Code y Claude Code.</div>
+              </div>
+
+              <div class="card emerald">
+                <div class="icon-box em">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                </div>
+                <div class="p-label">Python stdlib</div>
+                <div class="p-desc">Validación YAML v3.0, búsqueda FTS5, MCP local y guardas fail-closed. Cero pip.</div>
+              </div>
+            </div>
+
+            <div class="cover-meta">
+              <a class="repo-pill" href="https://github.com/javierpa95/harness-wiki" target="_blank" rel="noopener">
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+                <span>github.com/javierpa95/harness-wiki</span>
+              </a>
+              <span>Navega con ← → · Pulsa G para ver el índice · PDF con Ctrl+P</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: EL PROBLEMA -->
+      <section class="slide" data-section="Contexto" data-title="El problema que resuelve">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker rose"><span class="dot"></span><span>01 · El problema</span></div>
+            <h2 class="slide-title">Sin estructura, tu vault se vuelve un cementerio y el chat tiene amnesia.</h2>
+            <p class="lead">Juntar notas Markdown con un LLM sin reglas suele multiplicar el desorden más rápido.</p>
+          </div>
+
+          <div class="grid-2 grow" style="align-items: stretch;">
+            <div class="card rose" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+              <div class="card-title">
+                <span class="icon-box ro">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="9" y1="15" x2="15" y2="15"/></svg>
+                </span>
+                Vault clásico (sin agentes)
+              </div>
+              <ul class="clean-list">
+                <li><span class="bullet-mark bad">×</span><span><strong>Capturas dispersas:</strong> ideas, enlaces y tareas mezclados por decenas de carpetas sin criterio.</span></li>
+                <li><span class="bullet-mark bad">×</span><span><strong>Cientos de notas huérfanas:</strong> nadie actualiza índices ni teje enlaces entre temas parecidos.</span></li>
+                <li><span class="bullet-mark bad">×</span><span><strong>Mantenimiento insostenible:</strong> en seis meses cuesta más buscar una nota que volver a escribirla.</span></li>
+              </ul>
+            </div>
+
+            <div class="card rose" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+              <div class="card-title">
+                <span class="icon-box ro">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                </span>
+                Agentes sin harness
+              </div>
+              <ul class="clean-list">
+                <li><span class="bullet-mark bad">×</span><span><strong>Esquemas inventados:</strong> cada sesión crea propiedades distintas (<code class="chip ro">type</code>, <code class="chip ro">status</code>, fechas rotas).</span></li>
+                <li><span class="bullet-mark bad">×</span><span><strong>Amnesia entre chats:</strong> las decisiones de ayer desaparecen y el agente vuelve a preguntar o improvisar.</span></li>
+                <li><span class="bullet-mark bad">×</span><span><strong>Sin frenos reales:</strong> tocan carpetas ajenas, escriben por shell o arriesgan secretos locales.</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="callout">
+            <span><strong>La respuesta no es un modelo más grande:</strong> es darle <strong>contrato, mapa, memoria y frenos deterministas</strong> en texto plano.</span>
+            <code class="chip em">Markdown + Python</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: HERO — EL SISTEMA EN 1 VISTAZO -->
+      <section class="slide" data-section="Arquitectura" data-title="El sistema en 1 vistazo">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker emerald"><span class="dot"></span><span>02 · Arquitectura global</span></div>
+            <h2 class="slide-title">El sistema en un vistazo: 4 capas que se vigilan entre sí.</h2>
+          </div>
+
+          <div class="golden-banner">
+            “La <span>raíz</span> enruta y coordina. Los <span>vaults</span> guardan el conocimiento.
+            Tú decides el <span>qué y por qué</span>; los agentes ejecutan el <span>cómo</span>.”
+          </div>
+
+          <div class="layer-stack">
+            <div class="arch-layer l1">
+              <div>
+                <div class="layer-num">Capa 1</div>
+                <div class="layer-name">Interfaz humana</div>
+              </div>
+              <div class="layer-chips">
+                <code class="chip cy">Obsidian</code>
+                <code class="chip cy">CAPTURA.md</code>
+                <code class="chip cy">CONTEXTO_ACTIVO.md</code>
+                <code class="chip">&lt;vault&gt;/notas.md</code>
+              </div>
+              <div class="layer-role"><strong>Tú lideras</strong>capturas, foco y criterio</div>
+            </div>
+
+            <div class="layer-arrow">↕</div>
+
+            <div class="arch-layer l2">
+              <div>
+                <div class="layer-num">Capa 2</div>
+                <div class="layer-name">Contratos y memoria</div>
+              </div>
+              <div class="layer-chips">
+                <code class="chip vi">AGENTS.md</code>
+                <code class="chip vi">CLAUDE.md</code>
+                <code class="chip vi">index.md</code>
+                <code class="chip vi">memory.md</code>
+                <code class="chip vi">TODO.md</code>
+                <code class="chip">config.json v3.0</code>
+              </div>
+              <div class="layer-role"><strong>Una sola verdad</strong>reglas, ruta e historial</div>
+            </div>
+
+            <div class="layer-arrow">↕</div>
+
+            <div class="arch-layer l3">
+              <div>
+                <div class="layer-num">Capa 3</div>
+                <div class="layer-name">Orquestación multi-harness</div>
+              </div>
+              <div class="layer-chips">
+                <code class="chip am">obsidian</code>
+                <code class="chip am">@vault-*</code>
+                <code class="chip">OpenCode</code>
+                <code class="chip">Antigravity / T3</code>
+                <code class="chip">Claude Code</code>
+                <code class="chip">agentes.json</code>
+              </div>
+              <div class="layer-role"><strong>Equipo acotado</strong>delega y cruza dominios</div>
+            </div>
+
+            <div class="layer-arrow">↕</div>
+
+            <div class="arch-layer l4">
+              <div>
+                <div class="layer-num">Capa 4</div>
+                <div class="layer-name">Control determinista</div>
+              </div>
+              <div class="layer-chips">
+                <code class="chip em">gate.py (5 checks)</code>
+                <code class="chip em">guard_pre_tool.py</code>
+                <code class="chip em">obsidian-guard</code>
+                <code class="chip">buscar.py FTS5</code>
+                <code class="chip">MCP vaultgraph</code>
+              </div>
+              <div class="layer-role"><strong>Sin improvisación</strong>valida, busca y bloquea</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: LA CASA (RAÍZ VS VAULTS) -->
+      <section class="slide" data-section="Arquitectura" data-title="La casa: raíz vs vaults">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker cyan"><span class="dot"></span><span>03 · Modelo mental</span></div>
+            <h2 class="slide-title">Piénsalo como una casa: la recepción enruta, cada habitación guarda su tema.</h2>
+            <p class="lead">Cualquier agente (y cualquier humano) sabe dónde mirar y dónde escribir gracias a la <strong>Regla de oro</strong>.</p>
+          </div>
+
+          <div class="grid-2 grow" style="grid-template-columns: 0.9fr 1.15fr;">
+            <div class="house-col">
+              <div class="card violet" style="flex:1;">
+                <div class="card-title">
+                  <span class="icon-box">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                  </span>
+                  Recepción (la raíz)
+                </div>
+                <p style="font-size:13.8px;color:var(--text-dim);line-height:1.42;">Solo coordina, enfoca y enruta. <strong>Nunca guarda conocimiento de dominio.</strong></p>
+                <div class="room-pills">
+                  <code class="chip vi">AGENTS.md</code>
+                  <code class="chip vi">index.md</code>
+                  <code class="chip cy">CAPTURA.md</code>
+                  <code class="chip cy">CONTEXTO_ACTIVO.md</code>
+                  <code class="chip em">memory.md</code>
+                  <code class="chip am">TODO.md</code>
+                  <code class="chip">config.json</code>
+                  <code class="chip">agentes.json</code>
+                </div>
+              </div>
+
+              <div class="card emerald" style="flex:1;">
+                <div class="card-title">
+                  <span class="icon-box em">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  Habitaciones (los vaults)
+                </div>
+                <p style="font-size:13.8px;color:var(--text-dim);line-height:1.42;">Cada carpeta de primer nivel con <code class="chip em">AGENTS.md</code> es un dominio independiente con su propio subagente.</p>
+                <div class="room-pills">
+                  <code class="chip em">estudio/</code>
+                  <code class="chip em">trabajo/</code>
+                  <code class="chip em">recetas/</code>
+                  <code class="chip em">proyectos/</code>
+                  <code class="chip">+ /vault crear</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="card" style="display:flex;flex-direction:column;justify-content:center;">
+              <div class="card-title">
+                <span class="icon-box cy">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                </span>
+                Regla de oro (index.md)
+              </div>
+              <table class="route-table">
+                <thead>
+                  <tr><th>Qué tienes delante</th><th>Destino único</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>Conocimiento de un dominio</td><td><code class="chip em">&lt;vault&gt;/</code> (+ índice y log)</td></tr>
+                  <tr><td>Idea rápida sin clasificar</td><td><code class="chip cy">CAPTURA.md</code> (solo humano)</td></tr>
+                  <tr><td>Foco inmediato (máx. 3)</td><td><code class="chip cy">CONTEXTO_ACTIVO.md</code></td></tr>
+                  <tr><td>Tarea o deuda trazable</td><td><code class="chip am">TODO.md</code> o <code class="chip am">&lt;vault&gt;/TODO.md</code></td></tr>
+                  <tr><td>Decisión transversal</td><td><code class="chip vi">memory.md</code> (solo orquestador)</td></tr>
+                  <tr><td>Conexión entre dos vaults</td><td><code class="chip vi">relaciones.md</code> (solo orquestador)</td></tr>
+                  <tr><td>Secreto / API key / token</td><td><code class="chip ro">NUNCA aquí</code> (solo puntero)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: HERO — CONSTRUIR UN VAULT CON LLM-WIKI -->
+      <section class="slide" data-section="LLM-Wiki" data-title="Cómo se construye un vault con LLM-Wiki">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker emerald"><span class="dot"></span><span>04 · Método LLM-Wiki</span></div>
+            <h2 class="slide-title">Cómo se construye un vault con LLM-Wiki.</h2>
+            <p class="lead">Un LLM no navega por memoria humana: <em>navega por tus índices</em>. Si el mapa es fiel, el agente acierta.</p>
+          </div>
+
+          <div class="grid-2 grow" style="grid-template-columns: 0.96fr 1.04fr;">
+            <div class="card violet" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-title" style="margin-bottom:2px;">
+                <span class="icon-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                Anatomía de un vault (4 ficheros base)
+              </div>
+              <div class="pillar-list" style="flex:1;justify-content:center;">
+                <div class="pillar-item">
+                  <code class="chip vi">AGENTS.md</code>
+                  <p><strong>El contrato local.</strong> Apunta y hereda de la raíz; solo escribe lo que cambia. Gana el más profundo.</p>
+                </div>
+                <div class="pillar-item">
+                  <code class="chip cy">index.md</code>
+                  <p><strong>El catálogo.</strong> Qué notas existen y dónde. El agente lo lee <em>antes</em> de crear o editar nada.</p>
+                </div>
+                <div class="pillar-item">
+                  <code class="chip em">log.md</code>
+                  <p><strong>El registro.</strong> Append-only: qué pasó y cuándo. El pasado nunca se edita; corregir es añadir una línea.</p>
+                </div>
+                <div class="pillar-item">
+                  <code class="chip am">TODO.md</code>
+                  <p><strong>La deuda local.</strong> Tareas de ese dominio con fecha y aviso si superan 120 días.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="card emerald" style="display:flex;flex-direction:column;gap:12px;">
+              <div class="card-title" style="margin-bottom:2px;">
+                <span class="icon-box em">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                </span>
+                El bucle LLM-Wiki (toda pieza nueva)
+              </div>
+              <div class="loop-steps" style="flex:1;justify-content:center;">
+                <div class="loop-step">
+                  <span class="step-num">1</span>
+                  <div class="step-body"><strong>Entra</strong> por <code class="chip cy">CAPTURA.md</code> — bandeja única, sin pensar dónde va.</div>
+                </div>
+                <div class="loop-step">
+                  <span class="step-num">2</span>
+                  <div class="step-body"><strong>Se enruta</strong> con la Regla de oro (<code class="chip">index.md</code> raíz → dominio o <code class="chip">memory.md</code>).</div>
+                </div>
+                <div class="loop-step">
+                  <span class="step-num">3</span>
+                  <div class="step-body"><strong>Se escribe</strong> con YAML v3.0 (<code class="chip em">nota.py</code> + <code class="chip">config.json</code>) y <code class="chip">[[wikilinks]]</code>.</div>
+                </div>
+                <div class="loop-step">
+                  <span class="step-num">4</span>
+                  <div class="step-body"><strong>Se registra</strong> en <code class="chip">index.md</code> + <code class="chip">log.md</code> del vault y se pasa <code class="chip em">gate.py</code>.</div>
+                </div>
+                <div class="loop-step">
+                  <span class="step-num">5</span>
+                  <div class="step-body"><strong>Crece sin romper:</strong> tema nuevo grande = <code class="chip vi">/vault crear</code>, no subcarpetas al azar.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout rose">
+            <strong style="font-family:var(--font-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;color:#fda4af;">Anti-patrones</strong>
+            <div class="antipatterns">
+              <span class="ap-pill">× Conocimiento en la raíz</span>
+              <span class="ap-pill">× Notas sin indexar</span>
+              <span class="ap-pill">× Contratos duplicados</span>
+              <span class="ap-pill">× Logs reescritos</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: HERO — SISTEMA DE MEMORIA -->
+      <section class="slide" data-section="Memoria" data-title="El sistema de memoria">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker violet"><span class="dot"></span><span>05 · Sistema de memoria</span></div>
+            <h2 class="slide-title">Memoria que sobrevive entre sesiones sin saturar el contexto.</h2>
+            <p class="lead">Si una decisión no queda en Markdown, al cerrar el chat desaparece. Aquí vive en <strong>4 horizontes con reglas claras</strong>.</p>
+          </div>
+
+          <div class="grid-2 grow" style="grid-template-columns: 1.08fr 0.92fr;">
+            <div class="card violet" style="display:flex;flex-direction:column;">
+              <div class="card-title">
+                <span class="icon-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/><line x1="9" y1="22" x2="15" y2="22"/></svg>
+                </span>
+                memory.md · dos bloques con contratos opuestos
+              </div>
+              <p style="font-size:13.6px;color:var(--text-dim);line-height:1.4;">Solo lo escribe el <strong>orquestador</strong> (los <code class="chip">vault-*</code> nunca lo tocan). Si crece, <code class="chip em">memoria.py rotar</code> archiva lo antiguo sin borrar nada.</p>
+
+              <div class="md-window" style="flex:1;">
+                <div class="md-bar">
+                  <span class="dots"><span></span><span></span><span></span></span>
+                  <span>memory.md · estructura canónica</span>
+                </div>
+                <div class="md-body" style="font-size:12.8px;line-height:1.68;padding:15px 16px;"><span class="md-h">## Decisiones vigentes</span>  <span class="md-cmt">← editable · foto actual</span>
+- Idioma del vault y notas: español.
+- Primer vault activo: estudio/ (perfil comun).
+
+<span class="md-h">## Registro</span>              <span class="md-cmt">← estrictamente append-only</span>
+- [<span class="md-date">2026-12-22</span>] <span class="md-tag">harness</span> | Onboarding completado desde ejemplo/.
+- [<span class="md-date">2026-12-22</span>] <span class="md-tag">decision</span> | Usar YAML v3.0 en notas nuevas.
+- [<span class="md-date">2026-12-22</span>] <span class="md-tag">aprendizaje</span> | Leer index.md antes de editar.</div>
+              </div>
+
+              <div class="mem-types">
+                <code class="chip vi">decision</code>
+                <code class="chip vi">acuerdo</code>
+                <code class="chip em">harness</code>
+                <code class="chip cy">aprendizaje</code>
+                <code class="chip am">pendiente</code>
+                <code class="chip">resuelto</code>
+              </div>
+            </div>
+
+            <div class="horizon-stack">
+              <div class="card cyan horizon-card">
+                <div class="card-title" style="margin-bottom:6px;">
+                  <span class="icon-box cy">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+                  </span>
+                  Foco inmediato · CONTEXTO_ACTIVO.md
+                </div>
+                <p><strong>Tope duro de 3 casillas.</strong> Para abrir una cuarta, primero cierras o congelas una. Sin avance en <strong>14 días</strong> → reactivar o mover a deuda.</p>
+              </div>
+
+              <div class="card amber horizon-card">
+                <div class="card-title" style="margin-bottom:6px;">
+                  <span class="icon-box am">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+                  </span>
+                  Deuda trazable · TODO.md
+                </div>
+                <p>Uno en raíz (harness) y uno por vault (dominio), con fecha. <code class="chip am">todo.py --check</code> avisa a los <strong>120 días</strong>. Nunca ensucia <code class="chip">CAPTURA.md</code>.</p>
+              </div>
+
+              <div class="card emerald horizon-card">
+                <div class="card-title" style="margin-bottom:6px;">
+                  <span class="icon-box em">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  </span>
+                  Carga condicional + memoria relacional
+                </div>
+                <p><strong>AGENTS.md §2:</strong> no leas todo el repo en cada consulta. Cruza dominios con <code class="chip em">relaciones.md</code>, <code class="chip">buscar.py</code> FTS5 y MCP <code class="chip">vaultgraph</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: MULTI-HARNESS -->
+      <section class="slide" data-section="Multi-harness" data-title="Un contrato, tres puertas">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker cyan"><span class="dot"></span><span>06 · Multi-harness real</span></div>
+            <h2 class="slide-title">Un solo contrato, tres puertas. Cambia de herramienta sin rehacer tu vault.</h2>
+            <p class="lead">El mismo repositorio obedece <code class="chip vi">AGENTS.md</code> en OpenCode, Antigravity / T3 Code y Claude Code.</p>
+          </div>
+
+          <div class="grid-3 grow">
+            <div class="card violet harness-card">
+              <div class="card-title">
+                <span class="icon-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                </span>
+                OpenCode
+              </div>
+              <div class="h-meta">Entra con el orquestador <code class="chip">obsidian</code> por defecto y skills autodescubiertas.</div>
+              <div class="h-block"><span class="h-label">Entrada</span><code>.opencode/opencode.jsonc</code> + <code>agents/</code> + <code>commands/</code></div>
+              <div class="h-block"><span class="h-label">Seguridad</span>Permisos duros por agente + plugin <code>obsidian-guard</code> (fail-closed)</div>
+            </div>
+
+            <div class="card cyan harness-card">
+              <div class="card-title">
+                <span class="icon-box cy">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                Antigravity / T3 Code
+              </div>
+              <div class="h-meta">Puente nativo con reglas, índice de skills, plugin local y MCP listo para usar.</div>
+              <div class="h-block"><span class="h-label">Entrada</span><code>.agents/rules/</code> + <code>skills.json</code> + <code>plugins/obsidian-vault/</code></div>
+              <div class="h-block"><span class="h-label">Seguridad</span>Hook <code>guard_pre_tool.py</code> + lanzador <code>run_mcp.py</code></div>
+            </div>
+
+            <div class="card emerald harness-card">
+              <div class="card-title">
+                <span class="icon-box em">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                </span>
+                Claude Code
+              </div>
+              <div class="h-meta">Copia mínima real (no symlink, compatible con Windows y worktrees).</div>
+              <div class="h-block"><span class="h-label">Entrada</span><code>CLAUDE.md</code> → remite siempre a <code>AGENTS.md</code></div>
+              <div class="h-block"><span class="h-label">Seguridad</span>Contrato canónico + <code>harness-config</code> + scripts Python</div>
+            </div>
+          </div>
+
+          <div class="unified-strip">
+            <div>
+              <strong style="font-size:15.5px;color:#fff;">Fuente única de modelos: <code class="chip em">agentes.json</code></strong>
+              <p style="font-size:13.5px;color:var(--text-dim);margin-top:3px;">5 roles (<code class="chip">orquestador</code> <code class="chip">vault</code> <code class="chip">ejecutor</code> <code class="chip">auditor</code> <code class="chip">harness</code>) con <code class="chip">model: null</code> por defecto: cero lock-in y cero API keys en el repo.</p>
+            </div>
+            <code class="chip em" style="font-size:12.8px;padding:7px 12px;">sync_agentes.py --check</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: ORQUESTACIÓN DE AGENTES -->
+      <section class="slide" data-section="Orquestación" data-title="Equipo acotado por diseño">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker amber"><span class="dot"></span><span>07 · Orquestación</span></div>
+            <h2 class="slide-title">Un orquestador + un subagente acotado por vault.</h2>
+            <p class="lead">Cada pieza tiene permiso duro solo en su terreno. Si un trabajo cruza dominios, se lanza en paralelo y cruza el orquestador.</p>
+          </div>
+
+          <div class="org-diagram">
+            <div class="org-root">
+              <div class="org-root-title">obsidian (orquestador primario)</div>
+              <div class="org-root-sub">Enruta según index.md · escribe memory.md, CONTEXTO_ACTIVO.md, TODO.md y relaciones.md</div>
+            </div>
+
+            <svg class="org-lines" viewBox="0 0 1120 48" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M560 0 V20 M130 20 H990 M130 20 V48 M417 20 V48 M703 20 V48 M990 20 V48" fill="none" stroke="rgba(167,139,250,0.45)" stroke-width="2" />
+            </svg>
+
+            <div class="org-children">
+              <div class="org-child vault">
+                <div class="org-child-name">@vault-&lt;tema&gt;</div>
+                <div class="org-child-desc">Uno por vault. Apunta a su <code class="chip">AGENTS.md</code> (nunca lo copia) y mantiene su índice, log y TODO.</div>
+                <div class="org-child-tags">
+                  <code class="chip em">edit acotado (Win/POSIX)</code>
+                  <code class="chip ro">task: deny</code>
+                </div>
+              </div>
+
+              <div class="org-child">
+                <div class="org-child-name">harness-expert</div>
+                <div class="org-child-desc">Mantiene <code class="chip">agentes.json</code>, permisos, <code class="chip">.opencode/</code>, <code class="chip">.agents/</code>, <code class="chip">CLAUDE.md</code> y MCP <code class="chip">vaultgraph</code>.</div>
+                <div class="org-child-tags">
+                  <code class="chip vi">primary</code>
+                  <code class="chip">multi-harness</code>
+                </div>
+              </div>
+
+              <div class="org-child">
+                <div class="org-child-name">vault-crear</div>
+                <div class="org-child-desc">Ejecuta el ritual completo de alta o renombrado (<code class="chip">create-vault</code>): 4 ficheros, config y subagente.</div>
+                <div class="org-child-tags">
+                  <code class="chip am">subagent</code>
+                  <code class="chip ro">task: deny</code>
+                </div>
+              </div>
+
+              <div class="org-child">
+                <div class="org-child-name">harness-auditor</div>
+                <div class="org-child-desc">Contrasta contratos e índices contra las carpetas reales del disco. Reporta divergencias; no edita.</div>
+                <div class="org-child-tags">
+                  <code class="chip cy">solo lectura</code>
+                  <code class="chip ro">task: deny</code>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout violet">
+            <span><strong>Regla de oro de delegación:</strong> los subagentes <strong>no se hablan entre sí ni re-delegan</strong>. Si un subagente falla dos veces, el orquestador resuelve directamente para no bloquearte.</span>
+            <code class="chip vi">Sin bucles</code>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: CONTROL DETERMINISTA Y GUARDAS -->
+      <section class="slide" data-section="Seguridad y calidad" data-title="Control determinista y guardas">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker emerald"><span class="dot"></span><span>08 · Control determinista</span></div>
+            <h2 class="slide-title">Lo mecánico no se confía a un prompt: se verifica en Python.</h2>
+            <p class="lead">Un único comando para comprobar todo el sistema, más guardas <strong>fail-closed</strong> que actúan antes de cada herramienta.</p>
+          </div>
+
+          <div class="grid-2 grow" style="grid-template-columns: 1.08fr 0.92fr;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="term-card" style="flex:1;">
+                <div class="md-bar">
+                  <span class="dots"><span></span><span></span><span></span></span>
+                  <span>gate.py · CI en Ubuntu + Windows</span>
+                </div>
+                <div class="term-body">
+                  <div><span class="t-cmd">$ python -B .opencode/scripts/gate.py</span></div>
+                  <div><span class="t-ok">[OK]</span> sistema  <span class="t-dim">· 8 categorías (esquema, sync, higiene, harness...)</span></div>
+                  <div><span class="t-ok">[OK]</span> agentes  <span class="t-dim">· contratos, índices y CLAUDE.md real</span></div>
+                  <div><span class="t-ok">[OK]</span> sync     <span class="t-dim">· agentes.json sincronizado</span></div>
+                  <div><span class="t-ok">[OK]</span> enlaces  <span class="t-dim">· wikilinks, adjuntos, anclas #sección</span></div>
+                  <div><span class="t-ok">[OK]</span> tests    <span class="t-dim">· suite unittest (stdlib, hermética)</span></div>
+                  <div class="t-summary"><span>●</span><span>GATE: OK · 5/5</span></div>
+                </div>
+              </div>
+
+              <div class="card" style="padding:14px 18px;">
+                <div style="font-size:12.5px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;">Otras herramientas incluidas (0 dependencias)</div>
+                <div class="chip-row" style="margin-top:9px;">
+                  <code class="chip em">guard_diff.py</code>
+                  <code class="chip cy">buscar.py (FTS5)</code>
+                  <code class="chip vi">MCP vaultgraph (6 verbos)</code>
+                  <code class="chip">nota.py</code>
+                  <code class="chip">check_schema.py --ratchet</code>
+                  <code class="chip">cierre_sesion.py</code>
+                </div>
+              </div>
+            </div>
+
+            <div class="card rose" style="display:flex;flex-direction:column;justify-content:space-between;padding:22px 24px;">
+              <div class="card-title">
+                <span class="icon-box ro">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                </span>
+                Guardas en runtime (fail-closed)
+              </div>
+              <p style="font-size:13.6px;color:var(--text-dim);line-height:1.42;"><code class="chip">obsidian-guard</code> (OpenCode) y <code class="chip">guard_pre_tool.py</code> (.agents) comparten motor. Si Python falla, el fallback bloquea igual.</p>
+              <div class="guard-grid">
+                <div class="guard-item deny"><strong>DENY · SECRETOS</strong><code>.env*</code>, <code>_claves/</code>, <code>credentials/</code>, <code>_private/</code>, <code>*.key</code>, <code>*.pem</code></div>
+                <div class="guard-item deny"><strong>DENY · SHELL WRITE</strong><code>&gt;</code>, <code>Set-Content</code>, <code>Out-File</code>, <code>WriteAllText</code>, <code>tee</code></div>
+                <div class="guard-item deny"><strong>DENY · GIT Y YAML</strong><code>git init</code> en vaults, <code>push --force</code> y YAML v3.0 inválido</div>
+                <div class="guard-item ask"><strong>ASK · BORRADOS</strong><code>rm</code>, <code>del</code>, <code>Remove-Item</code> y <code>rmdir</code> piden OK humano</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: ONBOARDING PROFESOR & HARNESS-SISTEMA -->
+      <section class="slide" data-section="Experiencia" data-title="Onboarding profesor y harness-sistema">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker violet"><span class="dot"></span><span>09 · Entrada guiada</span></div>
+            <h2 class="slide-title">Dos skills nuevas para que nadie se pierda (ni se estanque).</h2>
+            <p class="lead">Un sistema potente sin buena puerta de entrada abruma. Aquí aprendes practicando sobre tu propio vault.</p>
+          </div>
+
+          <div class="grid-2 grow">
+            <div class="card emerald" style="display:flex;flex-direction:column;">
+              <div class="card-title">
+                <span class="icon-box em">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                </span>
+                onboarding-profesor · <code class="chip em">/start</code>
+              </div>
+              <p style="font-size:13.8px;color:var(--text-dim);line-height:1.42;">Calibra con una sola pregunta (<strong>cero / intermedio / técnico</strong>), enseña <strong>1 hito por turno</strong> con práctica real y marca <code class="chip">.opencode/progreso-aprendizaje.md</code> solo con evidencia.</p>
+              <div class="stage-mini">
+                <div class="stage-box"><strong>Etapa 1 · Despegue</strong>1. Mapa mental<br/>2. Primer vault real</div>
+                <div class="stage-box"><strong>Etapa 2 · Bucle diario</strong>3. CAPTURA + foco<br/>4. Primera nota v3.0</div>
+                <div class="stage-box"><strong>Etapa 3 · Confianza</strong>5. Memoria + TODO<br/>6. gate.py y /audita</div>
+                <div class="stage-box"><strong>Etapa 4 · Autonomía</strong>7. Crecer con orden<br/>8. Config y skills</div>
+              </div>
+              <p style="font-size:12.8px;color:#a7f3d0;margin-top:auto;padding-top:10px;">Incluye <strong>modo duda puntual</strong>: investiga ficheros y docs reales antes de responder.</p>
+            </div>
+
+            <div class="card violet" style="display:flex;flex-direction:column;">
+              <div class="card-title">
+                <span class="icon-box">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                </span>
+                harness-sistema
+              </div>
+              <p style="font-size:13.8px;color:var(--text-dim);line-height:1.42;">Explica el mapa vivo en <strong>4 capas</strong> verificado contra disco, enlaza al repo e issues, y separa mejoras en dos carriles:</p>
+              <div class="lane-box">
+                <h4>Carril A · Mejora de tu vault (local)</h4>
+                <p>Revisa señales reales (<code class="chip">gate.py</code>, <code class="chip">TODO.md</code>, huérfanas), propone <strong>1–3 mejoras concretas</strong> y espera tu OK antes de tocar nada.</p>
+              </div>
+              <div class="lane-box">
+                <h4>Carril B · Idea o fallo para la plantilla</h4>
+                <p>Redacta un borrador de issue limpio de datos personales y te entrega el enlace a <code class="chip vi">/issues</code>. Nunca sube nada sin permiso.</p>
+              </div>
+              <p style="font-size:12.8px;color:#ddd2ff;margin-top:auto;padding-top:10px;">Tono cercano, cero autopromoción y actualizaciones siempre manuales y revisadas.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: ARRANQUE EN 5 MINUTOS -->
+      <section class="slide" data-section="Primer uso" data-title="Arranque en 5 minutos">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker emerald"><span class="dot"></span><span>10 · Puesta en marcha</span></div>
+            <h2 class="slide-title">De clon limpio a tu primer vault real en cinco minutos.</h2>
+            <p class="lead">Sin bases de datos, sin Docker y sin <code class="chip">pip install</code>. Solo clonar, abrir y escribir <code class="chip em">/start</code>.</p>
+          </div>
+
+          <div class="timeline">
+            <div class="tl-card">
+              <div class="tl-num">PASO 01</div>
+              <div class="tl-title">Clona el repo</div>
+              <div class="tl-desc">Descarga la plantilla en tu disco. Todo vive en Markdown y JSON planos.</div>
+              <code class="chip">git clone ... mi-cerebro</code>
+            </div>
+            <div class="tl-card">
+              <div class="tl-num">PASO 02</div>
+              <div class="tl-title">Abre Obsidian + harness</div>
+              <div class="tl-desc">Usa la carpeta como vault y arranca OpenCode, Antigravity / T3 Code o Claude Code.</div>
+              <code class="chip">opencode</code>
+            </div>
+            <div class="tl-card" style="border-color:var(--emerald-border);">
+              <div class="tl-num">PASO 03</div>
+              <div class="tl-title">Escribe /start</div>
+              <div class="tl-desc">El profesor calibra tu nivel, revisa <code class="chip">agentes.json</code> y renombra <code class="chip">ejemplo/</code>.</div>
+              <code class="chip em">"quiero empezar"</code>
+            </div>
+            <div class="tl-card">
+              <div class="tl-num">PASO 04</div>
+              <div class="tl-title">Ritmo diario</div>
+              <div class="tl-desc">Tira ideas en <code class="chip">CAPTURA.md</code>, enfoca en <code class="chip">CONTEXTO_ACTIVO.md</code> y valida con <code class="chip">gate.py</code>.</div>
+              <code class="chip em">GATE: OK · 5/5</code>
+            </div>
+          </div>
+
+          <div class="demo-result grow" style="align-items:center;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="kicker emerald" style="font-size:10.5px;">Prueba real verificada en OpenCode</div>
+              <div style="font-size:19px;font-weight:800;color:#fff;letter-spacing:-0.02em;">Qué hizo el agente en 3 turnos con nivel «cero»</div>
+              <ul class="clean-list" style="gap:7px;">
+                <li><span class="bullet-mark ok">✓</span><span>Calibró primero sin tocar ningún fichero del disco.</span></li>
+                <li><span class="bullet-mark ok">✓</span><span>Renombró <code class="chip">ejemplo/</code> → <code class="chip em">recetas/</code> y creó <code class="chip em">vault-recetas.md</code>.</span></li>
+                <li><span class="bullet-mark ok">✓</span><span>Registró el setup en <code class="chip">memory.md</code>, marcó <strong>2/8 esenciales</strong> y dejó el gate en verde.</span></li>
+              </ul>
+            </div>
+            <div class="demo-cmd"><span class="t-cmd">$ git clone https://github.com/javierpa95/harness-wiki mi-cerebro</span>
+<span class="t-cmd">$ cd mi-cerebro</span>
+<span class="t-cmd">$ python -B .opencode/scripts/gate.py</span>
+<span class="t-ok">GATE: OK · 5/5</span>
+
+<span class="t-dim"># En tu harness:</span>
+<span class="t-ok">&gt; /start</span>
+<span class="t-dim">Progreso: 2/8 esenciales · recetas/ listo</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: V2.0.0, ROADMAP Y CIERRE -->
+      <section class="slide" data-section="Cierre" data-title="v2.0.0, roadmap y cierre">
+        <div class="slide-inner">
+          <div class="slide-head">
+            <div class="kicker violet"><span class="dot"></span><span>11 · Versión 2.0.0 y evolución</span></div>
+            <h2 class="slide-title">Un núcleo sólido hoy, packs opcionales mañana.</h2>
+            <p class="lead">Esta presentación está vinculada a <strong>v2.0.0</strong>: si cambia <code class="chip">CHANGELOG.md</code>, <code class="chip em">gate.py</code> avisa para actualizarla.</p>
+          </div>
+
+          <div class="grid-2 grow" style="grid-template-columns: 1.08fr 0.92fr; align-items: stretch;">
+            <div style="display:flex;flex-direction:column;gap:14px;">
+              <div class="grid-2" style="gap:12px;">
+                <div class="kpi-tile em"><div class="num">13</div><div class="lbl">Scripts Python stdlib</div><div class="sub">gate, esquema, FTS5, guard_diff</div></div>
+                <div class="kpi-tile vi"><div class="num">16</div><div class="lbl">Skills activas</div><div class="sub">+ 5 archivadas sin borrar</div></div>
+                <div class="kpi-tile cy"><div class="num">3</div><div class="lbl">Harnesses soportados</div><div class="sub">OpenCode · .agents · Claude Code</div></div>
+                <div class="kpi-tile"><div class="num">0</div><div class="lbl">Dependencias externas</div><div class="sub">Sin servidores · sin pip install</div></div>
+              </div>
+
+              <div class="card" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:9px;">
+                <div style="font-size:12px;font-family:var(--font-mono);color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;">Packs opcionales v2.1+ (ver ROADMAP.md)</div>
+                <div class="chip-row" style="margin-top:2px;">
+                  <code class="chip vi">_panel/ tablero visual</code>
+                  <code class="chip">eval_memoria.py</code>
+                  <code class="chip">multi-máquina / Syncthing</code>
+                  <code class="chip">cabina avanzada T3</code>
+                  <code class="chip">hooks opt-in Git</code>
+                </div>
+                <p style="font-size:13px;color:var(--text-muted);line-height:1.4;margin-top:4px;">Quedan fuera del núcleo para mantener el arranque en menos de 10 minutos.</p>
+              </div>
+            </div>
+
+            <div class="card emerald cta-card">
+              <div class="kicker emerald" style="font-size:11px;">Open source · Licencia MIT</div>
+              <div style="font-size:29px;font-weight:800;line-height:1.18;letter-spacing:-0.025em;color:#fff;">Clónalo, di <span style="color:var(--emerald-bright);">/start</span> y hazlo tuyo.</div>
+              <p style="font-size:14.5px;color:var(--text-dim);line-height:1.48;">La raíz enruta y coordina; los vaults guardan el conocimiento. Sin nube, sin cuentas y con las reglas escritas en tu propio disco.</p>
+              <a class="cta-btn" href="https://github.com/javierpa95/harness-wiki" target="_blank" rel="noopener">
+                <span>Abrir en GitHub</span>
+                <span>→</span>
+              </a>
+              <div style="font-family:var(--font-mono);font-size:12px;color:var(--text-muted);display:flex;gap:14px;flex-wrap:wrap;">
+                <a href="../CHANGELOG.md" style="text-decoration:underline;text-underline-offset:3px;">CHANGELOG.md (v2.0.0)</a>
+                <a href="https://github.com/javierpa95/harness-wiki/issues" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px;">Issues / ideas</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM HUD -->
+      <footer class="hud" aria-label="Controles de navegación">
+        <div class="hud-left">
+          <a class="hud-brand" href="https://github.com/javierpa95/harness-wiki" target="_blank" rel="noopener">
+            <span>Harness-Wiki</span>
+            <span class="hud-ver">v2.0.0</span>
+          </a>
+        </div>
+        <div class="hud-center">
+          <span class="hud-section" id="hudSection">Portada</span>
+          <span style="opacity:0.35;">·</span>
+          <span id="hudCounter">01 / 12</span>
+        </div>
+        <div class="hud-right">
+          <button class="hud-btn" id="btnOverview" type="button" title="Vista general (G)">G</button>
+          <button class="hud-btn" id="btnPrev" type="button" title="Anterior (←)" aria-label="Diapositiva anterior">←</button>
+          <button class="hud-btn" id="btnNext" type="button" title="Siguiente (→)" aria-label="Siguiente diapositiva">→</button>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <!-- OVERVIEW GRID (G) -->
+  <div class="overview" id="overview" role="dialog" aria-modal="true" aria-label="Índice de diapositivas">
+    <div class="overview-head">
+      <h3>Índice de diapositivas · Harness-Wiki v2.0.0</h3>
+      <button class="hud-btn" id="btnCloseOverview" type="button">Esc · Cerrar</button>
+    </div>
+    <div class="overview-grid" id="overviewGrid"></div>
+  </div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('deckStage');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const total = slides.length;
+      const progressFill = document.getElementById('progressFill');
+      const progressTrack = document.getElementById('progressTrack');
+      const hudSection = document.getElementById('hudSection');
+      const hudCounter = document.getElementById('hudCounter');
+      const btnPrev = document.getElementById('btnPrev');
+      const btnNext = document.getElementById('btnNext');
+      const btnOverview = document.getElementById('btnOverview');
+      const btnCloseOverview = document.getElementById('btnCloseOverview');
+      const overview = document.getElementById('overview');
+      const overviewGrid = document.getElementById('overviewGrid');
+
+      let current = 0;
+
+      function pad(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function updateScale() {
+        if (window.innerWidth < 768) {
+          stage.style.removeProperty('--scale');
+          return;
+        }
+        const scale = Math.min((window.innerWidth - 28) / 1280, (window.innerHeight - 28) / 720);
+        stage.style.setProperty('--scale', String(Math.max(0.4, scale)));
+      }
+
+      function buildOverview() {
+        overviewGrid.innerHTML = '';
+        slides.forEach((sl, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'ov-card' + (idx === current ? ' current' : '');
+          btn.innerHTML =
+            '<span class="ov-num">' + pad(idx + 1) + ' / ' + pad(total) + '</span>' +
+            '<span class="ov-sec">' + (sl.dataset.section || '') + '</span>' +
+            '<span class="ov-title">' + (sl.dataset.title || '') + '</span>';
+          btn.addEventListener('click', () => {
+            goTo(idx);
+            toggleOverview(false);
+          });
+          overviewGrid.appendChild(btn);
+        });
+      }
+
+      function toggleOverview(force) {
+        const nextOpen = typeof force === 'boolean' ? force : !overview.classList.contains('open');
+        if (nextOpen) {
+          buildOverview();
+          overview.classList.add('open');
+        } else {
+          overview.classList.remove('open');
+        }
+      }
+
+      function goTo(index, updateHash = true) {
+        const target = Math.max(0, Math.min(total - 1, index));
+        slides[current].classList.remove('active');
+        current = target;
+        slides[current].classList.add('active');
+
+        const pct = ((current + 1) / total) * 100;
+        progressFill.style.width = pct.toFixed(2) + '%';
+        hudSection.textContent = slides[current].dataset.section || '';
+        hudCounter.textContent = pad(current + 1) + ' / ' + pad(total);
+        btnPrev.disabled = current === 0;
+        btnNext.disabled = current === total - 1;
+
+        if (updateHash) {
+          history.replaceState(null, '', '#' + (current + 1));
+        }
+      }
+
+      function readHash() {
+        const raw = window.location.hash.replace('#', '');
+        const n = parseInt(raw, 10);
+        if (!Number.isNaN(n) && n >= 1 && n <= total) {
+          return n - 1;
+        }
+        return 0;
+      }
+
+      btnPrev.addEventListener('click', () => goTo(current - 1));
+      btnNext.addEventListener('click', () => goTo(current + 1));
+      btnOverview.addEventListener('click', () => toggleOverview());
+      btnCloseOverview.addEventListener('click', () => toggleOverview(false));
+
+      progressTrack.addEventListener('click', (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        goTo(Math.min(total - 1, Math.floor(ratio * total)));
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.metaKey || e.ctrlKey || e.altKey) return;
+        const key = e.key;
+        if (overview.classList.contains('open')) {
+          if (key === 'Escape' || key === 'g' || key === 'G') {
+            e.preventDefault();
+            toggleOverview(false);
+          }
+          return;
+        }
+        if (key === 'ArrowRight' || key === ' ' || key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (key === 'ArrowLeft' || key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (key === 'Home') {
+          e.preventDefault();
+          goTo(0);
+        } else if (key === 'End') {
+          e.preventDefault();
+          goTo(total - 1);
+        } else if (key === 'g' || key === 'G') {
+          e.preventDefault();
+          toggleOverview(true);
+        }
+      });
+
+      let touchStartX = null;
+      stage.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      stage.addEventListener('touchend', (e) => {
+        if (touchStartX === null || window.innerWidth < 768) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(dx) > 50) {
+          goTo(dx < 0 ? current + 1 : current - 1);
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateScale);
+      window.addEventListener('hashchange', () => goTo(readHash(), false));
+
+      updateScale();
+      goTo(readHash(), false);
+    })();
+  </script>
+</body>
+</html>

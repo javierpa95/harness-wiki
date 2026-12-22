@@ -145,6 +145,8 @@ Lo repetible **no se hace a ojo**. Python 3.10+ y **solo biblioteca estándar**.
 
 | Pieza | Para qué |
 |---|---|
+| `gate.py` | Gate único: sistema, agentes, sync, enlaces y tests (`--rapido`, `--vault`, `--json`) |
+| `guard_diff.py` | Control de alcance de cambios y zonas rojas para lotes autónomos |
 | `_esquema.py` + `nota.py` | Motor YAML v3.0: crear, validar y normalizar notas |
 | `check_schema.py` | Valida frontmatter contra `config.json` (con `--ratchet`) |
 | `check_sistema.py` | Diagnóstico integral en 8 categorías universales |
@@ -236,7 +238,7 @@ Catálogo completo en `.opencode/skills/CATALOGO.md`
 **En esta versión (v2):**
 
 - Contrato con carga condicional, foco, deuda y memoria en dos bloques
-- Esquema YAML v3.0 + motor determinista + 19 tests
+- Esquema YAML v3.0 + motor determinista (`gate.py`, `guard_diff.py`) + suite `unittest`
 - Búsqueda FTS5 + grafo (`buscar.py`) y MCP local `vaultgraph`
 - Multi-harness real: OpenCode, Antigravity / T3 Code y Claude Code
 - Guardas de runtime + CI en Linux y Windows
@@ -253,12 +255,12 @@ Catálogo completo en `.opencode/skills/CATALOGO.md`
 ```bash
 git clone https://github.com/javierpa95/harness-wiki mi-cerebro
 cd mi-cerebro
-python .opencode/scripts/check_sistema.py
+python -B .opencode/scripts/gate.py
 ```
 
 Abre la carpeta como vault de Obsidian, arranca tu harness y di:
 
-> **"quiero empezar"**
+> **`/start` o "quiero empezar"**
 
 El onboarding te guía: configurar modelos → nombrar tu primer vault → renombrar
 `ejemplo/` → primera nota v3.0 → primera entrada en `memory.md`.
