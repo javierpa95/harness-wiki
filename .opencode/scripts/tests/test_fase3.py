@@ -119,7 +119,7 @@ class TestFase3(unittest.TestCase):
 
     def test_guard_pre_tool_reglas_criticas(self) -> None:
         # 1. Bloquear secretos y carpetas protegidas
-        for path in (".env", "sub/.env.local", "credentials/api.json", "_private/nota.md", "_local/x.md", "_no-sync/x.md"):
+        for path in (".env", "sub/.env.local", "_claves/api.txt", "credentials/api.json", "_private/nota.md", "_local/x.md", "_no-sync/x.md"):
             res = guard_pre_tool.evaluar_evento(
                 {"tool": "write_to_file", "input": {"TargetFile": path, "CodeContent": "x"}},
                 raiz=RAIZ,

@@ -37,12 +37,12 @@ const WRITE_TOOLS = new Set([
   "edit_file",
 ])
 
-const PROTECTED_SEGMENTS = new Set(["credentials", "_private", "_local", "_no-sync"])
+const PROTECTED_SEGMENTS = new Set(["_claves", "credentials", "_private", "_local", "_no-sync"])
 
 const RE_SHELL_WRITE = /\b(?:Set-Content|Out-File|Add-Content|WriteAllText|WriteAllLines|tee)\b/i
 const RE_SHELL_REDIRECT = /(?<![-=<>!&])>{1,2}(?![&=])\s*(?:"[^"\r\n]*\.(?:md|json|py|txt|ya?ml|env)"|'[^'\r\n]*\.(?:md|json|py|txt|ya?ml|env)'|[^\s"';|&<>]+\.(?:md|json|py|txt|ya?ml|env)(?=[\s;|&]|$))/i
 const RE_CMD_ENV = /(?:^|[\s"'/\\=])\.env(?:\.[\w.-]+)?(?=$|[\s"'/\\;|&])/i
-const RE_CMD_PROTECTED = /(?:^|[\s"'/\\=])(?:credentials|_private|_local|_no-sync)[/\\]/i
+const RE_CMD_PROTECTED = /(?:^|[\s"'/\\=])(?:_claves|credentials|_private|_local|_no-sync)[/\\]/i
 const RE_CMD_KEY = /[^\s"'/\\]+\.(?:key|pem)(?=$|[\s"'/\\;|&])/i
 const RE_CMD_GIT_FORBIDDEN = /(?:\bgit\s+init\b|\bgit\s+push\b[^\r\n]*(?:--force(?:-with-lease)?|\s-f(?:\s|$)))/i
 

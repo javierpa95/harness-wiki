@@ -10,7 +10,7 @@ Devuelve en stdout JSON:
 Exit code: 0 para allow/ask, 2 para deny.
 
 Reglas duras (100% genéricas, sin rutas personales):
-  - DENY acceso/escritura a .env*, credentials/, _private/, _local/, _no-sync/, *.key, *.pem
+  - DENY acceso/escritura a .env*, _claves/, credentials/, _private/, _local/, _no-sync/, *.key, *.pem
   - DENY escritura de ficheros vía shell (>, >>, Set-Content, Out-File, WriteAllText, tee)
   - DENY `git init` dentro de vaults
   - DENY `git push --force` / `git push -f`
@@ -43,7 +43,7 @@ from _esquema import (  # noqa: E402
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
-PROTECTED_SEGMENTS = {"credentials", "_private", "_local", "_no-sync"}
+PROTECTED_SEGMENTS = {"_claves", "credentials", "_private", "_local", "_no-sync"}
 PROTECTED_EXTS = (".key", ".pem")
 
 RE_SHELL_WRITE = re.compile(

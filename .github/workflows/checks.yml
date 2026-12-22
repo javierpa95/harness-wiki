@@ -18,13 +18,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Diagnóstico del sistema (8 categorías)
-        run: python -B .opencode/scripts/check_sistema.py
-      - name: Integridad estructural del harness
-        run: python -B .opencode/scripts/check_agents.py
-      - name: Sincronía de agentes.json
-        run: python -B .opencode/scripts/sync_agentes.py --check
-      - name: Enlaces del vault de ejemplo
-        run: python -B .opencode/scripts/find_broken.py
+      - name: Gate determinista (rápido)
+        run: python -B .opencode/scripts/gate.py --rapido
       - name: Tests unitarios
         run: python -B -m unittest discover -s .opencode/scripts/tests -t .opencode/scripts -v

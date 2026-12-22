@@ -17,6 +17,8 @@ dependencias)**. Los valores cerrados viven en `config.json` (v3.0); los roles/m
 | `cierre_sesion.py` | Ejecuta validadores rápidos y propone commits atómicos agrupados por carpeta (Git opcional) | `python .opencode/scripts/cierre_sesion.py` · `--json` | Al cerrar sesión |
 | `check_agents.py` | Integridad estructural raíz + vaults (`AGENTS.md`, `index.md`, `log.md`, `TODO.md`), `CLAUDE.md` real y `AGENTS.md < 24 KB` | `python .opencode/scripts/check_agents.py` · `--vault ejemplo` | Al crear/renombrar vaults; al auditar |
 | `check_sistema.py` | Diagnóstico integral modular en 8 categorías (`esquema`, `sync`, `legacy`, `plantillas`, `entorno`, `higiene`, `harness`, `enlaces`) | `python .opencode/scripts/check_sistema.py` · `--only esquema,enlaces` · `--json` | Auditoría general y cierre de fase |
+| `gate.py` | Gate determinista único: agrupa `check_sistema.py`, `check_agents.py`, `sync_agentes.py --check`, `find_broken.py` y la suite `unittest` | `python -B .opencode/scripts/gate.py` · `--rapido` · `--vault ejemplo` · `--json` | Cierre de sesión y CI |
+| `guard_diff.py` | Control de alcance y zonas rojas (`_claves/`, `_private/`, `credentials/`, `_local/`, `_no-sync/`, `.env*`, `.obsidian/`, `.git/`) para lotes autónomos | `python -B .opencode/scripts/guard_diff.py --allow RUTA` · `--no-delete` · `--max-deleted N` · `--base REF` | Revisión de cambios autónomos |
 
 ## Componentes relacionados (MCP y hooks)
 
