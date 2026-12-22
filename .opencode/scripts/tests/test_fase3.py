@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -193,12 +194,19 @@ class TestFase3(unittest.TestCase):
         self.assertEqual(r_yaml_ok["decision"], "allow")
 
     def test_cierre_sesion_funciona_con_y_sin_git(self) -> None:
-        info = cierre_sesion.analizar_git(RAIZ)
-        self.assertTrue(info["git_disponible"])
-        self.assertTrue(info["en_repo"])
         with tempfile.TemporaryDirectory() as tmp:
-            info_sin_git = cierre_sesion.analizar_git(Path(tmp))
+            base = Path(tmp)
+            info_sin_git = cierre_sesion.analizar_git(base)
             self.assertFalse(info_sin_git["en_repo"])
+            if not info_sin_git["git_disponible"]:
+                self.skipTest("git no está instalado en esta máquina")
+            repo = base / "repo"
+            repo.mkdir()
+            subprocess.run(
+                ["git", "init", "-q", str(repo)], check=True, capture_output=True
+            )
+            info_con_git = cierre_sesion.analizar_git(repo)
+            self.assertTrue(info_con_git["en_repo"])
 
 
 if __name__ == "__main__":
