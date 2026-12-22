@@ -44,7 +44,8 @@ Los modelos **no** se fijan a mano en cada agente ni se versionan claves API:
 
 ### Reglas clave de OpenCode
 - **Validación estricta:** `opencode.jsonc` debe respetar `https://opencode.ai/config.json`.
-- **Sin hot-reload:** tras tocar `opencode.jsonc` o `.opencode/agents/*.md`, **reinicia OpenCode**.
+- **Recarga en OpenCode V2:** tras tocar `opencode.jsonc` o `.opencode/agents/*.md`, usa
+  `/reload` (o `opencode reload`) y verifica con `opencode debug config`; si no entra, reinicia.
 - **No uses `tools:`** (obsoleto desde v1.1.1; todo vive bajo `permission`).
 - **`.opencode/` anidados en vaults no se autodescubren:** registra skills anidadas en
   `skills.paths` de `.opencode/opencode.jsonc`.
@@ -90,7 +91,7 @@ Estructura del puente nativo en `.agents/`:
 - `.agents/scripts/run_mcp.py` — lanzador portable de `.opencode/mcp/vaultgraph.py` (6 verbos:
   `estado`, `huecos`, `impacto`, `deuda`, `esquema`, `buscar`).
 - `.agents/scripts/guard_pre_tool.py` — barrera determinista `PreToolUse`:
-  - **`deny`:** `.env*`, `credentials/`, `_private/`, `_local/`, `_no-sync/`, `*.key`, `*.pem`,
+  - **`deny`:** `.env*`, `_claves/`, `credentials/`, `_private/`, `_local/`, `_no-sync/`, `*.key`, `*.pem`,
     escritura por shell (`>`, `Set-Content`, `Out-File`, `WriteAllText`, `tee`), `git init`
     dentro de vaults, `git push --force`/`-f`, y notas Markdown de vault con YAML v3.0 inválido
     (validado vía `_esquema.py`).
@@ -119,4 +120,4 @@ Estructura del puente nativo en `.agents/`:
 1. `python .opencode/scripts/sync_agentes.py --check`
 2. `python .opencode/scripts/check_sistema.py`
 3. `python -m unittest discover -s .opencode/scripts/tests -v`
-4. Si tocaste `.opencode/`, recuerda al usuario **reiniciar OpenCode**.
+4. Si tocaste `.opencode/`, recuerda al usuario usar `/reload` en OpenCode V2 (o reiniciar si no entra).

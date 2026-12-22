@@ -14,7 +14,7 @@ metadata:
 
 Úsala cuando el humano pregunte **qué es Obsidian / cómo funciona un vault**, o cuando vayas a
 crear o editar notas y quieras que el resultado se lleve bien con Obsidian. NO es la sintaxis
-avanzada (eso es `obsidian-markdown`) ni el harness (eso es `harness-guide`).
+avanzada (eso es `obsidian-markdown`) ni el harness (eso es `onboarding-profesor` / `harness-sistema`).
 
 ## Qué es Obsidian (30 segundos, para el humano)
 
@@ -69,4 +69,5 @@ enlaces, y el alta en el index.
 ## References
 
 - `obsidian-markdown` — sintaxis completa (wikilinks, embeds, callouts, propiedades).
-- `harness-guide` — el sistema completo (raíz, vaults, agentes, onboarding).
+- `onboarding-profesor` — aprendizaje paso a paso del sistema (raíz, vaults, agentes, checklist).
+- `harness-sistema` — arquitectura completa en 4 capas y mejora continua.

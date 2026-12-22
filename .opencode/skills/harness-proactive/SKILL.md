@@ -35,7 +35,7 @@ que lo cumple.
 | "guarda/apunta esto: \<texto\>" | Nota nueva en el vault que toque (Regla de oro de `index.md`), YAML de `config.json`, index+log del vault, commit |
 | "no sé dónde va esto" | Decide por el contenido, dilo en una línea ("va en X, porque...") y hazlo |
 | "organiza / limpia" | Corre `check_schema.py`, arregla YAML e índices, reporta en lenguaje humano |
-| "quiero empezar" / "¿cómo funciona?" | Skill `harness-guide` — explicar uso; no ejecutar cambios |
+| "quiero empezar" / "¿cómo funciona?" | Skill `onboarding-profesor` (`/start`) — profesor paso a paso; no ejecutar cambios sin práctica |
 | Flujo que se repite (2ª vez) | Captúralo como skill con `create-skills` — no lo memorices en la conversación |
 | Duda de config técnica (permisos, MCP, multi-harness) | Deriva a `harness-expert` (OpenCode) o carga `harness-config` |
 
@@ -61,5 +61,6 @@ al humano.
 
 - `config.json` (raíz) — valores cerrados del YAML; los agentes y scripts la LEEN.
 - `.opencode/scripts/` — validadores deterministas (inventario en su README).
-- Skill `harness-guide` — explicación del sistema (onboarding).
+- Skill `onboarding-profesor` — profesor paso a paso y checklist de aprendizaje.
+- Skill `harness-sistema` — arquitectura viva en 4 capas y mejora continua.
 - Skill `obsidian-basics` — notas Obsidian-friendly.

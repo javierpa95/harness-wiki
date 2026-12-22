@@ -1,13 +1,18 @@
 {
   "version": "2.0",
-  "updated": "2026-12-14",
+  "updated": "2026-12-22",
   "skills_root": ".opencode/skills",
   "catalogo": ".opencode/skills/CATALOGO.md",
   "skills": [
     {
-      "name": "harness-guide",
-      "path": ".opencode/skills/harness-guide/SKILL.md",
-      "triggers": ["quiero empezar", "onboarding", "cómo funciona", "qué es un vault"]
+      "name": "onboarding-profesor",
+      "path": ".opencode/skills/onboarding-profesor/SKILL.md",
+      "triggers": ["quiero empezar", "/start", "onboarding", "enséñame", "siguiente lección", "progreso", "explícame", "por qué", "no entiendo"]
+    },
+    {
+      "name": "harness-sistema",
+      "path": ".opencode/skills/harness-sistema/SKILL.md",
+      "triggers": ["cómo está montado", "arquitectura", "repo oficial", "harness-wiki", "proponer mejora", "feedback", "reportar fallo", "contribuir"]
     },
     {
       "name": "harness-config",
@@ -23,11 +28,6 @@
       "name": "harness-proactive",
       "path": ".opencode/skills/harness-proactive/SKILL.md",
       "triggers": ["guarda esto", "apunta esto", "no sé dónde va", "ordena el vault"]
-    },
-    {
-      "name": "harness-profesor",
-      "path": ".opencode/skills/harness-profesor/SKILL.md",
-      "triggers": ["explícame", "por qué", "duda del harness"]
     },
     {
       "name": "create-vault",

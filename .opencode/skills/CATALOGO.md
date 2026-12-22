@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-14
+updated: 2026-12-22
 tags: [meta, skills, catalogo, harness]
 ---
 # 📚 Catálogo de skills (`.opencode/skills/`)
@@ -15,11 +15,11 @@ Code** (`CLAUDE.md` → `AGENTS.md`).
 
 | Skill | Cuándo cargarla |
 |---|---|
-| [`harness-guide`](harness-guide/SKILL.md) | Arranque limpio (`ejemplo/` o `agentes.json` sin modelos), *"quiero empezar"* o explicar cómo funciona el sistema (`references/primer-uso.md`) |
+| [`onboarding-profesor`](onboarding-profesor/SKILL.md) | Arranque limpio (`ejemplo/` o `agentes.json` sin modelos), `/start`, *"quiero empezar"*, dudas puntuales y aprendizaje guiado (4 etapas, 8 hitos y checklist en `.opencode/progreso-aprendizaje.md`) |
+| [`harness-sistema`](harness-sistema/SKILL.md) | Mapa vivo en 4 capas, repo oficial, actualizaciones manuales y mejora continua (vault local o borrador de issue para GitHub) |
 | [`harness-config`](harness-config/SKILL.md) | Configurar `agentes.json` + `sync_agentes.py`, `.opencode/` y permisos/trampa Windows, `.agents/` + `guard_pre_tool.py`, `CLAUDE.md`, MCP `vaultgraph` y T3 Code (`delegate_task` vs `t3_thread_launch`) |
 | [`harness-memory`](harness-memory/SKILL.md) | Ritual de `memory.md` (`Decisiones vigentes` + `Registro` append-only), tipos cerrados y rotación con `memoria.py` |
 | [`harness-proactive`](harness-proactive/SKILL.md) | Peticiones en lenguaje natural de humanos no técnicos (*"guarda esto"*, *"no sé dónde va"*): flujo completo y cero jerga |
-| [`harness-profesor`](harness-profesor/SKILL.md) | Dudas puntuales sobre el harness o el repositorio (*"¿por qué X?"*, *"explícame Y"*) con ejemplos reales |
 | [`create-vault`](create-vault/SKILL.md) | Ritual completo de creación o renombrado de un vault (`AGENTS.md`, `index.md`, `log.md`, `TODO.md`, `config.json`, subagente `vault-*`) |
 | [`create-skills`](create-skills/SKILL.md) | Capturar un flujo repetido como skill, mejorar una existente o archivar una skill sin uso |
 | [`git-vault`](git-vault/SKILL.md) | Commits genéricos atómicos `tipo(ámbito)`, cierre de sesión (`cierre_sesion.py`) y reglas de seguridad Git (opcional, local-first) |
@@ -47,3 +47,5 @@ Code** (`CLAUDE.md` → `AGENTS.md`).
 - `handoff` — sustituida por `CONTEXTO_ACTIVO.md` (3 casillas) + `TODO.md` + `cierre_sesion.py`.
 - `zettelkasten-teoria` — absorbida en `zettelkasten`.
 - `opencode-permissions` — absorbida en `harness-config`.
+- `harness-guide` — unificada y sustituida por `onboarding-profesor` (4 etapas, 8 hitos y checklist).
+- `harness-profesor` — unificada y sustituida por `onboarding-profesor` (modo duda puntual).
