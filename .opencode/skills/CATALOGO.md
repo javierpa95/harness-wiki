@@ -30,6 +30,7 @@ Code** (`CLAUDE.md` → `AGENTS.md`).
 |---|---|
 | [`llm-wiki`](llm-wiki/SKILL.md) | Filosofía del crecimiento con orden: por qué contrato + catálogo + registro + bandeja única |
 | [`zettelkasten`](zettelkasten/SKILL.md) | Método opcional Zettelkasten / BASB: captura → literatura → zettel atómico, `madurez` (`semilla`/`brote`/`perenne`) y MOCs |
+| [`degradar-concepto`](degradar-concepto/SKILL.md) | Bajar al suelo un concepto atascado en chat (ejemplos del propio vault, cero jerga) y destilarlo a nota atómica: edición aditiva o zettel nuevo + MOC |
 
 ## Obsidian y extracción
 

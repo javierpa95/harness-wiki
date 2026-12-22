@@ -55,6 +55,11 @@
       "triggers": ["zettelkasten", "nota atómica", "basb", "madurez", "moc"]
     },
     {
+      "name": "degradar-concepto",
+      "path": ".opencode/skills/degradar-concepto/SKILL.md",
+      "triggers": ["no lo entiendo", "explícame desde cero", "necesito más bases", "me cuesta seguir", "degrada el concepto"]
+    },
+    {
       "name": "obsidian-basics",
       "path": ".opencode/skills/obsidian-basics/SKILL.md",
       "triggers": ["obsidian", "wikilinks", "grafo"]
