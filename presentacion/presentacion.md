@@ -213,6 +213,7 @@ obsidian (orquestador)
 | `harness-config` | Configuración técnica multi-harness (agentes.json, permisos, .agents, T3) |
 | `git-vault` | Commits atómicos y cierre de sesión |
 | `llm-wiki` · `zettelkasten` | Filosofía del wiki y método opcional de notas |
+| `degradar-concepto` | Baja un concepto atascado al suelo con ejemplos del propio vault y lo destila a nota atómica |
 | `obsidian-*` · `defuddle` | Sintaxis, bases, canvas, extracción de webs |
 
 Catálogo completo en `.opencode/skills/CATALOGO.md`

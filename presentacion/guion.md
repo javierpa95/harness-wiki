@@ -131,6 +131,8 @@ de **12–15 minutos** + demo de onboarding.
 - "Las skills son manuales de procedimiento; se cargan cuando tocan, no todas siempre."
 - Destaca tres: `onboarding-profesor` (`/start`, 8 hitos con checklist), `harness-sistema`
   (mapa en 4 capas y mejora continua) y `harness-proactive` ("guarda esto": lo hace todo sin jerga).
+- Menciona `degradar-concepto`: cuando alguien se atasca con un concepto, se baja al suelo en
+  el chat y se destila a nota atómica (el chat enseña, el vault conserva).
 - "El catálogo completo está en `.opencode/skills/CATALOGO.md`."
 
 ### 17. Guardas y seguridad

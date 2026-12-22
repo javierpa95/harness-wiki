@@ -8,7 +8,7 @@ Material para enseñar el sistema y grabar una **demo de onboarding**:
 
 | Fichero | Qué es |
 |---|---|
-| [`index.html`](index.html) | **Presentación HTML interactiva** (12 diapositivas, sin dependencias ni servidor) vinculada a la versión de `CHANGELOG.md`. |
+| [`index.html`](index.html) | **Presentación HTML interactiva** (13 diapositivas, sin dependencias ni servidor) vinculada a la versión de `CHANGELOG.md`. |
 | [`presentacion.md`](presentacion.md) | Deck editable en Markdown, listo para **Slides** de Obsidian (o cualquier visor de slides Markdown). Las diapositivas se separan con `---`. |
 | [`guion.md`](guion.md) | Notas del ponente slide a slide, con tiempos, checklist de grabación y guion de la demo. |
 | [`obsidian-slides-theme.css`](obsidian-slides-theme.css) | Tema opcional para el plugin Slides de Obsidian (más legible en vídeo). |
@@ -21,9 +21,9 @@ Abre [`index.html`](index.html) directamente en cualquier navegador (no requiere
 conexión a internet).
 
 - **Atajos:** `←` / `→` o `Espacio` para avanzar, `Home` / `End`, **`G`** para abrir el índice
-  visual de 12 diapositivas y `Esc` para cerrarlo.
-- **Enlaces directos por diapositiva:** usa `#1`…`#12` (por ejemplo, `#3` arquitectura global,
-  `#5` construir un vault con LLM-Wiki, `#6` sistema de memoria).
+  visual de 13 diapositivas y `Esc` para cerrarlo.
+- **Enlaces directos por diapositiva:** usa `#1`…`#13` (por ejemplo, `#3` arquitectura global,
+  `#5` construir un vault con LLM-Wiki, `#6` sistema de memoria, `#11` skills activas).
 - **Exportar a PDF:** `Ctrl+P` / `Cmd+P` en horizontal (cada diapositiva ocupa una página).
 
 #### Cómo mantenerla al día con cada versión

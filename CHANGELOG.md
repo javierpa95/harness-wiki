@@ -39,14 +39,17 @@ vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que l
   `sync_agentes.py --check`, `find_broken.py` y `unittest`, con `--rapido`, `--vault` y
   `--json`, integrado en CI) y `guard_diff.py` (alcance permitido y zonas rojas).
 - **Skills consolidadas y catálogo:** `.opencode/skills/CATALOGO.md`, `.agents/skills.json`,
-  `zettelkasten` y `git-vault`; skills jubiladas archivadas en `.opencode/skills-archivadas/`.
+  `zettelkasten` y `git-vault`; añadida `degradar-concepto` (baja un concepto atascado al suelo
+  en el chat y lo destila a nota atómica); skills jubiladas archivadas en
+  `.opencode/skills-archivadas/`.
 - **Regla opcional de orquestación T3 Code:** `.agents/rules/t3-orquestacion.md`
   (`freshContext`, `[COMPACTABLE]`, subhilos efímeros, escritor único por fichero).
 - **CI:** workflow de GitHub Actions para Linux y Windows (diagnóstico, integridad, sincronía,
   enlaces y tests).
 - **Presentación y demo:** carpeta `presentacion/` con presentación HTML interactiva sin
-  dependencias (`index.html`, con diapositivas del sistema global, LLM-Wiki y memoria, y
-  validación automática de versión contra `CHANGELOG.md` en `check_sistema.py` / `gate.py`), deck
+  dependencias (`index.html`, 13 diapositivas: sistema global, LLM-Wiki, memoria, 17 skills
+  activas, demo y cierre; validación automática de versión contra `CHANGELOG.md` en
+  `check_sistema.py` / `gate.py`), deck
   editable para Slides de Obsidian (`presentacion.md`), notas del ponente y checklist de
   grabación (`guion.md`), tema CSS opcional y guía de uso (`README.md`).
 
