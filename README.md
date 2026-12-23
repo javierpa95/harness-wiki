@@ -47,8 +47,8 @@ los meses tienes cientos de notas huérfanas con formatos inconsistentes. Harnes
 ## Arranque en < 10 minutos
 
 ```bash
-git clone <url-de-este-repo> mi-cerebro
-cd mi-cerebro
+git clone https://github.com/javierpa95/harness-wiki.git
+cd harness-wiki
 ```
 
 1. **Abre la carpeta como vault de Obsidian** (*Abrir carpeta como vault*).
@@ -87,7 +87,7 @@ se propagan con `python .opencode/scripts/sync_agentes.py`.
 ## Mapa del repositorio
 
 ```text
-mi-cerebro/                        ← carpeta raíz (tu vault contenedor de Obsidian)
+harness-wiki/                      ← carpeta raíz (tu vault contenedor de Obsidian)
 ├── AGENTS.md                      # contrato canónico multi-harness (§2 carga condicional)
 ├── CLAUDE.md                      # puntero mínimo para Claude Code (copia, no symlink)
 ├── index.md                       # catálogo raíz y Regla de oro de enrutamiento

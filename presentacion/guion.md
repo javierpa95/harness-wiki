@@ -11,7 +11,7 @@ de **12–15 minutos** + demo de onboarding.
 ## Antes de grabar — checklist
 
 - [ ] Clon limpio del repo en una carpeta sin datos personales, p. ej. `demo-harness/`:
-      `git clone https://github.com/javierpa95/harness-wiki demo-harness`
+      `git clone https://github.com/javierpa95/harness-wiki.git demo-harness`
 - [ ] Abrir esa carpeta como **vault de Obsidian** (no el repo con tus notas).
 - [ ] Tener el harness listo en la raíz del clon (OpenCode, Claude Code o T3 Code), con un
       modelo configurado (si no, el onboarding también funciona con `model: null`).

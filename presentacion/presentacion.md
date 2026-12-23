@@ -254,8 +254,8 @@ Catálogo completo en `.opencode/skills/CATALOGO.md`
 # Demo: arranque desde cero
 
 ```bash
-git clone https://github.com/javierpa95/harness-wiki mi-cerebro
-cd mi-cerebro
+git clone https://github.com/javierpa95/harness-wiki.git
+cd harness-wiki
 python -B .opencode/scripts/gate.py
 ```
 
