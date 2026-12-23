@@ -48,8 +48,9 @@ vault guarda su conocimiento, local-first, MIT); cambia la infraestructura que l
   enlaces y tests).
 - **Presentación y demo:** carpeta `presentacion/` con presentación HTML interactiva sin
   dependencias (`index.html`, 13 diapositivas: sistema global, LLM-Wiki, memoria, 17 skills
-  activas, demo y cierre; validación automática de versión contra `CHANGELOG.md` en
-  `check_sistema.py` / `gate.py`), deck
+  activas, demo y cierre; publicada en <https://javierpa95.github.io/harness-wiki/> vía GitHub
+  Pages y validación automática de versión contra `CHANGELOG.md` en `check_sistema.py` /
+  `gate.py`), deck
   editable para Slides de Obsidian (`presentacion.md`), notas del ponente y checklist de
   grabación (`guion.md`), tema CSS opcional y guía de uso (`README.md`).
 

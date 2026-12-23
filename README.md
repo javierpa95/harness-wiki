@@ -147,13 +147,13 @@ obsidian (orquestador primario)
 
 ## Presentación y demo
 
-¿Quieres enseñar el sistema, compartirlo o grabarte haciendo el onboarding? En
-[`presentacion/`](presentacion/README.md) tienes la presentación HTML interactiva
-([`presentacion/index.html`](presentacion/index.html) — sin servidor, sincronizada con la
-versión de `CHANGELOG.md` vía `gate.py`), el deck editable en Markdown para **Slides** de
-Obsidian ([`presentacion.md`](presentacion/presentacion.md)), un tema opcional para grabar y el
-[`guion.md`](presentacion/guion.md) con notas del ponente, tiempos, checklist de grabación y el
-paso a paso de la demo `/start` (*"quiero empezar"*).
+¿Quieres enseñar el sistema, compartirlo o grabarte haciendo el onboarding? Tienes la
+presentación HTML interactiva publicada en **<https://javierpa95.github.io/harness-wiki/>**
+(fuente en [`presentacion/index.html`](presentacion/index.html) — sin servidor, sincronizada
+con la versión de `CHANGELOG.md` vía `gate.py`), el deck editable en Markdown para **Slides**
+de Obsidian ([`presentacion.md`](presentacion/presentacion.md)), un tema opcional para grabar y
+el [`guion.md`](presentacion/guion.md) con notas del ponente, tiempos, checklist de grabación y
+el paso a paso de la demo `/start` (*"quiero empezar"*).
 
 ## Personalización y evolución
 

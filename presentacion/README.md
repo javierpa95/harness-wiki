@@ -4,6 +4,8 @@ tags: [presentacion, demo, onboarding, documentacion]
 ---
 # Presentación de Harness-Wiki
 
+> **En línea (GitHub Pages):** <https://javierpa95.github.io/harness-wiki/>
+
 Material para enseñar el sistema y grabar una **demo de onboarding**:
 
 | Fichero | Qué es |
@@ -17,14 +19,23 @@ Material para enseñar el sistema y grabar una **demo de onboarding**:
 
 ### Opción A — Presentación HTML interactiva (recomendada para publicar o compartir)
 
-Abre [`index.html`](index.html) directamente en cualquier navegador (no requiere servidor ni
-conexión a internet).
+Abre la presentación en línea en <https://javierpa95.github.io/harness-wiki/> o abre
+[`index.html`](index.html) directamente en cualquier navegador (no requiere servidor ni
+conexión a internet salvo las fuentes tipográficas; sin red usa fuentes del sistema).
 
 - **Atajos:** `←` / `→` o `Espacio` para avanzar, `Home` / `End`, **`G`** para abrir el índice
   visual de 13 diapositivas y `Esc` para cerrarlo.
 - **Enlaces directos por diapositiva:** usa `#1`…`#13` (por ejemplo, `#3` arquitectura global,
   `#5` construir un vault con LLM-Wiki, `#6` sistema de memoria, `#11` skills activas).
 - **Exportar a PDF:** `Ctrl+P` / `Cmd+P` en horizontal (cada diapositiva ocupa una página).
+
+#### Publicación en GitHub Pages
+
+Cada push a `master` que toque `presentacion/` despliega esa carpeta en
+<https://javierpa95.github.io/harness-wiki/> con [`.github/workflows/pages.yml`](../.github/workflows/pages.yml)
+(también se puede lanzar a mano con `workflow_dispatch`). El artefacto publicado es solo
+`presentacion/`: si añades recursos locales, déjalos dentro de esa carpeta; para enlazar
+ficheros del repo (como `CHANGELOG.md`) usa la URL de GitHub, no rutas `../`.
 
 #### Cómo mantenerla al día con cada versión
 
